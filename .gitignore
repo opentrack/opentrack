@@ -9,3 +9,8 @@
 .gtm/
 .vscode
 .history
+/AGENTS.md
+/CLAUDE.md
+/opencode.json
+/.claude/
+/.codex/
