@@ -10,9 +10,16 @@ if(SDK_EYEWARE_BEAM)
         set(beam_platform "linux64")
     endif()
 
+    # Skip rather than fail, so builds with an older SDK (e.g. the 1.x SDK in
+    # opentrack-depends) still succeed, just without this tracker.
     if(NOT EXISTS "${SDK_EYEWARE_BEAM}/include/eyeware/beam_eye_tracker.h")
-        message(FATAL_ERROR "SDK_EYEWARE_BEAM must point at a Beam SDK 2.x folder "
-                            "(expected include/eyeware/beam_eye_tracker.h in ${SDK_EYEWARE_BEAM})")
+        message(WARNING "Skipping the Eyeware Beam tracker: SDK_EYEWARE_BEAM doesn't point at a "
+                        "Beam SDK 2.2 or newer (no include/eyeware/beam_eye_tracker.h in ${SDK_EYEWARE_BEAM})")
+        return()
+    endif()
+    if(WIN32 AND NOT "${CMAKE_SIZEOF_VOID_P}" STREQUAL "8")
+        message(WARNING "Skipping the Eyeware Beam tracker: Beam SDK 2.x only ships 64-bit Windows libraries")
+        return()
     endif()
 
     if(MSVC)
@@ -23,9 +30,6 @@ if(SDK_EYEWARE_BEAM)
     target_include_directories(${self} SYSTEM PRIVATE "${SDK_EYEWARE_BEAM}/include")
 
     if(WIN32)
-        if(NOT "${CMAKE_SIZEOF_VOID_P}" STREQUAL "8")
-            message(FATAL_ERROR "The Eyeware Beam SDK 2.x only ships 64-bit Windows libraries")
-        endif()
         target_link_libraries(${self} PRIVATE "${SDK_EYEWARE_BEAM}/lib/${beam_platform}/beam_eye_tracker_client.lib")
         install(FILES "${SDK_EYEWARE_BEAM}/bin/${beam_platform}/beam_eye_tracker_client.dll"
                 DESTINATION "${opentrack-libexec}")
