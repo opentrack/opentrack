@@ -26,6 +26,11 @@ enum papertracker_contrast_method {
     PAPERTRACKER_CONTRAST_METHOD_ADAPTIVE_11_11
 };
 
+enum papertracker_marker_id_mode {
+    PAPERTRACKER_MARKER_ID_MODE_SEQUENTIAL,
+    PAPERTRACKER_MARKER_ID_MODE_ANY
+};
+
 struct papertracker_settings : public opts
 {
     value<int> frame_width { b, "frame_width", 640 };
@@ -35,7 +40,7 @@ struct papertracker_settings : public opts
     value<int> aruco_marker_size_mm { b, "aruco_marker_size_mm", 80 };
     value<int> number_of_markers { b, "number_of_markers", 1 };
     value<int> first_marker_id { b, "first_marker_id", 1 };
-    value<bool> auto_detect_marker_ids { b, "auto_detect_marker_ids", false };
+    value<papertracker_marker_id_mode> marker_id_mode { b, "marker_id_mode", papertracker_marker_id_mode::PAPERTRACKER_MARKER_ID_MODE_ANY };
     value<double> head_circumference_cm { b, "head_circumference_cm", 60 };
     value<double> marker_height_cm { b, "marker_height_cm", 15 };
     value<papertracker_dictionary> aruco_dictionary { b, "aruco_dictionary", papertracker_dictionary::PAPERTRACKER_DICT_ARUCO_MIP_36h12 };
@@ -57,4 +62,7 @@ struct papertracker_static_settings
     bool use_mjpeg;
     QString camera_name;
     int aruco_marker_size_mm;
+    int number_of_markers;
+    int first_marker_id;
+    papertracker_marker_id_mode marker_id_mode;
 };

@@ -24,6 +24,9 @@ PaperTrackerDialog::PaperTrackerDialog() : // NOLINT(cppcoreguidelines-pro-type-
     ui.cmbArucoDictionary->addItem("ArUco MIP 36h12", papertracker_dictionary::PAPERTRACKER_DICT_ARUCO_MIP_36h12);
     ui.cmbArucoDictionary->addItem("AprilTag 36h11", papertracker_dictionary::PAPERTRACKER_DICT_APRILTAG_36h11);
 
+    ui.cmbMarkerIDMode->addItem("Any", papertracker_marker_id_mode::PAPERTRACKER_MARKER_ID_MODE_ANY);
+    ui.cmbMarkerIDMode->addItem("Sequential", papertracker_marker_id_mode::PAPERTRACKER_MARKER_ID_MODE_SEQUENTIAL);
+
     ui.cmbArucoContrastMethod->addItem("Auto (Continuous)", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_CONTINUOUS_AUTO);
     ui.cmbArucoContrastMethod->addItem("Auto (Locked)", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_LOCKED_AUTO);
     ui.cmbArucoContrastMethod->addItem("Global", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_GLOBAL);
@@ -38,16 +41,8 @@ PaperTrackerDialog::PaperTrackerDialog() : // NOLINT(cppcoreguidelines-pro-type-
     tie_setting(s.use_mjpeg, ui.cbUseMJPEG);
     tie_setting(s.aruco_marker_size_mm, ui.sbMarkerSize);
     tie_setting(s.number_of_markers, ui.sbNumberOfMarkers);
+    tie_setting(s.marker_id_mode, ui.cmbMarkerIDMode);
     tie_setting(s.first_marker_id, ui.sbFirstMarkerID);
-    tie_setting(s.auto_detect_marker_ids, ui.cbAutoDetectMarkerIDs);
-
-    // The ID range only applies when automatic ID detection is off.
-    auto update_id_range_enabled = [this](bool auto_detect) {
-        ui.sbFirstMarkerID->setEnabled(!auto_detect);
-        ui.sbNumberOfMarkers->setEnabled(!auto_detect);
-    };
-    connect(ui.cbAutoDetectMarkerIDs, &QCheckBox::toggled, this, update_id_range_enabled);
-    update_id_range_enabled(ui.cbAutoDetectMarkerIDs->isChecked());
     tie_setting(s.head_circumference_cm, ui.sbHeadCircumference);
     tie_setting(s.marker_height_cm, ui.sbMarkerHeight);
     tie_setting(s.aruco_dictionary, ui.cmbArucoDictionary);
@@ -57,6 +52,14 @@ PaperTrackerDialog::PaperTrackerDialog() : // NOLINT(cppcoreguidelines-pro-type-
     tie_setting(s.marker_min_angle, ui.sbMarkerMinimumAngle);
     tie_setting(s.marker_max_angle, ui.sbMarkerMaximumAngle);
     tie_setting(s.contrast_method, ui.cmbArucoContrastMethod);
+
+    auto update_id_range_enabled = [this]() {
+        // The first marker ID only applies in Sequential mode.
+        const bool sequential_mode = ui.cmbMarkerIDMode->currentData().toInt() == PAPERTRACKER_MARKER_ID_MODE_SEQUENTIAL;
+        ui.sbFirstMarkerID->setEnabled(sequential_mode);
+    };
+    connect(ui.cmbMarkerIDMode, &QComboBox::currentIndexChanged, this, update_id_range_enabled);
+    update_id_range_enabled();
 
     connect(ui.buttonBox, SIGNAL(accepted()), this, SLOT(doOK()));
     connect(ui.buttonBox, SIGNAL(rejected()), this, SLOT(doCancel()));

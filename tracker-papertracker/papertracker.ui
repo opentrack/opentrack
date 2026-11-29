@@ -10,7 +10,7 @@
     <x>0</x>
     <y>0</y>
     <width>353</width>
-    <height>722</height>
+    <height>754</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -60,7 +60,7 @@
         </property>
        </widget>
       </item>
-      <item row="4" column="2">
+      <item row="3" column="2">
        <widget class="QSpinBox" name="sbNumberOfMarkers">
         <property name="minimum">
          <number>1</number>
@@ -97,7 +97,7 @@
         </property>
        </widget>
       </item>
-      <item row="4" column="1">
+      <item row="3" column="1">
        <widget class="QLabel" name="label_12">
         <property name="text">
          <string>Number of markers</string>
@@ -124,7 +124,7 @@
       <item row="1" column="2">
        <widget class="QComboBox" name="cmbArucoDictionary"/>
       </item>
-      <item row="3" column="2">
+      <item row="5" column="2">
        <widget class="QSpinBox" name="sbFirstMarkerID">
         <property name="minimum">
          <number>0</number>
@@ -134,12 +134,15 @@
         </property>
        </widget>
       </item>
-      <item row="5" column="1" colspan="2">
-       <widget class="QCheckBox" name="cbAutoDetectMarkerIDs">
+      <item row="4" column="1">
+       <widget class="QLabel" name="label_18">
         <property name="text">
-         <string>Detect marker IDs automatically</string>
+         <string>Marker IDs</string>
         </property>
        </widget>
+      </item>
+      <item row="4" column="2">
+       <widget class="QComboBox" name="cmbMarkerIDMode"/>
       </item>
       <item row="10" column="2">
        <widget class="QComboBox" name="cmbArucoContrastMethod"/>
@@ -151,7 +154,7 @@
         </property>
        </widget>
       </item>
-      <item row="3" column="1">
+      <item row="5" column="1">
        <widget class="QLabel" name="label_13">
         <property name="text">
          <string>First marker ID</string>
@@ -372,11 +375,12 @@
   <tabstop>btnCameraSettings</tabstop>
   <tabstop>cmbArucoDictionary</tabstop>
   <tabstop>sbMarkerSize</tabstop>
-  <tabstop>sbFirstMarkerID</tabstop>
   <tabstop>sbNumberOfMarkers</tabstop>
-  <tabstop>cbAutoDetectMarkerIDs</tabstop>
+  <tabstop>cmbMarkerIDMode</tabstop>
+  <tabstop>sbFirstMarkerID</tabstop>
   <tabstop>sbMarkerMinimumAngle</tabstop>
   <tabstop>sbMarkerMaximumAngle</tabstop>
+  <tabstop>cmbArucoContrastMethod</tabstop>
   <tabstop>sbHeadCircumference</tabstop>
   <tabstop>sbMarkerHeight</tabstop>
   <tabstop>btnHelp</tabstop>
