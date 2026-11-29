@@ -8,6 +8,7 @@
 #include <stdio.h>
 
 #include <windows.h>
+#include <tlhelp32.h>
 
 #define FREETRACK_MUTEX "FT_Mutext"
 #define FT_MM_DATA "FT_SharedMem"
@@ -58,6 +59,13 @@ static double r = 0, p = 0, y = 0, tx = 0, ty = 0, tz = 0;
 
 static bool FTCreateMapping(void);
 static void FTDestroyMapping(void);
+static bool opentrack_present(void);
+
+/* same values as NPRESULT in NaturalPoint's SDK */
+enum {
+    NP_OK = 0,
+    NP_ERR_DEVICE_NOT_PRESENT = 1,
+};
 static __inline double clamp(double x, double xmin, double xmax);
 static __inline double clamp_(double x);
 
@@ -295,10 +303,17 @@ NP_EXPORT(int) NP_GetData(tir_data_t * data)
 #if DEBUG
     int recv = 0;
 #endif
+    /* don't claim a device while opentrack isn't around, so that games
+     * fall back to their own view controls. once the mapping exists keep
+     * going as before, so stopping and restarting tracking mid-game works. */
+    if (!pMemData && !opentrack_present())
+        return NP_ERR_DEVICE_NOT_PRESENT;
+
     if (!FTCreateMapping())
     {
         dbg_report("Can't open mapping\n");
-        return 0;
+        /* used to return success here without filling in `data' */
+        return NP_ERR_DEVICE_NOT_PRESENT;
     }
 
     if (pMemData)
@@ -486,7 +501,7 @@ NP_EXPORT(int) NP_ReCenter(void)
 
 NP_EXPORT(int) NP_RegisterProgramProfileID(unsigned short id)
 {
-    if (FTCreateMapping())
+    if ((pMemData || opentrack_present()) && FTCreateMapping())
         pMemData->GameId = id;
     dbg_report("RegisterProgramProfileID request: %d\n", id);
     return 0;
@@ -499,7 +514,12 @@ NP_EXPORT(int) NP_RegisterWindowHandle(HWND hwnd)
 {
     UNUSED(hwnd);
     dbg_report("RegisterWindowHandle request: %p\n", (void*) hwnd);
-    return (int) 0;
+    /* this is where games set up head tracking. with opentrack not
+     * running, report no device the way NaturalPoint's own DLL does
+     * without its software, so the game keeps its view controls. */
+    if (!opentrack_present())
+        return NP_ERR_DEVICE_NOT_PRESENT;
+    return NP_OK;
 }
 /******************************************************************
  *              NP_RequestData (NPCLIENT.15)
@@ -538,7 +558,9 @@ NP_EXPORT(int) NP_StartDataTransmission(void)
 {
     dbg_report("StartDataTransmission request.\n");
 
-    return (int) 0;
+    if (!pMemData && !opentrack_present())
+        return NP_ERR_DEVICE_NOT_PRESENT;
+    return NP_OK;
 }
 /******************************************************************
  *              NP_StopCursor (NPCLIENT.19)
@@ -580,6 +602,59 @@ static bool FTCreateMapping(void)
     hFTMemMap = CreateFileMappingA(INVALID_HANDLE_VALUE, 0, PAGE_READWRITE, 0, sizeof(FTMemMap), (LPCSTR) FT_MM_DATA);
     pMemData = (FTMemMap *) MapViewOfFile(hFTMemMap, FILE_MAP_WRITE, 0, 0, sizeof(FTMemMap));
     return pMemData != NULL;
+}
+
+/* Whether opentrack is around: either something already holds the shared
+ * memory (opentrack does while tracking), or opentrack.exe is running at
+ * all, so that a game started before pressing Start still gets tracking. */
+static bool opentrack_present(void)
+{
+    /* NP_GetData() gets called every frame, don't walk the process
+     * list that often */
+    static ULONGLONG last_check = 0;
+    static bool last_result = false;
+    const ULONGLONG now = GetTickCount64();
+
+    if (last_check != 0 && now - last_check < 1000)
+        return last_result;
+    last_check = now;
+
+    HANDLE map = OpenFileMappingA(FILE_MAP_READ, FALSE, FT_MM_DATA);
+    if (map)
+    {
+        CloseHandle(map);
+        last_result = true;
+        return true;
+    }
+
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snap == INVALID_HANDLE_VALUE)
+    {
+        last_result = true; /* can't tell, keep the old behavior */
+        return true;
+    }
+
+    bool found = false;
+    PROCESSENTRY32W entry;
+    entry.dwSize = sizeof(entry);
+
+    if (Process32FirstW(snap, &entry))
+    {
+        do
+        {
+            if (lstrcmpiW(entry.szExeFile, L"opentrack.exe") == 0)
+            {
+                found = true;
+                break;
+            }
+        }
+        while (Process32NextW(snap, &entry));
+    }
+
+    CloseHandle(snap);
+    dbg_report("opentrack_present: %d\n", (int) found);
+    last_result = found;
+    return found;
 }
 
 static void FTDestroyMapping(void)
