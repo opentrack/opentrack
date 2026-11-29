@@ -87,6 +87,40 @@ which:
 6. optionally creates a DMG if `create-dmg` is installed
    (`brew install create-dmg`). Without it the install still succeeds.
 
+## Building with MacPorts instead of Homebrew
+
+MacPorts' Qt 6 works too:
+
+```
+sudo port install qt6 create-dmg
+```
+
+MacPorts keeps Qt 6's tools (`macdeployqt`, `lupdate`, ...) in
+`/opt/local/libexec/qt6/bin`, which is not on `PATH`. Add it in the shell
+you build from, then configure and install as above (the Homebrew-specific
+`-D...` flags aren't needed):
+
+```
+export PATH="/opt/local/libexec/qt6/bin:$PATH"
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target install
+```
+
+Expect `install_name_tool` errors about `librsvg-2.2.dylib` from
+`macdeployqt`: MacPorts builds librsvg (pulled in through ffmpeg for Qt
+Multimedia) without spare header space. `fixup-bundle.sh` finishes the job
+with shorter `@loader_path/` references, so the bundle still ends up
+self-contained.
+
+## Optional SDKs
+
+`SDK_*` options such as `SDK_XPLANE` are paths, not on/off switches; leave
+one empty to disable it.
+
+- `SDK_XPLANE`: the X-Plane SDK folder (contains `CHeaders/` and
+  `Libraries/Mac/`). The plugin lands in `build/install/xplane/` and in the
+  DMG's `Xplane-Plugin` folder.
+
 ## First run
 
 macOS will ask for permissions:
@@ -119,6 +153,19 @@ Either the build-tree app was launched (see above, use the install
 target), or the profile has empty module selections left over from such a
 launch. Pick the tracker/protocol/filter in the dropdowns again, or delete
 `~/Documents/opentrack-2.3/default.ini`.
+
+### App aborts at launch with "no Qt platform plugin could be initialized"
+
+Qt loaded its platform plugin from the Qt installation instead of the
+bundle, which drags in a second copy of QtCore/QtGui. The install step
+writes `Contents/Resources/qt.conf` to prevent this; check that it exists.
+To diagnose, run
+
+```
+QT_DEBUG_PLUGINS=1 build/install/opentrack.app/Contents/MacOS/opentrack
+```
+
+and look for plugin paths outside the bundle.
 
 ### App is killed at launch with a signature error
 

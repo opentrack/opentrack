@@ -42,6 +42,12 @@ cp -r "$install/Plugins" "$install/$APPNAME.app/Contents/MacOS/"
 macdeployqt "$install/$APPNAME.app" -libpath="$install/Library"
 #sh "$dir/install-fail-tool" "$install/$APPNAME.app/Contents/Frameworks"
 
+# Some macdeployqt builds (e.g. MacPorts Qt 6) don't write qt.conf. Without it
+# Qt searches its compiled-in plugin dir first, loads the platform plugin from
+# the Qt install, pulls in a second QtCore/QtGui and aborts at startup.
+mkdir -p "$install/$APPNAME.app/Contents/Resources"
+printf '[Paths]\nPlugins = PlugIns\n' > "$install/$APPNAME.app/Contents/Resources/qt.conf"
+
 # macdeployqt only fixes up Qt. Make the rest of the bundle self-contained:
 # copy in Homebrew-referenced libraries, rewrite absolute references and
 # drop run paths that point back at the build machine. Without this the
@@ -79,6 +85,15 @@ codesign --verify --deep --strict "$install/$APPNAME.app"
 # installer image is skipped.
 if command -v create-dmg > /dev/null 2>&1; then
     rm -rf $install/../*.dmg
+
+    # The X-Plane plugin is only built when SDK_XPLANE is set; don't ask
+    # create-dmg to add a folder that doesn't exist.
+    if [ -d "$install/xplane" ]; then
+        set -- --add-folder "Xplane-Plugin" "$install/xplane" 420 40
+    else
+        set --
+    fi
+
     create-dmg \
       --volname "$APPNAME" \
       --volicon "$install/$APPNAME.app/Contents/Resources/$APPNAME.icns" \
@@ -91,7 +106,7 @@ if command -v create-dmg > /dev/null 2>&1; then
       --hide-extension "$APPNAME.app" \
       --no-internet-enable \
       --add-folder "Document" "$install/doc" 20 40 \
-      --add-folder "Xplane-Plugin" "$install/xplane" 420 40 \
+      "$@" \
       --add-folder "thirdparty" "$install/thirdparty" 620 40 \
       "$version.dmg" \
       "$install/$APPNAME.app"
