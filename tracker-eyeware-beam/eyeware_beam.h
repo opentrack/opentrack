@@ -11,10 +11,12 @@
 
 #include "ui_eyeware_beam.h"
 
-#include "eyeware/tracker_client.h"
+#include "eyeware/beam_eye_tracker.h"
 
 #include <QObject>
 #include <QMutex>
+
+#include <memory>
 
 class eyeware_beam_tracker : public QObject, public ITracker
 {
@@ -27,13 +29,15 @@ public:
     void data(double *data) override;
 
 private:
-    void extract_translation(const eyeware::Vector3D& t,
-                             double& translation_x_cm,
-                             double& translation_y_cm,
-                             double& translation_z_cm);
-    void extract_rotation_angles(const eyeware::Matrix3x3& R, double& pitch_deg, double& roll_deg, double& yaw_deg);
+    static void extract_translation(const eyeware::beam_eye_tracker::Vector3D& t,
+                                    double& translation_x_cm,
+                                    double& translation_y_cm,
+                                    double& translation_z_cm);
+    static void extract_rotation_angles(const eyeware::beam_eye_tracker::Matrix3x3& R,
+                                        double& pitch_deg, double& roll_deg, double& yaw_deg);
 
-    eyeware::TrackerClient* tracker_client = nullptr;
+    std::unique_ptr<eyeware::beam_eye_tracker::API> api;
+    eyeware::beam_eye_tracker::Timestamp last_update_timestamp = eyeware::beam_eye_tracker::NULL_DATA_TIMESTAMP;
 
     QMutex mtx;
 
