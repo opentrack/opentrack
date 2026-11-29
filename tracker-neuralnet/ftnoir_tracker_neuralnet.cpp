@@ -697,7 +697,8 @@ void NeuralNetTracker::run()
             preview_.copy_to_widget(*video_widget_);
         }
 
-        update_fps(std::chrono::duration_cast<std::chrono::milliseconds>(clk.now() - t).count() * 1.e-3);
+        // don't truncate to whole milliseconds, e.g. 16.7 ms -> 16 ms reads as 62 fps at 60
+        update_fps(std::chrono::duration<double>(clk.now() - t).count());
     }
 }
 
@@ -961,7 +962,10 @@ void NeuralNetDialog::trans_calib_step()
         ui_.sample_count_display->setText(sample_feedback);
     }
     else
-        startstop_trans_calib(false);
+        // tracker stopped mid-calibration. go through the button so that it
+        // gets unchecked too; calling the slot directly left it checked, so the
+        // next click "stopped" the calibration again instead of starting it
+        ui_.tcalib_button->setChecked(false);
 }
 
 void NeuralNetDialog::startstop_trans_calib(bool start)
