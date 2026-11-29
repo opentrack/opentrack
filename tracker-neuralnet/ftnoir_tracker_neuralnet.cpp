@@ -813,7 +813,13 @@ void NeuralNetDialog::make_resolution_combobox()
     }
 }
 
-NeuralNetDialog::NeuralNetDialog() : trans_calib_(1, 2)
+// The calibrator picks yaw and pitch out of rmat_to_euler(), which returns
+// rotations about z, y, x in that order. The PT tracker's camera frame has
+// z forward, so it passes (1, 2). This tracker's frame has x forward, y up and
+// z to the side (see data()), so pitch is the rotation about z, index 0.
+// Index 2 here is the rotation about the forward axis, i.e. roll, which made
+// the calibration count head tilting instead of nodding as pitch samples.
+NeuralNetDialog::NeuralNetDialog() : trans_calib_(1, 0)
 {
     ui_.setupUi(this);
 
