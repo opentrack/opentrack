@@ -69,6 +69,7 @@ main_window::main_window()
 
     init_tray_menu();
     setVisible(!start_in_tray());
+    update_tray_show_action();
     ensure_tray();
 
     connect(&pose_update_timer, &QTimer::timeout,
@@ -947,9 +948,11 @@ void main_window::toggle_restore_from_tray(QSystemTrayIcon::ActivationReason e)
 
     const bool is_minimized = isHidden() || !tray_enabled();
 
-    menu_action_show.setText(!isHidden() ? tr("Show the Octopus") : tr("Hide the Octopus"));
+    if (is_minimized)
+        setWindowState(windowState() & ~Qt::WindowMinimized);
 
     setVisible(is_minimized);
+    update_tray_show_action();
 
     if (is_minimized)
     {
@@ -965,6 +968,11 @@ void main_window::toggle_restore_from_tray(QSystemTrayIcon::ActivationReason e)
     }
 }
 
+void main_window::update_tray_show_action()
+{
+    menu_action_show.setText(isHidden() ? tr("Show the Octopus") : tr("Hide the Octopus"));
+}
+
 bool main_window::maybe_hide_to_tray(QEvent* e)
 {
     if (e->type() == QEvent::WindowStateChange &&
@@ -974,6 +982,7 @@ bool main_window::maybe_hide_to_tray(QEvent* e)
         e->accept();
         ensure_tray();
         hide();
+        update_tray_show_action();
 
         return true;
     }
