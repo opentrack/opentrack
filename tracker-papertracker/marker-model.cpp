@@ -8,6 +8,7 @@
 #include "papertracker-util.h"
 #include "marker-pose-refinement-solver.h"
 #include "config.h"
+#include <algorithm>
 
 #if __has_include(<opencv2/calib3d.hpp>)
 #   include <opencv2/calib3d.hpp>
@@ -63,9 +64,9 @@ namespace papertracker {
         if (!build_required)
             return;
 
-        rvecs.clear();
-        tvecs.clear();
-
+        /* Existing entries in rvecs and tvecs are overwritten without being cleared. This is intentional and is
+           meant to prevent unnecessary heap allocations from entries being removed and reinserted.
+        */
         rvecs[key_marker_id] = cv::Vec3d();
         tvecs[key_marker_id] = cv::Vec3d();
 
@@ -82,8 +83,8 @@ namespace papertracker {
                 continue;
 
             for (auto &[target_id, observation] : adjacency_it->second) {
-                if (rvecs.count(target_id) != 0)
-                    continue;
+                if (std::find(reference_id_queue.begin(), reference_id_queue.end(), target_id) != reference_id_queue.end())
+                    continue; // already placed during this build
 
 #if CV_MAJOR_VERSION >= 5
                 cv::Vec3d rvec_local;
@@ -152,8 +153,8 @@ namespace papertracker {
 
     /* Get a list of markers expected to be facing the camera at a maximum  angle of max_angle for the given head pose.
     */
-    std::vector<int> MarkerModel::get_expected_visible_markers(const cv::Vec3d &head_rvec, const cv::Vec3d &head_tvec, const cv::Vec3d &origin_rvec, const cv::Vec3d &origin_tvec, double max_angle) {
-        std::vector<int> visible;
+    void MarkerModel::get_expected_visible_markers(const cv::Vec3d &head_rvec, const cv::Vec3d &head_tvec, const cv::Vec3d &origin_rvec, const cv::Vec3d &origin_tvec, double max_angle, std::vector<int> &visible) {
+        visible.clear();
 
         cv::Matx33d R_origin;
         cv::Rodrigues(origin_rvec, R_origin);
@@ -175,8 +176,6 @@ namespace papertracker {
             if (angle <= max_angle)
                 visible.push_back(marker_id);
         }
-
-        return visible;
     }
 
     /*  Compute pose for the marker model from a list of selected markers as a single unit.

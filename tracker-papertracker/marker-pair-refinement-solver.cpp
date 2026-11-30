@@ -42,7 +42,7 @@ bool MarkerPairRefinementSolver::operator()(cv::InputOutputArray param, cv::Outp
     cv::Vec3d relative_tvec = { param_mat.at<double>(3), param_mat.at<double>(4), param_mat.at<double>(5) };
 
     // Retrieve samples for current marker pair.
-    const auto samples = pair_samples[current_pair];
+    const auto &samples = pair_samples[current_pair];
 
     const auto num_samples = samples.size();
     if (num_samples == 0)
@@ -188,21 +188,22 @@ bool MarkerPairRefinementSolver::refine_pair(int parent_id, int child_id, cv::Ve
     this->dist_coeffs.assign(dist_coeffs.begin(), dist_coeffs.end());
 
     // Refine relative pose using Levenberg-Marquardt solver.
-    cv::Mat_<double> relative_pose = {
+    double relative_pose_data[6] = {
         relative_rvec[0], relative_rvec[1], relative_rvec[2],
         relative_tvec[0], relative_tvec[1], relative_tvec[2]
     };
-    
+    cv::Mat relative_pose(6, 1, CV_64F, relative_pose_data);
+
     const auto report = lm_solver->run(relative_pose);
 
     // Update relative pose rvec and tvec vectors.
-    relative_rvec[0] = relative_pose(0);
-    relative_rvec[1] = relative_pose(1);
-    relative_rvec[2] = relative_pose(2);
+    relative_rvec[0] = relative_pose_data[0];
+    relative_rvec[1] = relative_pose_data[1];
+    relative_rvec[2] = relative_pose_data[2];
 
-    relative_tvec[0] = relative_pose(3);
-    relative_tvec[1] = relative_pose(4);
-    relative_tvec[2] = relative_pose(5);
+    relative_tvec[0] = relative_pose_data[3];
+    relative_tvec[1] = relative_pose_data[4];
+    relative_tvec[2] = relative_pose_data[5];
 
     return report.found;
 }

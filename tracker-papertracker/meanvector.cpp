@@ -11,9 +11,12 @@
 
 namespace papertracker {
     MeanVector::MeanVector(VectorType type) : type(type), outliers_removed_(true), outliers_removed_std_dev(0), max_sample_count(PAPERTRACKER_MAX_VECTOR_SAMPLES)
-    {}
+    {
+        vectors.reserve(max_sample_count);
+    }
 
     MeanVector::MeanVector(const cv::Vec3d &v, VectorType type) : type(type), outliers_removed_(true), outliers_removed_std_dev(0), max_sample_count(PAPERTRACKER_MAX_VECTOR_SAMPLES) {
+        vectors.reserve(max_sample_count);
         vectors.push_back(v);
         cached_value = v;
     }
