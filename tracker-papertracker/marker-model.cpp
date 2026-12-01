@@ -59,7 +59,7 @@ namespace papertracker {
 
     /* Build a representation of the marker set where the key marker is at the origin.
     */
-    void MarkerModel::build(int key_marker_id, double marker_size_cm, const cv::Matx33d &camera_matrix, const std::vector<double> &dist_coeffs) {
+    void MarkerModel::build(int key_marker_id, size_t max_markers, double marker_size_cm, const cv::Matx33d &camera_matrix, const std::vector<double> &dist_coeffs) {
         if (!build_required)
             return;
 
@@ -84,6 +84,9 @@ namespace papertracker {
             for (auto &[target_id, observation] : adjacency_it->second) {
                 if (rvecs.count(target_id) != 0)
                     continue;
+
+                if (!has_marker(target_id) && rvecs.size() >= max_markers)
+                    continue; // model is full; only markers placed by an earlier build may be placed again
 
 #if CV_MAJOR_VERSION >= 5
                 cv::Vec3d rvec_local;
