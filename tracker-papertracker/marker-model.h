@@ -21,7 +21,7 @@ namespace papertracker {
     public:
         MarkerModel();
         void update(const std::vector<marker_detection_info> &detections);
-        void build(int key_marker_id, double marker_size_cm, const cv::Matx33d &camera_matrix, const std::vector<double> &dist_coeffs);
+        void build(int key_marker_id, size_t max_markers, double marker_size_cm, const cv::Matx33d &camera_matrix, const std::vector<double> &dist_coeffs);
         bool has_marker(int id) const;
         size_t num_markers() const;
         void set_image_point_offset(const cv::Vec2f &image_point_offset);

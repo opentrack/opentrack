@@ -168,6 +168,7 @@ private:
     void update_marker_streaks(const std::vector<marker_detection_info> &detections);
     double get_marker_stability_score(int id) const;
     bool is_marker_stable(int id) const;
+    size_t max_model_markers() const;
     bool limit_initial_markers(std::vector<marker_detection_info> &detections, const std::vector<size_t> &key_markers);
     const std::vector<marker_detection_info> &get_stable_markers(const std::vector<marker_detection_info> &detections);
     bool update_marker_model_at_pose(const cv::Vec3d &pose_rvec, const std::vector<marker_detection_info> &detections, int max_visits, double marker_size_cm);

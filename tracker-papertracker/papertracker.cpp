@@ -212,7 +212,7 @@ bool PaperTracker::process_frame(cv::Mat &frame, const cv::Rect2i *roi)
            against false detections corrupting a running model. If there are more new markers than
            there are free slots in the model, keep only those that have been stable the longest.
         */
-        const size_t limit = static_cast<size_t>(std::max(static_settings.number_of_markers, 1));
+        const size_t limit = max_model_markers();
         const size_t free_slots = limit > marker_model.num_markers() ? limit - marker_model.num_markers() : 0;
 
         frame_data.admitted_new_markers.clear();
@@ -408,7 +408,7 @@ bool PaperTracker::process_frame(cv::Mat &frame, const cv::Rect2i *roi)
     if (has_key_marker && !frame_data.selected_markers.empty()) {
         /* Build marker model.
         */
-        marker_model.build(key_marker_id, marker_size_cm, camera_matrix, dist_coeffs);
+        marker_model.build(key_marker_id, max_model_markers(), marker_size_cm, camera_matrix, dist_coeffs);
 
         bool head_pose_solved = false;
         bool model_updated = false;
@@ -870,8 +870,19 @@ cv::Vec3d PaperTracker::get_approximate_head_origin(const std::vector<cv::Vec3d>
 
 /* Add the given detections to the marker model if the angle bin for pose_rvec has been visited fewer than max_visits times.
    The model is rebuilt so that later checks in the same frame (marker count, expected visible markers) see any new markers.
+
+   The detections must include at least one solved marker already in the model (or the key marker, before the model
+   is first built). A frame without one would add pairs that link its new markers to each other but not to the key
+   marker. Those markers wouldn't count against the marker limit, and a later frame could connect them all at once.
 */
 bool PaperTracker::update_marker_model_at_pose(const cv::Vec3d &pose_rvec, const std::vector<marker_detection_info> &detections, int max_visits, double marker_size_cm) {
+    const bool has_anchor = std::any_of(detections.begin(), detections.end(), [this](const marker_detection_info &marker) {
+        return marker.solved && (marker.id == key_marker_id || marker_model.has_marker(marker.id));
+    });
+
+    if (!has_anchor)
+        return false;
+
     cv::Matx33d R;
     cv::Rodrigues(pose_rvec, R);
     const auto euler = rotation_matrix_to_euler_zyx(R);
@@ -881,7 +892,7 @@ bool PaperTracker::update_marker_model_at_pose(const cv::Vec3d &pose_rvec, const
 
     marker_model.update(detections);
     marker_model.add_visit(euler[0], euler[1]);
-    marker_model.build(key_marker_id, marker_size_cm, camera_matrix, dist_coeffs);
+    marker_model.build(key_marker_id, max_model_markers(), marker_size_cm, camera_matrix, dist_coeffs);
 
     return true;
 }
@@ -925,6 +936,12 @@ double PaperTracker::get_marker_stability_score(int id) const {
     return static_cast<double>(it->second.count) / PAPERTRACKER_MARKER_STABILITY_SCORE_FRAMES;
 }
 
+/* Get the maximum number of markers the marker model may hold.
+*/
+size_t PaperTracker::max_model_markers() const {
+    return static_cast<size_t>(std::max(static_settings.number_of_markers, 1));
+}
+
 /* Determine if a marker's stability score is high enough for its detections to be used to update the marker model.
 */
 bool PaperTracker::is_marker_stable(int id) const {
@@ -936,7 +953,7 @@ bool PaperTracker::is_marker_stable(int id) const {
    the same head setup. The kept detections are placed with the key markers first. Returns true if any were dropped.
 */
 bool PaperTracker::limit_initial_markers(std::vector<marker_detection_info> &detections, const std::vector<size_t> &key_markers) {
-    const size_t limit = static_cast<size_t>(std::max(static_settings.number_of_markers, 1));
+    const size_t limit = max_model_markers();
 
     if (detections.size() <= limit || key_markers.empty())
         return false;
