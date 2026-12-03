@@ -317,38 +317,20 @@ namespace papertracker {
         if (smaller_width <= 0)
             return 0;
 
-        // Crop the image into two equal halves split along the line of symmetry.
-        cv::Mat left = image(cv::Rect(line_of_symmetry_x - smaller_width, 0, smaller_width, image_height));
-        cv::Mat right = image(cv::Rect(line_of_symmetry_x, 0, smaller_width, image_height));
+        CV_Assert(image.type() == CV_8UC1);
 
-        // Flip the left half horizontally so it mirrors onto the right
-        cv::Mat flipped_left;
-        cv::flip(left, flipped_left, 1);
+        // Mirror the left half onto the right half and count the pixels that are non-zero in both.
+        int count = 0;
 
-        // Create binary mask for the left half.
-        cv::Mat left_mask;
-        if (flipped_left.channels() == 3)
-            cv::cvtColor(flipped_left, left_mask,  cv::COLOR_BGR2GRAY);
-        else
-            left_mask = flipped_left.clone();
+        for (int y = 0; y < image_height; ++y) {
+            const uchar *row = image.ptr<uchar>(y);
 
-        cv::threshold(left_mask, left_mask,  0, 255, cv::THRESH_BINARY);
+            for (int k = 0; k < smaller_width; ++k)
+                if (row[line_of_symmetry_x - 1 - k] != 0 && row[line_of_symmetry_x + k] != 0)
+                    ++count;
+        }
 
-        // Create binary mask for the right half.
-        cv::Mat right_mask;
-        if (right.channels() == 3)
-            cv::cvtColor(right, right_mask, cv::COLOR_BGR2GRAY);
-        else
-            right_mask = right.clone();
-
-        cv::threshold(right_mask, right_mask, 0, 255, cv::THRESH_BINARY);
-
-        // Bitwise AND the two halves.
-        cv::Mat overlap;
-        cv::bitwise_and(left_mask, right_mask, overlap);
-
-        // Count and return the number of matching pixels.
-        return cv::countNonZero(overlap);
+        return count;
     }
 
     /* Find the vertical line that divides the detected markers into roughly symmetrical
@@ -356,8 +338,10 @@ namespace papertracker {
        marker at either end of a set is undetected for any reason the bounding box
        midpoint will no longer represent the marker set's actual midpoint. This algorithm
        can, at least in some cases, give a better estimate than the naive approach.
+
+       The extents and image_buffer parameters are caller-owned scratch buffers.
     */
-    float get_marker_line_of_symmetry(const std::vector<std::array<cv::Point2f, 4>> &markers) {
+    float get_marker_line_of_symmetry(const std::vector<std::array<cv::Point2f, 4>> &markers, std::vector<float> &extents, cv::Mat &image_buffer) {
         if (markers.size() == 0)
             return 0;
 
@@ -366,7 +350,7 @@ namespace papertracker {
 
         // Collect the minimum and maximum X values for each marker. The midpoints between
         // these extents represent potential lines of symmetry for the marker set.
-        std::vector<float> extents;
+        extents.clear();
         for (const auto &marker : markers) {
             float min_x = marker.at(0).x - rect.x;
             float max_x = marker.at(0).x - rect.x;
@@ -385,22 +369,29 @@ namespace papertracker {
             return a < b;
         });
 
-        // Create an image the same size as the bounding box for the markers.
-        cv::Mat image(rect.height, rect.width, CV_8UC1, cv::Scalar(0));
+        // Create an image the same size as the bounding box for the markers. This is a view into a buffer
+        // that only grows to prevent from having to reallocate the image every time the box changes.
+        const int image_rows = static_cast<int>(rect.height);
+        const int image_cols = static_cast<int>(rect.width);
 
-        // Represent marker corners using integer values (fillPoly requires integer values).
-        std::vector<std::vector<cv::Point2i>> int_markers;
-        for (auto marker : markers) {
-            std::vector<cv::Point2i> points;
+        if (image_rows <= 0 || image_cols <= 0)
+            return rect.x;
 
-            for (const auto &p : marker)
-                points.push_back(cv::Point2i(p.x - rect.x, p.y - rect.y));
+        if (image_buffer.rows < image_rows || image_buffer.cols < image_cols)
+            image_buffer.create(std::max(image_buffer.rows, image_rows), std::max(image_buffer.cols, image_cols), CV_8UC1);
 
-            int_markers.push_back(points);
+        cv::Mat image = image_buffer(cv::Rect(0, 0, image_cols, image_rows));
+        image.setTo(cv::Scalar(0));
+
+        // Draw the markers in solid white, using integer corner coordinates (required by fillConvexPoly).
+        for (const auto &marker : markers) {
+            std::array<cv::Point2i, 4> points;
+
+            for (size_t i = 0; i < marker.size(); ++i)
+                points[i] = cv::Point2i(marker[i].x - rect.x, marker[i].y - rect.y);
+
+            cv::fillConvexPoly(image, points.data(), static_cast<int>(points.size()), cv::Scalar(255));
         }
-
-        // Draw the markers in solid white.
-        cv::fillPoly(image, int_markers, cv::Scalar(255));
 
         // Use marker extents to find the best line of symmetry.
         int best_score = 0;
