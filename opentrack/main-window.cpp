@@ -69,6 +69,9 @@ main_window::main_window()
 
     init_tray_menu();
     setVisible(!start_in_tray());
+    // init_tray_menu() ran while the window was still hidden, so the
+    // show/hide entry said "Show" even though the window was visible
+    update_tray_show_action();
     ensure_tray();
 
     connect(&pose_update_timer, &QTimer::timeout,
@@ -415,6 +418,13 @@ void main_window::refresh_profile_list()
     if (list == profile_list)
         return;
 
+    // the active profile's file is gone, e.g. deleted or renamed through
+    // "Open configuration directory". switch to the default one for real
+    // further below instead of only showing it in the combobox while the
+    // settings stay bound to the missing file. skip this on the first fill
+    // at startup, where init_profiles() selects the profile itself.
+    const bool active_profile_gone = !profile_list.isEmpty() && !list.contains(current);
+
     if (!list.contains(current))
         current = OPENTRACK_DEFAULT_PROFILE;
 
@@ -431,6 +441,9 @@ void main_window::refresh_profile_list()
         ui.iconcomboProfile->setItemIcon(i, icon);
 
     ui.iconcomboProfile->setCurrentText(current);
+
+    if (active_profile_gone)
+        set_profile(current);
 }
 
 
@@ -947,9 +960,13 @@ void main_window::toggle_restore_from_tray(QSystemTrayIcon::ActivationReason e)
 
     const bool is_minimized = isHidden() || !tray_enabled();
 
-    menu_action_show.setText(!isHidden() ? tr("Show the Octopus") : tr("Hide the Octopus"));
+    // a window hidden by minimizing to tray keeps its minimized state,
+    // and showing it again would only bring it back minimized to the taskbar
+    if (is_minimized)
+        setWindowState(windowState() & ~Qt::WindowMinimized);
 
     setVisible(is_minimized);
+    update_tray_show_action();
 
     if (is_minimized)
     {
@@ -965,6 +982,11 @@ void main_window::toggle_restore_from_tray(QSystemTrayIcon::ActivationReason e)
     }
 }
 
+void main_window::update_tray_show_action()
+{
+    menu_action_show.setText(isHidden() ? tr("Show the Octopus") : tr("Hide the Octopus"));
+}
+
 bool main_window::maybe_hide_to_tray(QEvent* e)
 {
     if (e->type() == QEvent::WindowStateChange &&
@@ -974,6 +996,7 @@ bool main_window::maybe_hide_to_tray(QEvent* e)
         e->accept();
         ensure_tray();
         hide();
+        update_tray_show_action();
 
         return true;
     }
