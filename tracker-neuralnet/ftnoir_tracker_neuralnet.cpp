@@ -697,7 +697,8 @@ void NeuralNetTracker::run()
             preview_.copy_to_widget(*video_widget_);
         }
 
-        update_fps(std::chrono::duration_cast<std::chrono::milliseconds>(clk.now() - t).count() * 1.e-3);
+        // don't truncate to whole milliseconds, e.g. 16.7 ms -> 16 ms reads as 62 fps at 60
+        update_fps(std::chrono::duration<double>(clk.now() - t).count());
     }
 }
 
@@ -812,7 +813,13 @@ void NeuralNetDialog::make_resolution_combobox()
     }
 }
 
-NeuralNetDialog::NeuralNetDialog() : trans_calib_(1, 2)
+// The calibrator picks yaw and pitch out of rmat_to_euler(), which returns
+// rotations about z, y, x in that order. The PT tracker's camera frame has
+// z forward, so it passes (1, 2). This tracker's frame has x forward, y up and
+// z to the side (see data()), so pitch is the rotation about z, index 0.
+// Index 2 here is the rotation about the forward axis, i.e. roll, which made
+// the calibration count head tilting instead of nodding as pitch samples.
+NeuralNetDialog::NeuralNetDialog() : trans_calib_(1, 0)
 {
     ui_.setupUi(this);
 
@@ -961,7 +968,10 @@ void NeuralNetDialog::trans_calib_step()
         ui_.sample_count_display->setText(sample_feedback);
     }
     else
-        startstop_trans_calib(false);
+        // tracker stopped mid-calibration. go through the button so that it
+        // gets unchecked too; calling the slot directly left it checked, so the
+        // next click "stopped" the calibration again instead of starting it
+        ui_.tcalib_button->setChecked(false);
 }
 
 void NeuralNetDialog::startstop_trans_calib(bool start)

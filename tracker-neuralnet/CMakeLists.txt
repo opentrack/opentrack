@@ -56,7 +56,10 @@ if(OpenCV_FOUND AND ONNXRuntime_FOUND AND OpenMP_FOUND)
 
     if(WIN32)
         if(NOT opentrack-use-onnxruntime-avx-dispatch)
-            otr_install_lib("${ONNXRuntime_RUNTIME}" ".")
+            # env.cpp loads it explicitly from the modules directory and
+            # aborts if it's missing there, so install it next to the module
+            # rather than next to the executable
+            otr_install_lib("${ONNXRuntime_RUNTIME}" "${opentrack-libexec}")
         endif()
     endif()
     if(MSVC)
