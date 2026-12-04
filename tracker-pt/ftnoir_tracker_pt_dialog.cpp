@@ -274,15 +274,18 @@ void TrackerDialog_PT::chroma_key_controls_enable(const QString&)
 
 void TrackerDialog_PT::trans_calib_step()
 {
-    QMutexLocker l(&calibrator_mutex);
-
     if (tracker)
     {
+        QMutexLocker l(&calibrator_mutex);
         Affine X_CM = tracker->pose();
         trans_calib.update(X_CM.R, X_CM.t);
     }
     else
-        startstop_trans_calib(false);
+        // tracker stopped mid-calibration. don't call startstop_trans_calib()
+        // with `calibrator_mutex' held: it locks the same non-recursive mutex,
+        // which deadlocked the GUI thread. going through the button also
+        // unchecks it, which calling the slot directly didn't.
+        ui.tcalib_button->setChecked(false);
 }
 
 void TrackerDialog_PT::save()
