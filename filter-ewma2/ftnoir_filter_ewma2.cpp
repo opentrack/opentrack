@@ -79,6 +79,9 @@ void ewma::filter(const double *input, double *output)
         double alpha = dt/(dt + RC);
         // Calculate the new output position.
         last_output[i] += alpha * (input_value - last_output[i]);
+        // input_value may have been unwrapped past ±180 above
+        if (i >= 3 && fabs(last_output[i]) > half_turn)
+            last_output[i] -= copysign(full_turn, last_output[i]);
         output[i] = last_output[i];
     }
 }
