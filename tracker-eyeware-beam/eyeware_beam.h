@@ -9,6 +9,8 @@
 #pragma once
 
 #include "api/plugin-api.hpp"
+#include "compat/timer.hpp"
+#include "options/options.hpp"
 
 #include "ui_eyeware_beam.h"
 
@@ -19,6 +21,29 @@
 
 #include <memory>
 
+enum eyeware_beam_source : int
+{
+    // Beam's smoothed in-game camera pose, combining head and eye tracking
+    // as configured in the Beam app. Recommended by Eyeware.
+    beam_source_game_camera = 0,
+    // Raw head pose only, for use with opentrack's own filters and curves.
+    beam_source_head_pose = 1,
+};
+
+struct eyeware_beam_settings : options::opts
+{
+    options::value<eyeware_beam_source> source;
+    options::value<double> head_weight;
+    options::value<double> eye_weight;
+
+    eyeware_beam_settings() :
+        opts("eyeware-beam"),
+        source(b, "signal-source", beam_source_game_camera),
+        head_weight(b, "head-weight", 1.0),
+        eye_weight(b, "eye-weight", 1.0)
+    {}
+};
+
 class eyeware_beam_tracker : public QObject, public ITracker
 {
     Q_OBJECT
@@ -28,8 +53,12 @@ public:
     ~eyeware_beam_tracker() override;
     module_status start_tracker(QFrame* frame) override;
     void data(double *data) override;
+    bool center() override;
 
 private:
+    void update_from_game_camera();
+    void update_from_head_pose();
+
     static void extract_translation(const eyeware::beam_eye_tracker::Vector3D& t,
                                     double& translation_x_cm,
                                     double& translation_y_cm,
@@ -37,8 +66,14 @@ private:
     static void extract_rotation_angles(const eyeware::beam_eye_tracker::Matrix3x3& R,
                                         double& pitch_deg, double& roll_deg, double& yaw_deg);
 
+    eyeware_beam_settings s;
+
     std::unique_ptr<eyeware::beam_eye_tracker::API> api;
     eyeware::beam_eye_tracker::Timestamp last_update_timestamp = eyeware::beam_eye_tracker::NULL_DATA_TIMESTAMP;
+
+    // Beam's recentering is a start/end pair, like a hotkey press and release.
+    bool recentering = false;
+    Timer recenter_timer;
 
     QMutex mtx;
 
@@ -60,11 +95,15 @@ public:
     void unregister_tracker() override { tracker = nullptr; }
 
 private:
+    void update_controls();
+
     Ui::eyeware_beam_ui ui;
+    eyeware_beam_settings s;
     eyeware_beam_tracker* tracker = nullptr;
 
 private Q_SLOTS:
     void doOK();
+    void doCancel();
 };
 
 class eyeware_beam_metadata : public Metadata

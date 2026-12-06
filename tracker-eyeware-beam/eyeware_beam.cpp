@@ -16,6 +16,11 @@
 static constexpr double rad_to_deg = 180.0 / M_PI;
 static constexpr double m_to_cm = 100.0;
 static constexpr double epsilon = 0.000001;
+// How long to "hold" Beam's recenter, like a hotkey; a short hold also lets
+// Beam recalibrate eye tracking.
+static constexpr double recenter_hold_ms = 500.0;
+
+using namespace eyeware::beam_eye_tracker;
 
 eyeware_beam_tracker::eyeware_beam_tracker()
 {
@@ -24,6 +29,8 @@ eyeware_beam_tracker::eyeware_beam_tracker()
 eyeware_beam_tracker::~eyeware_beam_tracker()
 {
     QMutexLocker lck(&mtx);
+    if (api && recentering)
+        api->recenter_sim_game_camera_end();
     api.reset();
 }
 
@@ -86,22 +93,62 @@ void eyeware_beam_tracker::extract_rotation_angles(const eyeware::beam_eye_track
     }
 }
 
+void eyeware_beam_tracker::update_from_game_camera()
+{
+    // Beam's smoothed camera pose, sampled at opentrack's rate rather than the
+    // webcam's. It is already filtered and mapped by the Beam app, and combines
+    // head and eye tracking with the weights below (1.0 = as configured in Beam).
+    const SimGameCameraState state = api->sample_smooth_sim_game_camera_state();
+    if (state.timestamp_in_seconds == NULL_DATA_TIMESTAMP)
+        return;
+
+    const SimCameraTransform3D t = api->compute_smooth_sim_game_camera_transform_parameters(
+        state, float(s.eye_weight), float(s.head_weight));
+
+    // Beam uses the FreeTrack angle convention (x left, y up, z forward;
+    // intrinsic roll-yaw-pitch). opentrack's yaw and pitch have the opposite
+    // sign of FreeTrack's, see proto-ft.
+    last_yaw_deg = -t.yaw_in_radians * rad_to_deg;
+    last_pitch_deg = -t.pitch_in_radians * rad_to_deg;
+    last_roll_deg = +t.roll_in_radians * rad_to_deg;
+    last_translation_x_cm = +t.x_in_meters * m_to_cm;
+    last_translation_y_cm = +t.y_in_meters * m_to_cm;
+    last_translation_z_cm = +t.z_in_meters * m_to_cm;
+}
+
+void eyeware_beam_tracker::update_from_head_pose()
+{
+    // Non-blocking poll: only read a new state set when Beam has delivered one.
+    if (!api->wait_for_new_tracking_state_set(last_update_timestamp, 0))
+        return;
+
+    const auto state_set = api->get_latest_tracking_state_set();
+    const auto& head_pose = state_set.user_state().head_pose;
+    if (head_pose.confidence == EW_BET_LOST_TRACKING)
+        return;
+
+    extract_translation(head_pose.translation_from_hcs_to_wcs, last_translation_x_cm,
+                        last_translation_y_cm, last_translation_z_cm);
+    extract_rotation_angles(head_pose.rotation_from_hcs_to_wcs, last_pitch_deg,
+                            last_roll_deg, last_yaw_deg);
+}
+
 void eyeware_beam_tracker::data(double *data)
 {
     QMutexLocker lck(&mtx);
 
-    // Non-blocking poll: only read a new state set when Beam has delivered one.
-    if (api && api->wait_for_new_tracking_state_set(last_update_timestamp, 0))
+    if (api)
     {
-        const auto state_set = api->get_latest_tracking_state_set();
-        const auto& head_pose = state_set.user_state().head_pose;
-        if (head_pose.confidence != EW_BET_LOST_TRACKING)
+        if (recentering && recenter_timer.elapsed_ms() >= recenter_hold_ms)
         {
-            extract_translation(head_pose.translation_from_hcs_to_wcs, last_translation_x_cm,
-                                last_translation_y_cm, last_translation_z_cm);
-            extract_rotation_angles(head_pose.rotation_from_hcs_to_wcs, last_pitch_deg,
-                                    last_roll_deg, last_yaw_deg);
+            api->recenter_sim_game_camera_end();
+            recentering = false;
         }
+
+        if (s.source == beam_source_game_camera)
+            update_from_game_camera();
+        else
+            update_from_head_pose();
     }
 
     data[TX] = last_translation_x_cm;
@@ -112,15 +159,61 @@ void eyeware_beam_tracker::data(double *data)
     data[Roll] = last_roll_deg;
 }
 
+bool eyeware_beam_tracker::center()
+{
+    QMutexLocker lck(&mtx);
+
+    // The raw head pose is centered by opentrack as usual.
+    if (s.source != beam_source_game_camera || !api)
+        return false;
+
+    // Let Beam recenter its camera instead, so opentrack doesn't stack its own
+    // offset on top. Returning true tells opentrack to use identity as center.
+    if (!recentering)
+    {
+        if (!api->recenter_sim_game_camera_start())
+            return false;
+        recentering = true;
+    }
+    recenter_timer.start();
+    return true;
+}
+
 eyeware_beam_dialog::eyeware_beam_dialog()
 {
     ui.setupUi(this);
 
-    connect(ui.buttonBox, SIGNAL(accepted()), this, SLOT(doOK()));
+    ui.source->addItem(tr("Beam game camera (recommended)"), int(beam_source_game_camera));
+    ui.source->addItem(tr("Raw head pose"), int(beam_source_head_pose));
+
+    tie_setting(s.source, ui.source);
+    tie_setting(s.head_weight, ui.head_weight);
+    tie_setting(s.eye_weight, ui.eye_weight);
+
+    connect(ui.source, &QComboBox::currentIndexChanged, this, [this](int) { update_controls(); });
+    update_controls();
+
+    connect(ui.buttonBox, &QDialogButtonBox::accepted, this, &eyeware_beam_dialog::doOK);
+    connect(ui.buttonBox, &QDialogButtonBox::rejected, this, &eyeware_beam_dialog::doCancel);
+}
+
+void eyeware_beam_dialog::update_controls()
+{
+    const bool game_camera = s.source == beam_source_game_camera;
+    ui.head_weight->setEnabled(game_camera);
+    ui.eye_weight->setEnabled(game_camera);
+    ui.game_camera_note->setVisible(game_camera);
 }
 
 void eyeware_beam_dialog::doOK()
 {
+    s.b->save();
+    close();
+}
+
+void eyeware_beam_dialog::doCancel()
+{
+    s.b->reload();
     close();
 }
 

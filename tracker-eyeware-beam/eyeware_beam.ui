@@ -10,7 +10,7 @@
     <x>0</x>
     <y>0</y>
     <width>433</width>
-    <height>180</height>
+    <height>330</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -64,6 +64,87 @@ p, li { white-space: pre-wrap; }
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="settings_group">
+     <property name="title">
+      <string>Signal</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="source_label">
+        <property name="text">
+         <string>Source</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="source"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="head_weight_label">
+        <property name="text">
+         <string>Head tracking weight</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+        <widget class="QDoubleSpinBox" name="head_weight">
+         <property name="toolTip">
+          <string>1.0 uses the Beam app's own setting. Higher values amplify, lower values reduce.</string>
+         </property>
+         <property name="decimals">
+          <number>2</number>
+         </property>
+         <property name="maximum">
+          <double>2.000000000000000</double>
+         </property>
+         <property name="singleStep">
+          <double>0.050000000000000</double>
+         </property>
+         <property name="value">
+          <double>1.000000000000000</double>
+         </property>
+        </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="eye_weight_label">
+        <property name="text">
+         <string>Eye tracking weight</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+        <widget class="QDoubleSpinBox" name="eye_weight">
+         <property name="toolTip">
+          <string>1.0 uses the Beam app's own setting. Higher values amplify, lower values reduce.</string>
+         </property>
+         <property name="decimals">
+          <number>2</number>
+         </property>
+         <property name="maximum">
+          <double>2.000000000000000</double>
+         </property>
+         <property name="singleStep">
+          <double>0.050000000000000</double>
+         </property>
+         <property name="value">
+          <double>1.000000000000000</double>
+         </property>
+        </widget>
+      </item>
+      <item row="3" column="0" colspan="2">
+       <widget class="QLabel" name="game_camera_note">
+        <property name="text">
+         <string>Beam already smooths and maps this signal using its camera profile. For the least lag, set opentrack's filter to "None" and keep the mapping curves linear. Centering in opentrack recenters Beam's camera.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QDialogButtonBox" name="buttonBox">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
@@ -72,7 +153,7 @@ p, li { white-space: pre-wrap; }
       </sizepolicy>
      </property>
      <property name="standardButtons">
-      <set>QDialogButtonBox::Ok</set>
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
      </property>
     </widget>
    </item>
