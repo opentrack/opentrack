@@ -19,6 +19,8 @@
 namespace neuralnet_tracker_ns
 {
 
+class ImagePyramid;
+
 /** Makes a maximum size cropping rect with the given aspect.
  *   @param aspect_w: nominator of the aspect ratio
  *   @param aspect_h: denom of the aspect ratio
@@ -34,7 +36,7 @@ class Preview
 {
 public:
     void init(const cv_video_widget& widget);
-    void copy_video_frame(const cv::Mat& frame);
+    void copy_video_frame(const ImagePyramid& pyramid);
     void draw_gizmos(const std::optional<PoseEstimator::Face>& face,
                      const std::optional<cv::Rect2f>& last_roi,
                      const std::optional<cv::Rect2f>& last_localizer_roi,

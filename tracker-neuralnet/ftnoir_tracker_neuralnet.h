@@ -112,26 +112,42 @@ public:
     // Then fills the pyramid levels. Only allocates on successive calls when image size changes.
     // Also generates greyscale versions.
     void init(const cv::Mat& image);
+    // Level 0 is the full resolution image. Levels become coarser with increasing index.
     const cv::Mat& image(int level=0) const { return images_[level]; }
     const cv::Mat& greyscale(int level=0) const { return greyscale_[level]; }
-    const cv::Mat& coarsest_greyscale() const { return greyscale_[depth_-1]; }
-    const cv::Mat& coarsest_image() const { return images_[depth_-1]; }
     int depth() const { return depth_; }
+
+    // A crop of the pyramid. All images are views into the pyramid, no data is copied.
+    struct Crop
+    {
+        cv::Mat image = {};      // View into the level's color image
+        cv::Mat greyscale = {};  // View into the level's greyscale image
+        cv::Rect2f roi = {};       // The queried roi in the level's coordinate system
+        float scale = 1.f;       // Level to full resolution coordinate scale factor
+    };
+
+    // Returns the crop for the given roi which must be given in full resolution
+    // image coordinates. The matching pyramid level is the coarsest one where the
+    // resolution of the roi is still not smaller than target_resolution. If even the
+    // finest level does not fulfill this, level 0 is used and the network has to
+    // upscale the crop.
+    Crop crop(const cv::Rect2f& roi, int target_resolution) const;
+
+    // Returns a crop spanning the full image on the coarsest pyramid level whose
+    // width is still not smaller than target_resolution. If no level fulfills
+    // this, the finest level (0) is returned.
+    Crop full_view(int target_resolution) const;
+
     static constexpr int max_levels = 4;
 private:
     std::array<cv::Mat, static_cast<std::size_t>(max_levels)> images_ = {}; // Image pyramid
     std::array<cv::Mat, static_cast<std::size_t>(max_levels)> greyscale_ = {};
     int depth_ = 0;
+
+    // Factor which scales coordinates on the given pyramid level to the full
+    // resolution image: full_resolution_coord = level_coord * scale_to_full(level)
+    float scale_to_full(int level) const { return float(images_[0].rows) / images_[level].rows; }
 };
-
-
-// Tries to find a pyramid level for the "desired_roi_with".
-// Given "current_roi_width" on the "current_level" getting the same crop on a coarser or finer level
-// decreases or increases the resolution respectively. Thus this function figures out a level which
-// matches the desired resolution, returning the level with the smallest resolution which is still higher than
-// the desired one.
-// Return scaling factor and desired level.
-std::tuple<float, int> get_matching_level(const ImagePyramid& pyramid, int current_level, float current_roi_width, float desired_roi_width);
 
 
 class NeuralNetTracker : protected virtual QThread, public ITracker

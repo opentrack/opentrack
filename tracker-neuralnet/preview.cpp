@@ -1,4 +1,5 @@
 #include "preview.h"
+#include "ftnoir_tracker_neuralnet.h"
 
 namespace neuralnet_tracker_ns
 {
@@ -25,14 +26,22 @@ void Preview::init(const cv_video_widget& widget)
     preview_size_ = { w, h };
 }
 
-void Preview::copy_video_frame(const cv::Mat& frame)
+void Preview::copy_video_frame(const ImagePyramid &pyramid)
 {
-    cv::Rect roi = make_crop_rect_for_aspect(frame.size(), preview_size_.width, preview_size_.height);
+    const auto& crop = pyramid.full_view(preview_size_.width);
 
-    cv::resize(frame(roi), preview_image_, preview_size_, 0, 0, cv::INTER_NEAREST);
+    cv::Rect roi = make_crop_rect_for_aspect(crop.image.size(), preview_size_.width, preview_size_.height);
 
+    cv::resize(crop.image(roi), preview_image_, preview_size_, 0, 0, cv::INTER_NEAREST);
+
+    // From pyramid level to preview space:
     offset_ = { (float)-roi.x, (float)-roi.y };
     scale_ = float(preview_image_.cols) / float(roi.width);
+    // From original image to preview space:
+    // x' = scale * ((x / crop.scale) - offset)
+    // -> The new scale and offsets:
+    scale_ = scale_ /crop.scale;
+    offset_ = offset_ * crop.scale;
 }
 
 void Preview::draw_gizmos(const std::optional<PoseEstimator::Face>& face,
