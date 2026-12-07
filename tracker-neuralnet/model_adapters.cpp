@@ -273,9 +273,6 @@ std::optional<PoseEstimator::Face> PoseEstimator::run(const cv::Mat& frame, cons
 
     const int patch_size = std::max(box.width, box.height);
 
-    // A degenerate ROI (e.g. the network output a box with negative width)
-    // would make getRectSubPix() or resize() throw, and an exception escaping
-    // the tracker thread terminates the program. Report a lost face instead.
     if (patch_size < 2)
         return {};
 
