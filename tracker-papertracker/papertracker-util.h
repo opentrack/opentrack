@@ -23,7 +23,7 @@ namespace papertracker {
     double get_marker_relative_angle(const cv::Matx33d &R, const cv::Vec3d &reference);
     double get_marker_relative_angle(const cv::Vec3d &rvec, const cv::Vec3d &reference);
     double angle_between_rotations(const cv::Vec3d &rvec1, const cv::Vec3d &rvec2);
-    float get_marker_line_of_symmetry(const std::vector<std::array<cv::Point2f, 4>> &markers);
+    float get_marker_line_of_symmetry(const std::vector<std::array<cv::Point2f, 4>> &markers, std::vector<float> &extents, cv::Mat &image_buffer);
     bool vertical_line_intersects_marker(const float line_x, const std::array<cv::Point2f, 4> &corners);
     bool clip_line(const cv::Rect2d &imgRect, const cv::Point2d &pt1, const cv::Point2d &pt2, cv::Point2d &pt1_out, cv::Point2d &pt2_out);
 }

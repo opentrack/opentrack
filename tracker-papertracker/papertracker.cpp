@@ -26,6 +26,14 @@
 
 using namespace papertracker;
 
+namespace {
+    /* Determine if a small vector of IDs contains the given ID.
+    */
+    inline bool contains_id(const std::vector<int> &ids, int id) {
+        return std::find(ids.begin(), ids.end(), id) != ids.end();
+    }
+}
+
 /* Open camera selected in settings.
 */
 bool PaperTracker::open_camera()
@@ -155,10 +163,19 @@ bool PaperTracker::process_frame(cv::Mat &frame, const cv::Rect2i *roi)
     if (!detected_markers.empty()) {
 #if PAPERTRACKER_EDGE_REFINEMENT_ITERATIONS > 0
         const cv::Mat *gray = &image;
+        cv::Mat gray_subimage;
 
         if (image.type() != CV_8UC1) {
-            cv::cvtColor(image, frame_data.gray, cv::COLOR_BGR2GRAY);
-            gray = &frame_data.gray;
+            /* Convert `image` to grayscale onto a sub-region of `frame_data.gray`. To ensure that changes in ROI size
+               don't cause reallocation, `frame_data.gray` can only grow in size. It will never grow larger than the
+               current video resolution, which is the upper bound for the size of `frame`.
+            */
+            if (frame_data.gray.type() != CV_8UC1 || frame_data.gray.cols < image.cols || frame_data.gray.rows < image.rows)
+                frame_data.gray.create(frame.size(), CV_8UC1); // `image` is an ROI of `frame`, so size it to `frame`
+
+            gray_subimage = frame_data.gray(cv::Rect(0, 0, image.cols, image.rows));
+            cv::cvtColor(image, gray_subimage, cv::COLOR_BGR2GRAY);
+            gray = &gray_subimage;
         }
 #endif
 
@@ -290,7 +307,8 @@ bool PaperTracker::process_frame(cv::Mat &frame, const cv::Rect2i *roi)
                 detected_markers[i].z_angle < min_angle_radians ||
                 detected_markers[i].z_angle > max_angle_radians)
             {
-                frame_data.excluded_markers.insert(id);
+                if (!contains_id(frame_data.excluded_markers, id))
+                    frame_data.excluded_markers.push_back(id);
             }
         }
     }
@@ -306,9 +324,9 @@ bool PaperTracker::process_frame(cv::Mat &frame, const cv::Rect2i *roi)
             /* Keep only reliable markers.
             */
             for (size_t i = 0; i < detected_markers.size(); ++i) {
-                if (frame_data.excluded_markers.count(detected_markers[i].id) == 0) {
+                if (!contains_id(frame_data.excluded_markers, detected_markers[i].id)) {
                     frame_data.selected_markers.push_back(i);
-                    marker_highlight_set.insert(detected_markers[i].id);
+                    marker_highlight_set.push_back(detected_markers[i].id);
                 }
             }
         } else if (detected_markers.size() > 0) {
@@ -332,20 +350,20 @@ bool PaperTracker::process_frame(cv::Mat &frame, const cv::Rect2i *roi)
             /* Use the first marker.
             */
             frame_data.selected_markers.push_back(0);
-            marker_highlight_set.insert(detected_markers[0].id);
+            marker_highlight_set.push_back(detected_markers[0].id);
         }
     } else {
         // Use all detected markers.
         for (size_t i = 0; i < detected_markers.size(); ++i) {
             frame_data.selected_markers.push_back(i);
-            marker_highlight_set.insert(detected_markers[i].id);
+            marker_highlight_set.push_back(detected_markers[i].id);
         }
     }
 
     /* Find key marker if it has not yet been detected.
     */
     if (!has_key_marker) {
-        const auto key_markers = get_key_markers(detected_markers);
+        const auto &key_markers = get_key_markers(detected_markers);
 
         if (key_markers.size() > 0) {
             // Set the key marker.
@@ -381,7 +399,7 @@ bool PaperTracker::process_frame(cv::Mat &frame, const cv::Rect2i *roi)
                 // Use all remaining markers.
                 for (size_t i = 0; i < detected_markers.size(); ++i) {
                     frame_data.selected_markers.push_back(i);
-                    marker_highlight_set.insert(detected_markers[i].id);
+                    marker_highlight_set.push_back(detected_markers[i].id);
                 }
             }
 
@@ -613,9 +631,9 @@ bool PaperTracker::process_frame(cv::Mat &frame, const cv::Rect2i *roi)
         if (model_incomplete && visited_angles.get_visit_count(bin) < PAPERTRACKER_ANGLE_COVERAGE_VISIT_THRESHOLD) {
             detection_failed = true;
         } else {
-            auto expected_ids = marker_model.get_expected_visible_markers(head_rvec, head_tvec, key_marker_local_rvec, key_marker_local_tvec, CV_PI / 180.0 * s.marker_max_angle);
+            marker_model.get_expected_visible_markers(head_rvec, head_tvec, key_marker_local_rvec, key_marker_local_tvec, CV_PI / 180.0 * s.marker_max_angle, frame_data.expected_ids);
 
-            if (markers_disappeared(expected_ids, detected_markers))
+            if (markers_disappeared(frame_data.expected_ids, detected_markers))
                 detection_failed = true;
         }
     }
@@ -717,7 +735,7 @@ void PaperTracker::detect_markers_optimal(const cv::Mat &image, std::vector<aruc
         detector.detect(image, frame_data.temp_markers, cv::Mat(), cv::Mat(), -1, false);
 
         if (frame_data.temp_markers.size() > best_markers.size()) {
-            best_markers.assign(frame_data.temp_markers.begin(), frame_data.temp_markers.end());
+            best_markers.swap(frame_data.temp_markers);
             best_threshold_fixed = true;
         }
     }
@@ -734,7 +752,7 @@ void PaperTracker::detect_markers_optimal(const cv::Mat &image, std::vector<aruc
         detector.detect(image, frame_data.temp_markers, cv::Mat(), cv::Mat(), -1, false);
 
         if (frame_data.temp_markers.size() > best_markers.size()) {
-            best_markers.assign(frame_data.temp_markers.begin(), frame_data.temp_markers.end());
+            best_markers.swap(frame_data.temp_markers);
             best_threshold_fixed = false;
             best_adaptive_size_pos = adaptive_size_pos;
         }
@@ -767,35 +785,38 @@ cv::Matx33d PaperTracker::build_camera_matrix(int image_width, int image_height,
 
 /* Get the marker or markers closest to the bottom center of the current marker setup as observed by the camera.
 */
-std::vector<size_t> PaperTracker::get_key_markers(const std::vector<marker_detection_info> &detection_info)
+const std::vector<size_t> &PaperTracker::get_key_markers(const std::vector<marker_detection_info> &detection_info)
 {
+    auto &key_markers = frame_data.key_markers;
+    auto &row_markers = frame_data.row_markers;
+
+    key_markers.clear();
+    row_markers.clear();
+
     if (detection_info.size() == 0)
-        return {};
+        return key_markers;
 
     // Find line of vertical symmetry.
-    const auto middle = get_marker_line_of_symmetry(
-        {detection_info.begin(), detection_info.end()}
-    );
+    frame_data.marker_corners.assign(detection_info.begin(), detection_info.end());
+    const auto middle = get_marker_line_of_symmetry(frame_data.marker_corners, frame_data.symmetry_extents, frame_data.symmetry_image);
 
     // Find bottom line of markers.
     double bottom = std::numeric_limits<double>::lowest();
-    for (const auto marker : detection_info)
+    for (const auto &marker : detection_info)
         if (marker.solved && marker.tvec.val[1] > bottom)
             bottom = marker.tvec.val[1];
 
-    std::vector<size_t> row_markers;
     for (size_t i = 0; i < detection_info.size(); ++i) {
-        const int marker_id = detection_info[i].id;
         if (detection_info[i].solved && fabs(detection_info[i].tvec.val[1] - bottom) < static_settings.aruco_marker_size_mm / 10.0 / 2.0)
             row_markers.push_back(i);
     }
 
     // Return empty vector if no suitable markers found.
     if (row_markers.size() == 0)
-        return {};
+        return key_markers;
 
     // Sort markers by how close they are to the line of symmetry.
-    std::sort(row_markers.begin(), row_markers.end(), [detection_info, middle](const int a, const int b) {
+    std::sort(row_markers.begin(), row_markers.end(), [&detection_info, middle](const size_t a, const size_t b) {
         float a_mid = 0;
         float b_mid = 0;
 
@@ -811,9 +832,7 @@ std::vector<size_t> PaperTracker::get_key_markers(const std::vector<marker_detec
         return fabs(a_mid - middle) < fabs(b_mid - middle);
     });
 
-    std::vector<size_t> key_markers;
-
-    const auto marker = detection_info[row_markers[0]];
+    const auto &marker = detection_info[row_markers[0]];
     if (row_markers.size() == 1 || vertical_line_intersects_marker(middle, marker)) {
         // central marker
         key_markers.push_back(row_markers[0]);
@@ -986,7 +1005,7 @@ bool PaperTracker::limit_initial_markers(std::vector<marker_detection_info> &det
         if (i < limit)
             kept.push_back(detections[order[i]]);
         else
-            frame_data.excluded_markers.erase(detections[order[i]].id);
+            std::erase(frame_data.excluded_markers, detections[order[i]].id);
     }
 
     detections = std::move(kept);
@@ -1329,7 +1348,7 @@ void PaperTracker::run() {
         /* Draw detected markers.
         */
         for (auto &marker : detected_markers) {
-            if (marker_highlight_set.count(marker.id) > 0)
+            if (contains_id(marker_highlight_set, marker.id))
                 draw_marker_border(frame_mat, marker, marker.id, cv::Scalar(0, 0, 255));
             else
                 draw_marker_border(frame_mat, marker, marker.id, cv::Scalar(0, 0, 170));

@@ -50,9 +50,15 @@ bool WeightedMarkerPoseRefinementSolver::operator()(cv::InputOutputArray param, 
         // Project points and obtain Jacobian matrix derivatives.
         const int rows_needed = static_cast<int>(object_points.size() * 2);
         const int cols_needed = static_cast<int>(dist_coeffs.size() + 10);
-        jacobian.create(rows_needed, cols_needed, CV_64F);
+        const int rows_reserved = static_cast<int>(max_points_seen * 2);
 
-        cv::projectPoints(object_points, rvec, tvec, camera_matrix, dist_coeffs, projected_points, jacobian);
+        // The Jacobian buffer is sized for the most points seen so far and a view of the required rows is passed to
+        // projectPoints so that changes in the number of markers from frame to frame don't cause reallocation.
+        if (jacobian.rows < rows_reserved || jacobian.cols != cols_needed || jacobian.type() != CV_64F)
+            jacobian.create(rows_reserved, cols_needed, CV_64F);
+
+        cv::Mat jacobian_view = jacobian.rowRange(0, rows_needed);
+        cv::projectPoints(object_points, rvec, tvec, camera_matrix, dist_coeffs, projected_points, jacobian_view);
 
         // Copy computed derivatives to Jacobian matrix provided by cv::LevMarq class.
         J.create(static_cast<int>(max_points_seen * 2), 6, CV_64F);
@@ -61,8 +67,8 @@ bool WeightedMarkerPoseRefinementSolver::operator()(cv::InputOutputArray param, 
         for (int i = 0; i < object_points_size; ++i) {
             double w = vertex_weights_sqrt[i];
             for (int col = 0; col < 6; ++col) {
-                J_mat.at<double>(2 * i,     col) = w * jacobian.at<double>(2 * i,     col);
-                J_mat.at<double>(2 * i + 1, col) = w * jacobian.at<double>(2 * i + 1, col);
+                J_mat.at<double>(2 * i,     col) = w * jacobian_view.at<double>(2 * i,     col);
+                J_mat.at<double>(2 * i + 1, col) = w * jacobian_view.at<double>(2 * i + 1, col);
             }
         }
 
@@ -122,21 +128,22 @@ bool WeightedMarkerPoseRefinementSolver::refineLeastSquares(cv::Vec3d &rvec, cv:
     this->dist_coeffs.assign(dist_coeffs.begin(), dist_coeffs.end());
 
     // Refine pose using Levenberg-Marquardt solver.
-    cv::Mat_<double> pose = {
+    double pose_data[6] = {
         rvec[0], rvec[1], rvec[2],
         tvec[0], tvec[1], tvec[2]
     };
+    cv::Mat pose(6, 1, CV_64F, pose_data);
 
     const auto report = lm_solver->run(pose);
 
     // Update pose rvec and tvec vectors.
-    rvec[0] = pose(0);
-    rvec[1] = pose(1);
-    rvec[2] = pose(2);
+    rvec[0] = pose_data[0];
+    rvec[1] = pose_data[1];
+    rvec[2] = pose_data[2];
 
-    tvec[0] = pose(3);
-    tvec[1] = pose(4);
-    tvec[2] = pose(5);
+    tvec[0] = pose_data[3];
+    tvec[1] = pose_data[4];
+    tvec[2] = pose_data[5];
 
     return report.found;
 }
