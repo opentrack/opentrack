@@ -379,9 +379,6 @@ void PointExtractor::extract_points(const pt_frame& frame_,
             const f radius = std::sqrt((f)cnt) / std::sqrt(pi);
             if (radius > region_size_max || radius < region_size_min)
             {
-                // the next blob reuses this label since `blobs' didn't grow,
-                // so clear the rejected blob's pixels lest they get counted
-                // as part of the next blob if its bounding rect overlaps them
                 cv::floodFill(frame_bin,
                               cv::Point(x,y),
                               cv::Scalar(0),

@@ -281,10 +281,6 @@ void TrackerDialog_PT::trans_calib_step()
         trans_calib.update(X_CM.R, X_CM.t);
     }
     else
-        // tracker stopped mid-calibration. don't call startstop_trans_calib()
-        // with `calibrator_mutex' held: it locks the same non-recursive mutex,
-        // which deadlocked the GUI thread. going through the button also
-        // unchecks it, which calling the slot directly didn't.
         ui.tcalib_button->setChecked(false);
 }
 
