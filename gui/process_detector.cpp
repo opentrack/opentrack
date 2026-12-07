@@ -130,8 +130,6 @@ int process_detector::add_row(QString const& exe_name, QString const& profile)
 
 void process_detector::load_rows()
 {
-    // this used to count down from the widget's height in pixels instead of
-    // its row count, which only worked as long as there were fewer rows
     ui.tableWidget->setRowCount(0);
     auto names = s.split_process_names();
     auto keys = names.keys();

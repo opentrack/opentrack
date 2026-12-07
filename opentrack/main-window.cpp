@@ -69,8 +69,6 @@ main_window::main_window()
 
     init_tray_menu();
     setVisible(!start_in_tray());
-    // init_tray_menu() ran while the window was still hidden, so the
-    // show/hide entry said "Show" even though the window was visible
     update_tray_show_action();
     ensure_tray();
 
@@ -418,11 +416,6 @@ void main_window::refresh_profile_list()
     if (list == profile_list)
         return;
 
-    // the active profile's file is gone, e.g. deleted or renamed through
-    // "Open configuration directory". switch to the default one for real
-    // further below instead of only showing it in the combobox while the
-    // settings stay bound to the missing file. skip this on the first fill
-    // at startup, where init_profiles() selects the profile itself.
     const bool active_profile_gone = !profile_list.isEmpty() && !list.contains(current);
 
     if (!list.contains(current))
@@ -960,8 +953,6 @@ void main_window::toggle_restore_from_tray(QSystemTrayIcon::ActivationReason e)
 
     const bool is_minimized = isHidden() || !tray_enabled();
 
-    // a window hidden by minimizing to tray keeps its minimized state,
-    // and showing it again would only bring it back minimized to the taskbar
     if (is_minimized)
         setWindowState(windowState() & ~Qt::WindowMinimized);
 
