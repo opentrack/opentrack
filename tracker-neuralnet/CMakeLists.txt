@@ -3,9 +3,6 @@ set(host-spec "${CMAKE_SYSTEM_NAME} ${CMAKE_SYSTEM_PROCESSOR} ${CMAKE_SIZEOF_VOI
 if(host-spec MATCHES "^Linux i[3-6]86 4$")
     return()
 endif()
-#if(NOT DEFINED opentrack-use-onnxruntime-avx-dispatch)
-#    set(opentrack-use-onnxruntime-avx-dispatch 0)
-#endif()
 
 find_package(OpenCV QUIET)
 find_package(OpenMP QUIET) # Used to control number of onnx threads.
@@ -55,12 +52,10 @@ if(OpenCV_FOUND AND ONNXRuntime_FOUND AND OpenMP_FOUND)
         )
 
     if(WIN32)
-        if(NOT opentrack-use-onnxruntime-avx-dispatch)
-            # env.cpp loads it explicitly from the modules directory and
-            # aborts if it's missing there, so install it next to the module
-            # rather than next to the executable
-            otr_install_lib("${ONNXRuntime_RUNTIME}" "${opentrack-libexec}")
-        endif()
+        # env.cpp loads it explicitly from the modules directory and
+        # aborts if it's missing there, so install it next to the module
+        # rather than next to the executable
+        otr_install_lib("${ONNXRuntime_RUNTIME}" "${opentrack-libexec}")
     endif()
     if(MSVC)
         otr_install_lib("redist/vcomp140.dll" "${opentrack-bin}")
