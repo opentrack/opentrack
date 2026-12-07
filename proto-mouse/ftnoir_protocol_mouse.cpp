@@ -41,7 +41,6 @@ void mouse::pose(const double* headpose, const double*)
                             *s.sensitivity_y,
                             axis_y >= 3);
 
-    // only rotations wrap around, at ±180
     const int full_turn_x = axis_x >= 3 ? std::abs(get_value(360, *s.sensitivity_x, true)) : 0;
     const int full_turn_y = axis_y >= 3 ? std::abs(get_value(360, *s.sensitivity_y, true)) : 0;
 
@@ -90,10 +89,6 @@ QString mouse::game_name()
 
 int mouse::get_delta(int val, int prev, int full_turn)
 {
-    // a jump of more than half a turn means the angle wrapped around ±180,
-    // so take the short way around instead. checking `val + prev' here
-    // instead misfired every time the axis crossed zero, losing or
-    // reversing movement and making the cursor drift away from the head.
     int delta = val - prev;
     if (full_turn > 0 && std::abs(delta) > full_turn / 2)
         delta -= delta > 0 ? full_turn : -full_turn;

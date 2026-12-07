@@ -39,9 +39,6 @@ void udp::run()
 
             do
             {
-                // read into a scratch buffer and only take complete packets;
-                // a short datagram used to overwrite just part of the pose,
-                // mixing new values with the previous packet's
                 double tmp[6];
                 const qint64 sz = sock.readDatagram(reinterpret_cast<char*>(tmp), sizeof(tmp));
                 if (sz == (qint64)sizeof(tmp))

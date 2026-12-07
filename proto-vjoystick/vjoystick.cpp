@@ -88,8 +88,6 @@ int vjoystick::to_axis_value(unsigned axis_id, double val) const
     const double min = axis_min[axis_id];
     const double max = axis_max[axis_id];
 
-    // map [-minmax, minmax] onto [min, max]; the old formula only gave
-    // the right range when the driver reported min == 0
     return (int)(std::clamp(min + (val+minmax) * (max - min) / (2*minmax), min, max));
 }
 

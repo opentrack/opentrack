@@ -54,9 +54,6 @@ void tracker_freepie::run() {
 
             int flags = tmp.flags & F::Mask;
 
-            // skip malformed packets but keep reading; bailing out of the
-            // loop here used to also throw away valid packets read before
-            // a malformed one in the same batch
             if (sz < 2)
                 continue;
 
@@ -116,8 +113,6 @@ void tracker_freepie::run() {
 
 module_status tracker_freepie::start_tracker(QFrame*)
 {
-    // bind here so a busy port gets reported instead of silently not working,
-    // and hand the socket to the thread before it starts using it
     if (!sock.bind(QHostAddress::Any, (unsigned short) s.port, QUdpSocket::ShareAddress | QUdpSocket::ReuseAddressHint))
         return error(tr("Can't bind socket -- %1").arg(sock.errorString()));
 
