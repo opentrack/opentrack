@@ -481,7 +481,6 @@ void pipeline::logic()
             bool updated = false;
             for (int i = 0; i < 6; i++) {
                 double diff = value(i) - center.P(i);
-                // take the short way around for rotations, e.g. 179° vs -179°
                 if (i >= Yaw && std::fabs(diff) > 180)
                     diff -= std::copysign(360., diff);
 
