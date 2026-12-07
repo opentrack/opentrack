@@ -121,7 +121,7 @@
         <p><b>Marker IDs</b>: How the tracker decides which marker IDs to recognize:</p>
         <ul>
             <li><b>Any</b>: Accept all markers from the selected dictionary, in any combination, up to the number of markers indicated. IDs should not be repeated. To guard against false detections, a newly detected marker will only be accepted after it's been observed consistently for a minimum number of frames.</li>
-            <li><b>Sequential</b>: Use only markers numbered sequentially from the first marker ID up to the number of markers indicated. Any ID outside this range is ignored. Use this if background features are causing false detections and/or faster acceptance of markers when they enter the frame for the first time.</li>
+            <li><b>Sequential</b>: Use only markers numbered sequentially from the first marker ID up to the number of markers indicated. Any ID outside this range is ignored. Use this if background features are causing false detections.</li>
         </ul>
         <p><b>First marker ID</b> (Sequential only): The ID of the lowest-numbered marker. Markers should be numbered sequentially from this value. Together with the number of markers, this defines the range of IDs the tracker will look for.</p>
         <p><b>Preferred marker angle (minimum)</b>: When using multiple markers, prioritize markers whose angle relative to the camera is greater than this value. This may help reduce the jitter that can be observed when some of the markers are nearly flat to the camera. If no detected markers meet this requirement the tracker will choose among the best available markers instead. The default is 15°.</p>
