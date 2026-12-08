@@ -378,7 +378,16 @@ void PointExtractor::extract_points(const pt_frame& frame_,
 
             const f radius = std::sqrt((f)cnt) / std::sqrt(pi);
             if (radius > region_size_max || radius < region_size_min)
+            {
+                cv::floodFill(frame_bin,
+                              cv::Point(x,y),
+                              cv::Scalar(0),
+                              nullptr,
+                              cv::Scalar(0),
+                              cv::Scalar(0),
+                              4 | cv::FLOODFILL_FIXED_RANGE);
                 continue;
+            }
 
             blobs.emplace_back(radius,
                                vec2(rect.width/f(2), rect.height/f(2)),
