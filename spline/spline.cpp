@@ -155,13 +155,13 @@ double spline::get_value_no_save(double x) const
 {
     QMutexLocker l(&mtx);
 
-    double q  = x * bucket_size_coefficient(points);
+    double q  = std::fabs(x) * bucket_size_coefficient(points);
     int    xi = (int)q;
     double yi = get_value_internal(xi);
     double yiplus1 = get_value_internal(xi+1);
     double f = (q-xi);
     double ret = yiplus1 * f + yi * (1 - f); // at least do a linear interpolation.
-    return ret;
+    return x < 0 ? -ret : ret;
 }
 
 bool spline::get_last_value(QPointF& point)
