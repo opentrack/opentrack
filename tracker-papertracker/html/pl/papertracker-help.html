@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html>
+    <head><meta name="qrichtext" content="1" /><meta charset="utf-8" />
+        <style type="text/css">
+            body { font-family: 'Segoe UI', sans-serif; font-size: 10pt; }
+            p, li { white-space: pre-wrap; }
+            hr { height: 1px; border-width: 0; }
+            li.unchecked::marker { content: "\2610"; }
+            li.checked::marker { content: "\2612"; }
+            th { text-align:left; text-decoration: underline; padding-left:2em; }
+            td { padding-left:2em; }
+            sup { float:right; }
+            .back-link { text-decoration:none; color: rgb(200, 200, 200); }
+        </style>
+    </head>
+    <body>
+        <h1>PaperTracker</h1>
+        <p>PaperTracker to system śledzenia papierowych znaczników, który do estymacji pozy używa uproszczonego modelu głowy. Znaczniki nie służą do bezpośredniego wyznaczania pozycji, lecz jako punkty odniesienia w przestrzeni, na podstawie których określane jest położenie i orientacja modelu głowy. Można używać kilku znaczników jednocześnie, co poprawia dokładność i zwiększa zakres ruchu.</p>
+        <p>PaperTracker obsługuje słowniki znaczników <i>ArUco MIP 36h12</i>, <i>AprilTag 36h11</i> i <i>Original ArUco</i>.</p>
+
+        <h1>Spis treści <a href="#top" class="back-link">↑</a></h1>
+        <div><a href="#markersetup">Rozmieszczenie znaczników</a></div>
+        <div><a href="#settings">Ustawienia</a><div style="margin-left: 0.5em"><a href="#camera">Kamera</a></div><div style="margin-left: 0.5em"><a href="#aruco">ArUco</a></div><div style="margin-left: 0.5em"><a href="#head">Głowa / czapka</a></div></div>
+        <div><a href="#troubleshooting">Rozwiązywanie problemów</a></div>
+
+        <h1 id="markersetup">Rozmieszczenie znaczników <a href="#top" class="back-link">↑</a></h1>
+        <p>Najprostszy układ to jeden znacznik umieszczony centralnie na czole:</p>
+        <p style="text-align: center; margin-top: 32px;"><img src="qrc:/images/markers-single.png" /></p>
+        <p style="text-align: center; margin-bottom: 32px;"><i>Rysunek 1: Jeden znacznik pośrodku, widok z góry.</i></p>
+        <p>Po obu stronach można dodać kolejne znaczniki:</p>
+        <p style="text-align: center; margin-top: 32px;"><img src="qrc:/images/markers-centered.png" /></p>
+        <p style="text-align: center; margin-bottom: 32px;"><i>Rysunek 2: Znacznik pośrodku z dodatkowymi znacznikami po obu stronach.</i></p>
+        <p>Znaczniki mogą być też przesunięte względem środka:</p>
+        <p style="text-align: center; margin-top: 32px;"><img src="qrc:/images/markers-offset.png" /></p>
+        <p style="text-align: center; margin-bottom: 32px;"><i>Rysunek 3: Znaczniki po przeciwnych stronach linii środkowej.</i></p>
+        <p>Dodatkowe znaczniki można też, jeśli chcesz, odchylić od głowy, aby były lepiej widoczne. Znacznik środkowy (lub znaczniki środkowe) powinien być wygięty zgodnie z kształtem głowy lub czapki, tak jak w poprzednich przykładach:</p>
+        <p style="text-align: center; margin-top: 32px;"><img src="qrc:/images/markers-angled.png" /></p>
+        <p style="text-align: center; margin-bottom: 32px;"><i>Rysunek 4: Znacznik pośrodku z dodatkowymi znacznikami odchylonymi od głowy.</i></p>
+        <p>Układy, w których kamera widzi jednocześnie kilka znaczników, zwykle dają najbardziej niezawodne i stabilne śledzenie.</p>
+
+        <h1 id="settings">Ustawienia <a href="#top" class="back-link">↑</a></h1>
+        <h2 id="camera">Kamera <a href="#top" class="back-link">↑</a></h2>
+        <p><b>Nazwa kamery</b>: Wybierz kamerę z listy.</p>
+        <p><b>Szerokość i wysokość</b>: Podaj rozdzielczość obsługiwaną przez kamerę. Popularne rozdzielczości:</p>
+        <p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Szerokość x wysokość</th>
+                        <th>Proporcje obrazu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>320 x 240</td>
+                        <td>Standardowe (4:3)</td>
+                    </tr>
+                    <tr>
+                        <td>640 x 480</td>
+                        <td>Standardowe (4:3)</td>
+                    </tr>
+                    <tr>
+                        <td>800 x 600</td>
+                        <td>Standardowe (4:3)</td>
+                    </tr>
+                    <tr>
+                        <td>1024 x 768</td>
+                        <td>Standardowe (4:3)</td>
+                    </tr>
+                    <tr>
+                        <td>1280 x 720</td>
+                        <td>Panoramiczne (16:9)</td>
+                    </tr>
+                    <tr>
+                        <td>1920 x 1080</td>
+                        <td>Panoramiczne (16:9)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </p>
+        <p>Zalecana jest rozdzielczość 640 x 480 lub wyższa.</p>
+        <p><b>Kl./s</b>: Liczba klatek na sekundę strumienia wideo. Najczęściej jest to 30 Hz; bardziej zaawansowane kamery mogą obsługiwać 60 Hz lub więcej (co, zależnie od kamery, może wymagać włączenia opcji Użyj MJPEG). Możliwe są też niższe wartości, ale zalecane jest co najmniej 30 Hz.</p>
+        <p><b>Przekątne pole widzenia</b>: Przekątne pole widzenia kamery podane przez producenta. Niektórzy producenci podają zamiast tego poziome pole widzenia; wtedy trzeba je przeliczyć na przekątne, aby śledzenie było dokładne. Jeśli tych danych nie ma pod ręką, przekątne pole widzenia można wyznaczyć, mierząc długość przekątnej obrazu kamery (<i>D</i>) w danej odległości (<i>d</i>) od kamery i korzystając ze wzoru <i>arctan(D / 2d) * 2</i>.</p>
+        <p><b>Przybliżenie</b>: Cyfrowe przybliżenie w stronę środka obrazu, które przycina go do mniejszego rozmiaru. Może to pomóc usunąć elementy tła zakłócające wykrywanie, a także zmniejszyć obciążenie procesora.</p>
+        <p><b>Użyj MJPEG</b>: Żąda od kamery strumienia wideo MJPEG. Niektóre rozdzielczości i liczby klatek mogą być dostępne tylko w tym trybie, zależnie od kamery.</p>
+        <p><b>Ustawienia (Otwórz)</b>: Otwiera systemowe okno ustawień kamery.</p>
+
+        <h2 id="aruco">ArUco <a href="#top" class="back-link">↑</a></h2>
+        <p>Znaczniki można wygenerować i wydrukować na stronie <a href="https://chev.me/arucogen/">chev.me/arucogen/</a>. Przyklej wydrukowane znaczniki taśmą dwustronną lub cienką warstwą kleju w sztyfcie do sztywnej powierzchni, np. tektury lub płytki wydrukowanej w 3D, a następnie zamocuj je na czapce lub opasce. Uruchamiaj tracker z głową skierowaną do przodu, patrząc prosto w monitor. Unikaj takiego mocowania, przy którym w tej pozycji znaczniki są zwrócone płasko do kamery, ponieważ wykrywanie pozy jest mniej niezawodne, gdy znaczniki są skierowane prosto na kamerę.</p>
+        <p><b>Słownik</b>: PaperTracker obsługuje znaczniki ArUco MIP 36h12, AprilTag 36h11 i Original ArUco. Pierwsze dwa są zwykle uznawane za najbardziej niezawodne (mniej fałszywych wykryć), natomiast Original ArUco ma nieco większe pola przy wydruku w tym samym rozmiarze co pozostałe, co może pomóc w wykrywaniu przy niższych rozdzielczościach.</p>
+        <p><b>Rozmiar znacznika</b>: Idealny rozmiar znacznika zależy od rozdzielczości kamery, maksymalnej odległości od kamery i wygody noszenia. Im niższa rozdzielczość kamery i im większa odległość od niej, tym większe muszą być znaczniki. Domyślnie jest to 80 mm, co sprawdza się przy małych i średnich odległościach.</p>
+        <p>Aby uzyskać najlepsze wyniki, zawsze zostawiaj wokół znacznika jednolicie białą ramkę. Powinna mieć szerokość co najmniej jednego pola znacznika (jednego z czarnych lub białych kwadratów, z których składa się znacznik), a najlepiej dwóch pól. Wąskie ramki zwykle dają słabe wyniki, zwłaszcza przy niższych rozdzielczościach.</p>
+        <p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Słownik znaczników</th>
+                        <th>Minimalna szerokość ramki</th>
+                        <th>Zalecana szerokość ramki</th>
+                    </tr>
+                </thead>
+                <tr>
+                    <td>ArUco MIP 36h12</td>
+                    <td>Rozmiar znacznika x 1⁄8</td>
+                    <td>Rozmiar znacznika x 2⁄8</td>
+                </tr>
+                <tr>
+                    <td>AprilTag 36h11</td>
+                    <td>Rozmiar znacznika x 1⁄8</td>
+                    <td>Rozmiar znacznika x 2⁄8</td>
+                </tr>
+                <tr>
+                    <td>Original ArUco</td>
+                    <td>Rozmiar znacznika x 1⁄7</td>
+                    <td>Rozmiar znacznika x 2⁄7</td>
+                </tr>
+            </table>
+        </p>
+        <p><i>Przykład: znacznik MIP 36h12 o rozmiarze 80 mm wymaga białej ramki o szerokości co najmniej 10 mm z każdej strony, co daje łączną powierzchnię 100 × 100 mm. Dla lepszych wyników zalecana jest ramka 20 mm, co daje łączną powierzchnię 120 x 120 mm.</i></p>
+        <p><b>Liczba znaczników</b>: Maksymalna liczba znaczników używanych do estymacji pozy. Aby uzyskać najlepszą wydajność i niezawodność, ustaw dokładnie tyle, ile znaczników używasz.</p>
+        <p><b>Identyfikatory znaczników</b>: Sposób, w jaki tracker decyduje, które identyfikatory znaczników rozpoznawać:</p>
+        <ul>
+            <li><b>Dowolne</b>: Akceptuje wszystkie znaczniki z wybranego słownika, w dowolnej kombinacji, aż do podanej liczby znaczników. Identyfikatory nie powinny się powtarzać. Aby zapobiec fałszywym wykryciom, nowo wykryty znacznik jest akceptowany dopiero wtedy, gdy był widoczny bez przerwy przez minimalną liczbę klatek.</li>
+            <li><b>Kolejne</b>: Używa tylko znaczników ponumerowanych kolejno od ID pierwszego znacznika, aż do podanej liczby znaczników. Identyfikatory spoza tego zakresu są ignorowane. Użyj tej opcji, jeśli elementy tła powodują fałszywe wykrycia.</li>
+        </ul>
+        <p><b>ID pierwszego znacznika</b> (tylko w trybie Kolejne): Identyfikator znacznika o najniższym numerze. Znaczniki powinny być ponumerowane kolejno od tej wartości. Razem z liczbą znaczników określa to zakres identyfikatorów, których szuka tracker.</p>
+        <p><b>Preferowany kąt znacznika (minimalny)</b>: Przy wielu znacznikach preferowane są te, których kąt względem kamery jest większy od tej wartości. Może to zmniejszyć drgania widoczne, gdy niektóre znaczniki są ustawione niemal płasko do kamery. Jeśli żaden wykryty znacznik nie spełnia tego warunku, tracker wybiera spośród najlepszych dostępnych znaczników. Domyślnie 15°.</p>
+        <p><b>Preferowany kąt znacznika (maksymalny)</b>: Przy wielu znacznikach preferowane są te, których kąt względem kamery jest mniejszy od tej wartości. Może to zmniejszyć drgania widoczne, gdy niektóre znaczniki są mocno odchylone od kamery, zwłaszcza przy niższych rozdzielczościach lub wąskich ramkach. Jeśli żaden wykryty znacznik nie spełnia tego warunku, tracker wybiera spośród najlepszych dostępnych znaczników. Domyślnie 80°.</p>
+        <p><b>Metoda kontrastu</b>: Sposób, w jaki tracker odróżnia ciemne i jasne części każdego znacznika oraz oddziela znaczniki od tła:</p>
+            <ul>
+                <li><b>Auto (ciągła)</b>: Tracker wybiera najlepszą metodę kontrastu i stale ją dostosowuje do zmieniających się warunków. To ustawienie domyślne, które sprawdza się w większości sytuacji. Zmiana metody może czasem powodować chwilowe zakłócenia śledzenia. W takim przypadku wypróbuj jedną ze stałych metod poniżej.</li>
+                <li><b>Auto (zablokowana)</b>: Wybiera metodę automatycznie raz i zachowuje ją przez całą sesję śledzenia. Dobre przy stałym oświetleniu.</li>
+                <li><b>Globalna</b>: Używa jednego punktu odniesienia jasności dla całego obrazu. Działa najlepiej, gdy oświetlenie jest równomierne, a znaczniki wyraźnie kontrastują z otoczeniem.</li>
+                <li><b>Adaptacyjna (5 x 5, 7 x 7, 9 x 9, 11 x 11)</b>: Porównuje każdą część obrazu z jej najbliższym otoczeniem zamiast z globalnym punktem odniesienia jasności. Lepiej radzi sobie z nierównym oświetleniem, cieniami i odblaskami. Liczba oznacza rozmiar lokalnego obszaru porównania. Mniejsze rozmiary lepiej radzą sobie z nierównym oświetleniem oraz małymi lub odległymi znacznikami, ale gorzej znoszą szum i duże lub bliskie znaczniki. Większe rozmiary lepiej radzą sobie z szumem oraz dużymi lub bliskimi znacznikami, ale gorzej znoszą nierówne oświetlenie i małe lub odległe znaczniki.</li>
+            </ul>
+        <h2 id="head">Głowa / czapka <a href="#top" class="back-link">↑</a></h2>
+        <p>Te wymiary pomagają programowi przełożyć ruch znaczników na dokładny ruch głowy.</p>
+        <p><b>Obwód</b>: Zmierz obwód głowy lub czapki dokładnie na wysokości, na której umieszczone są znaczniki.</p>
+        <p><b>Odległość od stawu szyi do znacznika</b>: Zmierz w pionie odległość od miejsca, w którym głowa łączy się z kręgosłupem (mniej więcej na wysokości tylnej krawędzi żuchwy), do poziomu znaczników. Służy do wyznaczenia punktu obrotu przy pochylaniu i obracaniu głowy.</p>
+
+        <h1 id="troubleshooting">Rozwiązywanie problemów <a href="#top" class="back-link">↑</a></h1>
+        <p>Jeśli masz problemy z dokładnością śledzenia lub drganiami, możesz spróbować:</p>
+        <p>
+            <ul>
+                <li>Zwiększyć rozmiar wydrukowanych znaczników.</li>
+                <li>Dodać znacznikom szerszą ramkę.</li>
+                <li>Ustawić wyższą rozdzielczość kamery.</li>
+                <li>Upewnić się, że przekątne pole widzenia jest prawidłowo ustawione dla twojej kamery.</li>
+                <li>Dostosować ekspozycję, kontrast lub inne ustawienia w oprogramowaniu kamery albo w oknie ustawień kamery. Krótszy czas naświetlania pomaga przy szybkim ruchu, a dłuższy przy słabym oświetleniu.</li>
+                <li>Przysunąć się bliżej kamery.</li>
+                <li>Ustawić znaczniki tak, aby w chwili uruchomienia trackera nie były, z punktu widzenia kamery, ani zbyt płaskie, ani zbyt pochylone.</li>
+                <li>Ustawić wyższą wartość minimalnego preferowanego kąta znacznika.</li>
+                <li>Ustawić niższą wartość maksymalnego preferowanego kąta znacznika.</li>
+                <li>Wypróbować inną metodę kontrastu.</li>
+                <li>Wybrać inny układ znaczników (zobacz <a href="#markersetup">Rozmieszczenie znaczników</a>).</li>
+                <li>Dostosować ustawienia filtra, aby zmniejszyć lub usunąć pozostałe drgania.</li>
+            </ul>
+        </p>
+        <p>&nbsp;</p>
+    </body>
+</html>
