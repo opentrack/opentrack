@@ -25,7 +25,11 @@
 #endif
 
 #ifdef __cplusplus
-#   define progn(...) ([&]() -> decltype(auto) { __VA_ARGS__ }())
+
+#define progn(...) ([&]() -> decltype(auto) { __VA_ARGS__ }())
+#ifdef _MSC_VER
+#   define eval_once(expr) do { static bool _once = false; if (!_once) { _once = true; void( (expr) ); } } while (false)
+#else
 #   define eval_once2(expr, ctr) eval_once3(expr, ctr)
 #   define eval_once3(expr, ctr) ([&] { [[maybe_unused]] static const char init_ ## ctr = ((void)(expr), 0); }())
 #   ifdef QT_NO_DEBUG_OUTPUT
@@ -33,6 +37,7 @@
 #   else
 #       define eval_once(expr) eval_once2(expr, __COUNTER__)
 #   endif
+#endif
 
 #define OTR_DISABLE_MOVE_COPY(type)         \
     type(const type&) = delete;             \

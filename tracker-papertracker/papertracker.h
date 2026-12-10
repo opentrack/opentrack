@@ -7,9 +7,11 @@
 #pragma once
 
 #include <QThread>
+#include <QCoreApplication>
 #include <QHBoxLayout>
 #include <QMutex>
 #include <unordered_map>
+#include <string>
 #include "api/plugin-api.hpp"
 #include "cv/video-widget.hpp"
 #include "video/camera.hpp"
@@ -27,6 +29,8 @@ class PaperTrackerDialog;
 
 class PaperTracker : protected virtual QThread, public ITracker
 {
+    Q_DECLARE_TR_FUNCTIONS(PaperTracker)
+
 public:
     PaperTracker();
     ~PaperTracker() override;
@@ -59,9 +63,10 @@ private:
         */
         std::vector<double> temp_weights;
 
-        /* Set of markers that are candidates for exclusion.
+        /* IDs of markers that are candidates for exclusion (no duplicates). A vector rather than a hash set
+           avoids per-insert node allocations; marker counts are small.
         */
-        std::unordered_set<int> excluded_markers;
+        std::vector<int> excluded_markers;
 
         /* Markers to use for pose estimation.
         */
@@ -77,9 +82,26 @@ private:
         */
         std::vector<marker_detection_info> stable_markers;
 
-        /* Grayscale copy of the detection image, used for corner refinement.
+        /* IDs of markers not yet in the model that may be added to it this frame (automatic ID detection only).
+        */
+        std::vector<int> admitted_new_markers;
+
+        /* Full-frame grayscale buffer. The grayscale copy of the detection image (used for corner refinement)
+           is written into a sub-region of it so that changes in ROI size don't cause reallocation.
         */
         cv::Mat gray;
+
+        /* IDs of markers expected to be visible for the current head pose.
+        */
+        std::vector<int> expected_ids;
+
+        /* Scratch buffers for key marker identification.
+        */
+        std::vector<size_t> row_markers;
+        std::vector<size_t> key_markers;
+        std::vector<std::array<cv::Point2f, 4>> marker_corners;
+        std::vector<float> symmetry_extents;
+        cv::Mat symmetry_image;
 
         frame_data_() {
             const size_t reserve_count = 16;
@@ -99,6 +121,12 @@ private:
             pnp_reprojection_errors.reserve(2);
 
             stable_markers.reserve(reserve_count);
+            admitted_new_markers.reserve(reserve_count);
+            expected_ids.reserve(reserve_count);
+            row_markers.reserve(reserve_count);
+            key_markers.reserve(2);
+            marker_corners.reserve(reserve_count);
+            symmetry_extents.reserve(reserve_count * 2);
         }
     } frame_data;
 
@@ -120,7 +148,7 @@ private:
     cv::Vec3d current_head_origin;
     double last_marker_height_cm;
     double last_head_circumference_cm;
-    std::unordered_set<int> marker_highlight_set;
+    std::vector<int> marker_highlight_set;
     double threshold_window_scale = 1.0;
     papertracker::AngleCoverageTracker visited_angles;
     cv::Rect2i last_roi;
@@ -133,6 +161,7 @@ private:
     Timer fps_timer;
     Timer last_detection_timer;
     double fps = 0;
+    std::string osd_label;
     double no_detection_timeout = 0;
     QMutex camera_mtx;
     QMutex data_mtx;
@@ -157,12 +186,14 @@ private:
     void apply_contrast_method();
     void detect_markers_optimal(const cv::Mat& image, std::vector<aruco::Marker> &best_markers);
     cv::Matx33d build_camera_matrix(int image_width, int image_height, double diagonal_fov);
-    std::vector<size_t> get_key_markers(const std::vector<marker_detection_info> &detection_info);
+    const std::vector<size_t> &get_key_markers(const std::vector<marker_detection_info> &detection_info);
     cv::Vec3d get_approximate_head_origin(const std::vector<cv::Vec3d> &marker_rvecs, const std::vector<cv::Vec3d> &marker_tvecs);
     std::pair<cv::Vec3d, cv::Vec3d> get_head_pose_from_marker_transform(cv::Vec3d &rvec_measured, cv::Vec3d &tvec_measured);
     void update_marker_streaks(const std::vector<marker_detection_info> &detections);
     double get_marker_stability_score(int id) const;
     bool is_marker_stable(int id) const;
+    size_t max_model_markers() const;
+    bool limit_initial_markers(std::vector<marker_detection_info> &detections, const std::vector<size_t> &key_markers);
     const std::vector<marker_detection_info> &get_stable_markers(const std::vector<marker_detection_info> &detections);
     bool update_marker_model_at_pose(const cv::Vec3d &pose_rvec, const std::vector<marker_detection_info> &detections, int max_visits, double marker_size_cm);
     cv::Rect2f get_marker_detected_region(const std::vector<marker_detection_info> &markers);

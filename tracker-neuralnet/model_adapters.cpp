@@ -272,6 +272,10 @@ std::optional<PoseEstimator::Face> PoseEstimator::run(const cv::Mat& frame, cons
     cv::Mat cropped;
 
     const int patch_size = std::max(box.width, box.height);
+
+    if (patch_size < 2)
+        return {};
+
     const cv::Point2f patch_center = { std::clamp<float>(box.x + 0.5f * box.width, 0.f, frame.cols),
                                        std::clamp<float>(box.y + 0.5f * box.height, 0.f, frame.rows) };
     cv::getRectSubPix(frame, { patch_size, patch_size }, patch_center, cropped);

@@ -8,7 +8,7 @@
 # to resolve dependencies that were rewritten but never copied.
 #
 # Repeated until stable:
-#   1. copy referenced Homebrew libraries into Contents/Frameworks
+#   1. copy referenced Homebrew/MacPorts libraries into Contents/Frameworks
 #   2. rewrite those references to @executable_path/../Frameworks/...
 #   3. drop absolute run paths, keep @-relative ones
 #   4. add @executable_path/../Frameworks where @rpath entries need it
@@ -50,25 +50,44 @@ dylib_id() {
     otool -D "$1" 2> /dev/null | sed -n '2p'
 }
 
+# For universal (fat) binaries otool prints a "<file> (architecture X):" header
+# per slice, and repeats each entry per slice: skip headers and de-duplicate.
 load_deps() {
-    otool -L "$1" | tail -n +2 | awk '{ print $1 }'
+    otool -L "$1" | grep -v ':$' | awk '{ print $1 }' | sort -u
 }
 
 rpaths() {
-    otool -l "$1" | awk '/LC_RPATH/ { f=1; next } f && $1 == "path" { print $2; f=0 }'
+    otool -l "$1" | awk '/LC_RPATH/ { f=1; next } f && $1 == "path" { print $2; f=0 }' | sort -u
 }
 
 find_library() {
     rel="$1"
     for d in "$brew_prefix/lib" "$brew_prefix"/opt/*/lib "$brew_prefix"/Cellar/*/*/lib \
-             /usr/local/lib /usr/local/opt/*/lib /usr/local/Cellar/*/*/lib
+             /usr/local/lib /usr/local/opt/*/lib /usr/local/Cellar/*/*/lib \
+             /opt/local/lib /opt/local/libexec/qt6/lib
     do
         if [ -f "$d/$rel" ]; then
             echo "$d/$rel"
             return 0
         fi
     done
-    find "$brew_prefix" /usr/local -name "`basename "$rel"`" -type f 2> /dev/null | head -n 1
+    find "$brew_prefix" /usr/local /opt/local/lib -name "`basename "$rel"`" -type f 2> /dev/null | head -n 1
+}
+
+# Point dependency $2 of file $1 at Frameworks/$3. Some libraries were linked
+# without -headerpad_max_install_names (e.g. MacPorts' librsvg), so the long
+# @executable_path/../Frameworks/ form doesn't fit in their Mach-O header.
+# For files directly in Frameworks, fall back to @loader_path/, which is
+# shorter than any absolute library prefix and resolves to the same place.
+rewrite_dep() {
+    if install_name_tool -change "$2" "@executable_path/../Frameworks/$3" "$1" 2> "$tmp/int.err"; then
+        return 0
+    fi
+    if [ "`dirname "$1"`" = "$fw" ] && install_name_tool -change "$2" "@loader_path/$3" "$1"; then
+        return 0
+    fi
+    cat "$tmp/int.err" >&2
+    return 1
 }
 
 copy_into() {
@@ -156,8 +175,11 @@ while [ "$rounds" -lt 12 ]; do
                 esac
                 echo x >> "$changed"
             fi
-            install_name_tool -change "$dep" "@executable_path/../Frameworks/$rest" "$f"
-            echo x >> "$changed"
+            if rewrite_dep "$f" "$dep" "$rest"; then
+                echo x >> "$changed"
+            else
+                echo "$f -> $dep (cannot rewrite)" >> "$errors"
+            fi
         done
 
         if [ "$need_rpath" = 1 ] && ! rpaths "$f" | grep -qxF '@executable_path/../Frameworks'; then

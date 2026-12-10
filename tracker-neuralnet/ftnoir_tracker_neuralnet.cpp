@@ -697,7 +697,7 @@ void NeuralNetTracker::run()
             preview_.copy_to_widget(*video_widget_);
         }
 
-        update_fps(std::chrono::duration_cast<std::chrono::milliseconds>(clk.now() - t).count() * 1.e-3);
+        update_fps(std::chrono::duration<double>(clk.now() - t).count());
     }
 }
 
@@ -812,7 +812,7 @@ void NeuralNetDialog::make_resolution_combobox()
     }
 }
 
-NeuralNetDialog::NeuralNetDialog() : trans_calib_(1, 2)
+NeuralNetDialog::NeuralNetDialog() : trans_calib_(1, 0)
 {
     ui_.setupUi(this);
 
@@ -961,7 +961,7 @@ void NeuralNetDialog::trans_calib_step()
         ui_.sample_count_display->setText(sample_feedback);
     }
     else
-        startstop_trans_calib(false);
+        ui_.tcalib_button->setChecked(false);
 }
 
 void NeuralNetDialog::startstop_trans_calib(bool start)
