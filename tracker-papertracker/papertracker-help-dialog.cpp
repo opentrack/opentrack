@@ -10,6 +10,7 @@
 #include <QIODevice>
 #include <QFile>
 #include <QRegularExpression>
+#include <cassert>
 
 PaperTrackerHelpDialog::PaperTrackerHelpDialog(QWidget *parent) :
     QDialog(parent),
@@ -35,9 +36,7 @@ void PaperTrackerHelpDialog::loadHelpText(const QString &filePath)
 
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
     {
-        ui->tbHelpText->setPlainText(
-            tr("Error: Could not open help file: %1").arg(filePath)
-        );
+        assert(!"Could not open help file resource");
         return;
     }
 
