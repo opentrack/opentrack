@@ -7,6 +7,7 @@
 #pragma once
 
 #include <QThread>
+#include <QCoreApplication>
 #include <QHBoxLayout>
 #include <QMutex>
 #include <unordered_map>
@@ -28,6 +29,8 @@ class PaperTrackerDialog;
 
 class PaperTracker : protected virtual QThread, public ITracker
 {
+    Q_DECLARE_TR_FUNCTIONS(PaperTracker)
+
 public:
     PaperTracker();
     ~PaperTracker() override;

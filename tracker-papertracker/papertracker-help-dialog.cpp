@@ -36,7 +36,7 @@ void PaperTrackerHelpDialog::loadHelpText(const QString &filePath)
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
     {
         ui->tbHelpText->setPlainText(
-            QString("Error: Could not open help file:\n%1").arg(filePath)
+            tr("Error: Could not open help file: %1").arg(filePath)
         );
         return;
     }

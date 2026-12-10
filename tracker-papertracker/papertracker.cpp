@@ -1241,7 +1241,7 @@ module_status PaperTracker::start_tracker(QFrame *videoframe)
     videoWidget->show();
 
      if (!open_camera())
-        return error("Could not open camera.");
+        return error(tr("Could not open camera."));
 
     head_rvec[0] = -CV_PI;
     head_rvec[1] = 0;
