@@ -109,6 +109,7 @@ public:
 
     void changeEvent(QEvent* e) override;
     bool maybe_hide_to_tray(QEvent* e);
+    void update_tray_show_action();
     void closeEvent(QCloseEvent *event) override;
     bool event(QEvent *event) override;
 
