@@ -10,7 +10,7 @@
 #include "api/plugin-api.hpp"
 #include <opencv2/objdetect.hpp>
 #include <QPushButton>
-#include <sstream>
+#include <QTextStream>
 
 PaperTrackerDialog::PaperTrackerDialog() : // NOLINT(cppcoreguidelines-pro-type-member-init)
     tracker(nullptr)
@@ -20,20 +20,20 @@ PaperTrackerDialog::PaperTrackerDialog() : // NOLINT(cppcoreguidelines-pro-type-
     for (const auto& str : video::camera_names())
         ui.cmbCameraName->addItem(str, str);
 
-    ui.cmbArucoDictionary->addItem("Original ArUco", papertracker_dictionary::PAPERTRACKER_DICT_ARUCO_ORIGINAL);
-    ui.cmbArucoDictionary->addItem("ArUco MIP 36h12", papertracker_dictionary::PAPERTRACKER_DICT_ARUCO_MIP_36h12);
-    ui.cmbArucoDictionary->addItem("AprilTag 36h11", papertracker_dictionary::PAPERTRACKER_DICT_APRILTAG_36h11);
+    ui.cmbArucoDictionary->addItem(tr("Original ArUco"), papertracker_dictionary::PAPERTRACKER_DICT_ARUCO_ORIGINAL);
+    ui.cmbArucoDictionary->addItem(tr("ArUco MIP 36h12"), papertracker_dictionary::PAPERTRACKER_DICT_ARUCO_MIP_36h12);
+    ui.cmbArucoDictionary->addItem(tr("AprilTag 36h11"), papertracker_dictionary::PAPERTRACKER_DICT_APRILTAG_36h11);
 
-    ui.cmbMarkerIDMode->addItem("Any", papertracker_marker_id_mode::PAPERTRACKER_MARKER_ID_MODE_ANY);
-    ui.cmbMarkerIDMode->addItem("Sequential", papertracker_marker_id_mode::PAPERTRACKER_MARKER_ID_MODE_SEQUENTIAL);
+    ui.cmbMarkerIDMode->addItem(tr("Any"), papertracker_marker_id_mode::PAPERTRACKER_MARKER_ID_MODE_ANY);
+    ui.cmbMarkerIDMode->addItem(tr("Sequential"), papertracker_marker_id_mode::PAPERTRACKER_MARKER_ID_MODE_SEQUENTIAL);
 
-    ui.cmbArucoContrastMethod->addItem("Auto (Continuous)", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_CONTINUOUS_AUTO);
-    ui.cmbArucoContrastMethod->addItem("Auto (Locked)", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_LOCKED_AUTO);
-    ui.cmbArucoContrastMethod->addItem("Global", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_GLOBAL);
-    ui.cmbArucoContrastMethod->addItem("Adaptive (5 x 5)", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_ADAPTIVE_5_5);
-    ui.cmbArucoContrastMethod->addItem("Adaptive (7 x 7)", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_ADAPTIVE_7_7);
-    ui.cmbArucoContrastMethod->addItem("Adaptive (9 x 9)", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_ADAPTIVE_9_9);
-    ui.cmbArucoContrastMethod->addItem("Adaptive (11 x 11)", papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_ADAPTIVE_11_11);
+    ui.cmbArucoContrastMethod->addItem(tr("Auto (Continuous)"), papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_CONTINUOUS_AUTO);
+    ui.cmbArucoContrastMethod->addItem(tr("Auto (Locked)"), papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_LOCKED_AUTO);
+    ui.cmbArucoContrastMethod->addItem(tr("Global"), papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_GLOBAL);
+    ui.cmbArucoContrastMethod->addItem(tr("Adaptive (5 x 5)"), papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_ADAPTIVE_5_5);
+    ui.cmbArucoContrastMethod->addItem(tr("Adaptive (7 x 7)"), papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_ADAPTIVE_7_7);
+    ui.cmbArucoContrastMethod->addItem(tr("Adaptive (9 x 9)"), papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_ADAPTIVE_9_9);
+    ui.cmbArucoContrastMethod->addItem(tr("Adaptive (11 x 11)"), papertracker_contrast_method::PAPERTRACKER_CONTRAST_METHOD_ADAPTIVE_11_11);
 
     tie_setting(s.frame_width, ui.sbFrameWidth);
     tie_setting(s.frame_height, ui.sbFrameHeight);
@@ -146,24 +146,23 @@ void PaperTrackerDialog::doUpdateStatus()
 
 void PaperTrackerDialog::setStatusLabel(tracker_status status)
 {
-    std::stringstream ss;
-
-    ss << "Tracker status: ";
+    QString s;
+    QTextStream ss{&s};
 
     switch (status) {
         case tracker_status::STOPPED:
-            ss << "Not started";
+            ss << tr("Not started");
             break;
         case tracker_status::STARTING:
-            ss << "Starting";
+            ss << tr("Starting");
             break;
         case tracker_status::RUNNING:
-            ss << "Running";
+            ss << tr("Running");
             break;
         case tracker_status::RESTART_REQUIRED:
-            ss << "Restart required for some changes to take effect";
+            ss << tr("Restart required for some changes to take effect");
             break;
     }
 
-    ui.lblStatus->setText(ss.str().c_str());
+    ui.lblStatus->setText(tr("Tracker status: %1").arg(s));
 }
