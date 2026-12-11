@@ -10,7 +10,6 @@
 #include "options/options.hpp"
 using namespace options;
 #include "compat/library-path.hpp"
-#include "compat/arch.hpp"
 
 #include <memory>
 #include <cstdint>
@@ -34,6 +33,11 @@ using namespace options;
 #include <cfloat>
 #include <cfenv>
 
+#if defined __x86_64__ || defined _M_X64 || defined __SSE__ || defined _M_IX86_FP && _M_IX86_FP >= 1
+#   define OTR_FP_MXCSR
+#   include <pmmintrin.h>
+#endif
+
 #ifdef __MINGW32__
 extern "C" __declspec(dllimport) unsigned __cdecl _controlfp(unsigned, unsigned);
 #endif
@@ -42,14 +46,18 @@ using std::intptr_t;
 
 static void set_fp_mask()
 {
-#if defined OTR_ARCH_DENORM_DAZ
-    _MM_SET_DENORMALS_ZERO_MODE(_MM_DENORMALS_ZERO_ON);
-#elif defined OTR_ARCH_DENORM_FTZ
-    _MM_SET_FLUSH_ZERO_MODE(_MM_FLUSH_ZERO_ON);
-#endif
-
-#ifdef OTR_ARCH_FPU_MASK
-    _MM_SET_EXCEPTION_MASK(_MM_MASK_MASK);
+#if defined OTR_FP_MXCSR
+    // Setting DAZ faults on CPUs without it, such as the Pentium III and early Pentium 4 steppings.
+    _mm_setcsr(_mm_getcsr() | _MM_MASK_MASK | _MM_FLUSH_ZERO_ON | _MM_DENORMALS_ZERO_ON);
+// ARM's FZ bit flushes denormal inputs as well as results.
+#elif defined __aarch64__ || defined __arm64__
+    std::uint64_t fpcr;
+    __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
+    __asm__ volatile("msr fpcr, %0" : : "r"(fpcr | std::uint64_t{1} << 24));
+#elif defined __arm__ && defined __ARM_FP
+    std::uint32_t fpscr;
+    __asm__ volatile("vmrs %0, fpscr" : "=r"(fpscr));
+    __asm__ volatile("vmsr fpscr, %0" : : "r"(fpscr | std::uint32_t{1} << 24));
 #endif
 
 #ifdef __APPLE__
