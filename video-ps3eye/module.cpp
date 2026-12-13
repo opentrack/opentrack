@@ -9,7 +9,18 @@
 #include <QCoreApplication>
 #include <QMessageBox>
 
-#include <libusb.h>
+#ifdef _WIN32
+#   include <cwchar>
+#   include <iterator>
+#   include <vector>
+#   ifndef NOMINMAX
+#       define NOMINMAX
+#   endif
+#   include <windows.h>
+#   include <cfgmgr32.h>
+#else
+#   include <libusb.h>
+#endif
 
 using namespace options;
 
@@ -17,6 +28,38 @@ using namespace options;
 #   pragma clang diagnostic ignored "-Wcast-qual"
 #endif
 
+#ifdef _WIN32
+// libusb_get_device_list() queries every USB hub and can block forever
+// on some systems, freezing the GUI. ask the PnP manager instead, see #2247.
+int device_count()
+{
+    static constexpr wchar_t enumerator[] = L"USB";
+    static constexpr wchar_t prefix[] = L"USB\\VID_1415&PID_2000\\";
+    constexpr ULONG flags = CM_GETIDLIST_FILTER_ENUMERATOR | CM_GETIDLIST_FILTER_PRESENT;
+
+    std::vector<wchar_t> list;
+    CONFIGRET rc = CR_BUFFER_SMALL;
+
+    for (int i = 0; i < 3 && rc == CR_BUFFER_SMALL; i++)
+    {
+        ULONG len = 0;
+        if (CM_Get_Device_ID_List_SizeW(&len, enumerator, flags) != CR_SUCCESS || len == 0)
+            return 0;
+        list.assign(len, L'\0');
+        rc = CM_Get_Device_ID_ListW(enumerator, list.data(), len, flags);
+    }
+
+    if (rc != CR_SUCCESS)
+        return 0;
+
+    int cnt = 0;
+    for (const wchar_t* id = list.data(); *id; id += std::wcslen(id) + 1)
+        if (!_wcsnicmp(id, prefix, std::size(prefix) - 1))
+            cnt++;
+
+    return cnt;
+}
+#else
 int device_count()
 {
     libusb_context * ctx = nullptr;
@@ -56,6 +99,7 @@ end:
 
     return cnt;
 }
+#endif
 
 #ifdef __linux__
 #   include <unistd.h>
