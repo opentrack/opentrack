@@ -25,6 +25,7 @@ public:
     std::pair<float, cv::Rect2f> run(const cv::Mat& frame);
 
     double last_inference_time_millis() const;
+    cv::Size input_image_size() const { return {INPUT_IMG_WIDTH, INPUT_IMG_HEIGHT}; }
 
 private:
     inline static constexpr int INPUT_IMG_WIDTH = 288;
@@ -56,7 +57,7 @@ public:
      * Coordinates are defined wrt. the image space of the input `frame`.
      * X goes right, Z (depth) into the image, Y points down (like pixel coordinates values increase from top to bottom)
      */
-    std::optional<Face> run(const cv::Mat& frame, const cv::Rect& box);
+    std::optional<Face> run(const cv::Mat& frame, const cv::Rect2f& box);
     // Returns an image compatible with the 'frame' image for displaying.
     cv::Mat last_network_input() const;
     double last_inference_time_millis() const;

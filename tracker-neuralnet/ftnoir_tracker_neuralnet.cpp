@@ -299,22 +299,43 @@ template <class T> T iou(const cv::Rect_<T>& a, const cv::Rect_<T>& b)
 }
 
 
-std::tuple<float, int> get_matching_level(const ImagePyramid& pyramid, int current_level, float current_roi_width, float desired_roi_width)
+int get_matching_level(float base_roi_width, float desired_roi_width, int max_depth)
 {
-    assert (current_level >= 0);
-    assert (current_level < pyramid.depth());
-    const auto& full_image = pyramid.image();
-    const auto& current_image = pyramid.image(current_level);
-    const float full_size_width = float(full_image.rows) / current_image.rows * current_roi_width;
-    // ROI width should match roughly the input size of the network.
-    // width(depth) = full_width * 1/2 ** depth
-    // input == width(depth) 
-    // ->
-    // full_width/input = 2 ** depth
-    const float fdepth = std::log2f(full_size_width / desired_roi_width);
-    const int depth = std::clamp(static_cast<int>(std::floor(fdepth)), 0, pyramid.depth()-1);
-    const float factor = float(pyramid.image(depth).rows) / current_image.rows;
-    return { factor, depth };
+    if (base_roi_width <= 0)
+    {
+        return 0;
+    }
+    if (desired_roi_width <= 0)
+    {
+        return max_depth-1;
+    }
+    static constexpr float bias_to_higher_resolution = 0.2f;
+    const float fdepth = std::log2f(base_roi_width / desired_roi_width) - bias_to_higher_resolution;
+    const int depth = std::clamp(static_cast<int>(std::floor(fdepth)), 0, max_depth-1);
+    return depth;
+}
+
+
+
+ImagePyramid::Crop ImagePyramid::crop(const cv::Rect2f& full_res_roi, int target_resolution) const
+{
+    assert(depth_ >= 1);
+    assert(target_resolution > 0);
+    const int level = get_matching_level(full_res_roi.width, target_resolution, this->depth());
+    const float scale = scale_to_full(level);
+    return { images_[level], greyscale_[level], scaled(full_res_roi, 1.f/scale), scale };
+}
+
+
+ImagePyramid::Crop ImagePyramid::full_view(int target_resolution) const
+{
+    assert(depth_ >= 1);
+    assert(target_resolution > 0);
+    const int level = get_matching_level(this->image(0).cols, target_resolution, this->depth());
+    const float scale = scale_to_full(level);
+    return { images_[level], greyscale_[level],
+             cv::Rect2f{ 0.f, 0.f, static_cast<float>(images_[level].cols), static_cast<float>(images_[level].rows) },
+             scale };
 }
 
 
@@ -387,14 +408,18 @@ bool NeuralNetTracker::detect()
     // moves his head far enough - or when the tracking ist lost ...
     if (!last_localizer_roi_ || !last_roi_ || iou(*last_localizer_roi_, *last_roi_) < 0.25)
     {
-        auto [p, rect] = localizer_->run(pyramid_.coarsest_greyscale());
+        const auto localizer_crop = pyramid_.full_view(localizer_->input_image_size().width);
+        auto [p, rect] = localizer_->run(localizer_crop.greyscale);
         inference_time += localizer_->last_inference_time_millis();
-        
-        if (rect.height < 16 && rect.width < 16)
+
+        if (rect.height < 4 && rect.width < 4)
         {
             //qDebug() << "Tiny localizer ROI";
             p = 0.f;
         }
+
+        // Work in full resolution image coordinates from here on.
+        rect = scaled(rect, localizer_crop.scale);
 
         if (last_roi_ && iou(rect, *last_roi_) >= 0.25 && p > 0.5f)
         {
@@ -439,17 +464,11 @@ bool NeuralNetTracker::detect()
         return false;
     }
 
-    const auto [scale_factor, input_depth] = get_matching_level(
-        pyramid_, 
-        pyramid_.depth()-1, 
-        last_roi_->width, 
-        poseestimator_->input_image_size().width);
-    
-    const auto input_roi = scaled(*last_roi_, scale_factor);
+    const auto crop = pyramid_.crop(*last_roi_, poseestimator_->input_image_size().width);
 
-    auto face = poseestimator_->run(pyramid_.greyscale(input_depth), input_roi);
+    auto face = poseestimator_->run(crop.greyscale, crop.roi);
     inference_time += poseestimator_->last_inference_time_millis();
-    
+
     if (!face)
     {
         last_roi_.reset();
@@ -457,8 +476,8 @@ bool NeuralNetTracker::detect()
         return false;
     }
 
-    // Transform to reference image
-    *face = scaled(*face, 1.f / scale_factor);
+    // Transform to full resolution reference image
+    *face = scaled(*face, crop.scale);
 
     cv::Rect2f roi = expand(face->box, (float)settings_.roi_zoom);
 
@@ -484,8 +503,7 @@ void NeuralNetTracker::draw_gizmos(const std::optional<PoseEstimator::Face>& fac
     if (!is_visible_)
         return;
 
-    const auto& reference_image = pyramid_.coarsest_greyscale();
-    preview_.draw_gizmos(face, last_roi_, last_localizer_roi_, world_to_image(pose.t, reference_image.size(), intrinsics_));
+    preview_.draw_gizmos(face, last_roi_, last_localizer_roi_, world_to_image(pose.t, pyramid_.image().size(), intrinsics_));
 
     if (settings_.show_network_input)
     {
@@ -496,8 +514,7 @@ void NeuralNetTracker::draw_gizmos(const std::optional<PoseEstimator::Face>& fac
 
 QuatPose NeuralNetTracker::transform_to_world_pose(const cv::Quatf& face_rotation, const cv::Point2f& face_xy, const float face_size) const
 {
-    const auto& reference_image = pyramid_.coarsest_greyscale();
-    const vec3 face_world_pos = image_to_world(face_xy.x, face_xy.y, face_size, HEAD_SIZE_MM, reference_image.size(), intrinsics_);
+    const vec3 face_world_pos = image_to_world(face_xy.x, face_xy.y, face_size, HEAD_SIZE_MM, pyramid_.image().size(), intrinsics_);
 
     const cv::Quatf rot_correction = compute_rotation_correction(face_world_pos);
 
@@ -683,7 +700,7 @@ void NeuralNetTracker::run()
 
         if (is_visible_)
         {
-            preview_.copy_video_frame(pyramid_.coarsest_image());
+            preview_.copy_video_frame(pyramid_);
         }
 
         bool tracked = detect();
