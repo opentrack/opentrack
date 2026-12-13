@@ -41,7 +41,7 @@
     </message>
     <message>
         <source>Dynamic pose timeout</source>
-        <translation>Czas dynamicznej pozy</translation>
+        <translation>Limit czasu dynamicznego położenia</translation>
     </message>
     <message>
         <source>Desired capture framerate</source>
@@ -117,7 +117,7 @@
     </message>
     <message>
         <source>Dynamic pose (for caps only, never clips)</source>
-        <translation>Dynamiczna poza (tylko dla czapki, nigdy dla klipsa)</translation>
+        <translation>Dynamiczne położenie (tylko dla czapki, nigdy dla klipsa)</translation>
     </message>
     <message>
         <source>Maximum point diameter</source>
@@ -279,7 +279,7 @@ Nie przechylaj głowy (roll) ani nie zmieniaj pozycji.</translation>
     </message>
     <message>
         <source>Filter point centers prior to pose estimation.</source>
-        <translation>Filtruj środki punktów przed estymacją pozy.</translation>
+        <translation>Filtruj środki punktów przed oszacowaniem położenia.</translation>
     </message>
     <message>
         <source>Enable</source>

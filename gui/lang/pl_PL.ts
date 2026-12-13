@@ -395,7 +395,7 @@ Naciśnij „Wyczyść kalibrację”, aby usunąć wszystkie dane kalibracji do
     </message>
     <message>
         <source>Use current tracker pose as looking perfectly forward.</source>
-        <translation>Uznaj bieżącą pozę trackera za patrzenie idealnie na wprost.</translation>
+        <translation>Uznaj bieżące położenie trackera za patrzenie idealnie na wprost.</translation>
     </message>
     <message>
         <source>Keep looking forward until next zero keypress.</source>
@@ -423,7 +423,7 @@ Naciśnij „Wyczyść kalibrację”, aby usunąć wszystkie dane kalibracji do
     </message>
     <message>
         <source>Freeze the pose like Toggle, except only while they key is still pressed.</source>
-        <translation>Zamraża pozę jak przełącznik, ale tylko dopóki klawisz jest wciśnięty.</translation>
+        <translation>Zamraża położenie jak przełącznik, ale tylko dopóki klawisz jest wciśnięty.</translation>
     </message>
     <message>
         <source>Camera offset</source>

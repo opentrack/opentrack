@@ -79,7 +79,7 @@ Nie przechylaj głowy (roll) ani nie zmieniaj pozycji.</translation>
     </message>
     <message>
         <source>Field of view. Needed to transform the pose to world coordinates.</source>
-        <translation>Pole widzenia. Potrzebne do przeliczenia pozy na współrzędne świata.</translation>
+        <translation>Pole widzenia. Potrzebne do przeliczenia położenia na współrzędne świata.</translation>
     </message>
     <message>
         <source>Requested video frame rate. Actual setting may not be supported by the camera.</source>
@@ -95,11 +95,11 @@ Nie przechylaj głowy (roll) ani nie zmieniaj pozycji.</translation>
     </message>
     <message>
         <source>Show the image patch that the pose estimation model sees.</source>
-        <translation>Pokaż fragment obrazu, który widzi model estymacji pozy.</translation>
+        <translation>Pokaż fragment obrazu, który widzi model oszacowania położenia.</translation>
     </message>
     <message>
         <source>Amount of smoothing of the face region coordinates. Can help stabilize the pose.</source>
-        <translation>Stopień wygładzania współrzędnych obszaru twarzy. Może pomóc ustabilizować pozę.</translation>
+        <translation>Stopień wygładzania współrzędnych obszaru twarzy. Może pomóc ustabilizować położenie.</translation>
     </message>
     <message>
         <source>Internal Noise Filter</source>
@@ -107,7 +107,7 @@ Nie przechylaj głowy (roll) ani nie zmieniaj pozycji.</translation>
     </message>
     <message>
         <source>Zoom factor for the face region. Applied before the patch is fed into the pose estimation model. There is a sweet spot near 1.</source>
-        <translation>Współczynnik powiększenia obszaru twarzy. Stosowany, zanim fragment obrazu trafi do modelu estymacji pozy. Najlepsze wyniki daje wartość w pobliżu 1.</translation>
+        <translation>Współczynnik powiększenia obszaru twarzy. Stosowany, zanim fragment obrazu trafi do modelu oszacowania położenia. Najlepsze wyniki daje wartość w pobliżu 1.</translation>
     </message>
     <message>
         <source>Smoothing Alpha</source>
@@ -123,15 +123,15 @@ Nie przechylaj głowy (roll) ani nie zmieniaj pozycji.</translation>
     </message>
     <message>
         <source>Select Pose Net ONNX</source>
-        <translation>Wybierz sieć pozy ONNX</translation>
+        <translation>Wybierz sieć ONNX do oszacowania położenia</translation>
     </message>
     <message>
         <source>&lt;the pose net file&gt;</source>
-        <translation>&lt;plik sieci pozy&gt;</translation>
+        <translation>&lt;plik sieci&gt;</translation>
     </message>
     <message>
         <source>Select the pose network. Changes take affect on the next tracker start</source>
-        <translation>Wybierz sieć pozy. Zmiany zadziałają przy następnym uruchomieniu trackera</translation>
+        <translation>Wybierz sieć do oszacowania położenia. Zmiany zadziałają przy następnym uruchomieniu trackera</translation>
     </message>
 </context>
 <context>
@@ -146,7 +146,7 @@ Nie przechylaj głowy (roll) ani nie zmieniaj pozycji.</translation>
     </message>
     <message>
         <source>%1x%2 @ %3 FPS / Inference: %4 ms</source>
-        <translation>%1x%2 @ %3 kl./s / Inferencja: %4 ms</translation>
+        <translation>%1x%2 @ %3 kl./s / Obliczenia sieci: %4 ms</translation>
     </message>
     <message>
         <source>%1 yaw samples. Yaw more to %2 samples for stable calibration.</source>
@@ -170,7 +170,7 @@ Nie przechylaj głowy (roll) ani nie zmieniaj pozycji.</translation>
     </message>
     <message>
         <source>Select Pose Net ONNX</source>
-        <translation>Wybierz sieć pozy ONNX</translation>
+        <translation>Wybierz sieć ONNX do oszacowania położenia</translation>
     </message>
     <message>
         <source>ONNX Files (*.onnx)</source>
