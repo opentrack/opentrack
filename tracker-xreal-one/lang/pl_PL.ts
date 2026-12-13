@@ -49,7 +49,7 @@
     </message>
     <message>
         <source>Sensors data marker (hex)</source>
-        <translation>Znacznik danych czujników (hex)</translation>
+        <translation>Marker danych czujników (hex)</translation>
     </message>
     <message>
         <source>00401f000040</source>
