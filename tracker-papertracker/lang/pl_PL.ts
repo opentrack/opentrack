@@ -105,11 +105,11 @@
     </message>
     <message>
         <source>Preferred marker angle (maximum)</source>
-        <translation>Preferowany kąt znacznika (maksymalny)</translation>
+        <translation>Preferowany kąt markera (maksymalny)</translation>
     </message>
     <message>
         <source>Preferred marker angle (minimum)</source>
-        <translation>Preferowany kąt znacznika (minimalny)</translation>
+        <translation>Preferowany kąt markera (minimalny)</translation>
     </message>
     <message>
         <source> mm</source>
@@ -117,7 +117,7 @@
     </message>
     <message>
         <source>Marker size</source>
-        <translation>Rozmiar znacznika</translation>
+        <translation>Rozmiar markera</translation>
     </message>
     <message>
         <source>Dictionary</source>
@@ -133,15 +133,15 @@
     </message>
     <message>
         <source>Number of markers</source>
-        <translation>Liczba znaczników</translation>
+        <translation>Liczba markerów</translation>
     </message>
     <message>
         <source>Marker IDs</source>
-        <translation>Identyfikatory znaczników</translation>
+        <translation>Identyfikatory markerów</translation>
     </message>
     <message>
         <source>First marker ID</source>
-        <translation>ID pierwszego znacznika</translation>
+        <translation>ID pierwszego markera</translation>
     </message>
     <message>
         <source>Help</source>
@@ -157,7 +157,7 @@
     </message>
     <message>
         <source>Head joint to marker distance</source>
-        <translation>Odległość od stawu szyi do znacznika</translation>
+        <translation>Odległość od stawu szyi do markera</translation>
     </message>
     <message>
         <source> cm</source>
