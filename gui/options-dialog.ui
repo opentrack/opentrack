@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>548</width>
-    <height>612</height>
+    <width>892</width>
+    <height>666</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -2613,6 +2613,8 @@
   <tabstop>bind_restart_tracking_2</tabstop>
   <tabstop>center_at_startup</tabstop>
   <tabstop>cbox_centering</tabstop>
+  <tabstop>auto_center</tabstop>
+  <tabstop>auto_center_speed</tabstop>
   <tabstop>disable_translation</tabstop>
   <tabstop>trayp</tabstop>
   <tabstop>tray_start</tabstop>
@@ -2654,6 +2656,10 @@
   <tabstop>camera_offset_yaw</tabstop>
   <tabstop>camera_offset_pitch</tabstop>
   <tabstop>camera_offset_roll</tabstop>
+  <tabstop>camera_offset_x</tabstop>
+  <tabstop>camera_offset_y</tabstop>
+  <tabstop>camera_offset_z</tabstop>
+  <tabstop>apply_mapping_curves</tabstop>
  </tabstops>
  <resources>
   <include location="opentrack-res.qrc"/>
