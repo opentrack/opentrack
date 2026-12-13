@@ -480,14 +480,18 @@ void pipeline::logic()
             
             bool updated = false;
             for (int i = 0; i < 6; i++) {
-                const double diff = value(i) - center.P(i);
-                
+                double diff = value(i) - center.P(i);
+                if (i >= Yaw && std::fabs(diff) > 180)
+                    diff -= std::copysign(360., diff);
+
                 // Dead Zone Core
                 // If within deadzone, don't update this axis.
                 if (std::abs(diff) <= deadzone)
                     continue;
 
                 center.P(i) += std::clamp(diff, -max_step, max_step);
+                if (i >= Yaw && std::fabs(center.P(i)) > 180)
+                    center.P(i) -= std::copysign(360., center.P(i));
                 updated = true;
             }
 

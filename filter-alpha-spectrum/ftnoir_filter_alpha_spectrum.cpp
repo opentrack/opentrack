@@ -472,6 +472,9 @@ void alpha_spectrum::filter(const double* input, double* output)
                 composed_output = input_value;
         }
 
+        if (is_rotation && std::fabs(composed_output) > half_turn)
+            composed_output -= std::copysign(full_turn, composed_output);
+
         last_output[i] = composed_output;
         output[i] = last_output[i];
 
