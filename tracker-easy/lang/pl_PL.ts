@@ -112,7 +112,7 @@
     </message>
     <message>
         <source>Make sure you pick a solver supporting the number of marker you are using. For three points detection use either P3P or AP3P.</source>
-        <translation>Wybierz solver obsługujący używaną liczbę znaczników. Dla wykrywania trzech punktów użyj P3P lub AP3P.</translation>
+        <translation>Wybierz solver obsługujący używaną liczbę markerów. Dla wykrywania trzech punktów użyj P3P lub AP3P.</translation>
     </message>
     <message>
         <source>P3P</source>
@@ -172,7 +172,7 @@
     </message>
     <message>
         <source>If no valid pose can be determined after that much time the center pose will be used.</source>
-        <translation>Jeśli przez ten czas nie da się ustalić prawidłowej pozy, zostanie użyta poza środkowa.</translation>
+        <translation>Jeśli przez ten czas nie da się ustalić prawidłowego położenia, zostanie użyte położenie środkowe.</translation>
     </message>
     <message>
         <source> ms</source>
