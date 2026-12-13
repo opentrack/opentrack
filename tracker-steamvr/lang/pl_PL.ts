@@ -165,7 +165,7 @@ Naciśnij OK, aby zapisać pozycję neutralną.</translation>
     </message>
     <message>
         <source>Unable to read pose from the selected device.</source>
-        <translation>Nie można odczytać pozy z wybranego urządzenia.</translation>
+        <translation>Nie można odczytać położenia z wybranego urządzenia.</translation>
     </message>
     <message>
         <source>Device tracking is unstable. Please ensure the device is properly tracking
