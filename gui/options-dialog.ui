@@ -2334,6 +2334,9 @@
               <verstretch>0</verstretch>
              </sizepolicy>
             </property>
+            <property name="toolTip">
+             <string>Correct the pose for a camera mounted off-center or at an angle.</string>
+            </property>
             <property name="styleSheet">
              <string notr="true"/>
             </property>
@@ -2372,6 +2375,9 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="toolTip">
+                <string>Look straight at the screen without centering and adjust until yaw is close to zero.</string>
+               </property>
                <property name="suffix">
                 <string>°</string>
                </property>
@@ -2404,6 +2410,9 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="toolTip">
+                <string>Center, move toward the screen and adjust until Y is close to zero.</string>
+               </property>
                <property name="suffix">
                 <string>°</string>
                </property>
@@ -2435,6 +2444,9 @@
                  <horstretch>0</horstretch>
                  <verstretch>0</verstretch>
                 </sizepolicy>
+               </property>
+               <property name="toolTip">
+                <string>Tilt of the camera around its viewing direction.</string>
                </property>
                <property name="suffix">
                 <string>°</string>
@@ -2469,6 +2481,9 @@
              </item>
              <item>
               <widget class="QSpinBox" name="camera_offset_x">
+               <property name="toolTip">
+                <string>Added to the X position after the rotation correction.</string>
+               </property>
                <property name="suffix">
                 <string> cm</string>
                </property>
@@ -2489,6 +2504,9 @@
              </item>
              <item>
               <widget class="QSpinBox" name="camera_offset_y">
+               <property name="toolTip">
+                <string>Added to the Y position after the rotation correction.</string>
+               </property>
                <property name="suffix">
                 <string> cm</string>
                </property>
@@ -2509,6 +2527,9 @@
              </item>
              <item>
               <widget class="QSpinBox" name="camera_offset_z">
+               <property name="toolTip">
+                <string>Added to the Z position after the rotation correction.</string>
+               </property>
                <property name="suffix">
                 <string> cm</string>
                </property>
