@@ -5,7 +5,7 @@
     <name>PaperTracker</name>
     <message>
         <source>Could not open camera.</source>
-        <translation type="unfinished"></translation>
+        <translation>无法打开相机。</translation>
     </message>
 </context>
 <context>
@@ -24,66 +24,66 @@
     </message>
     <message>
         <source>Any</source>
-        <translation type="unfinished"></translation>
+        <translation>任何</translation>
     </message>
     <message>
         <source>Sequential</source>
-        <translation type="unfinished"></translation>
+        <translation>按顺序</translation>
     </message>
     <message>
         <source>Auto (Continuous)</source>
-        <translation type="unfinished"></translation>
+        <translation>自动（连续）</translation>
     </message>
     <message>
         <source>Auto (Locked)</source>
-        <translation type="unfinished"></translation>
+        <translation>自动（已锁定）</translation>
     </message>
     <message>
         <source>Global</source>
-        <translation type="unfinished"></translation>
+        <translation>全局</translation>
     </message>
     <message>
         <source>Adaptive (5 x 5)</source>
-        <translation type="unfinished"></translation>
+        <translation>自适应（5 x 5）</translation>
     </message>
     <message>
         <source>Adaptive (7 x 7)</source>
-        <translation type="unfinished"></translation>
+        <translation>自适应（7 x 7）</translation>
     </message>
     <message>
         <source>Adaptive (9 x 9)</source>
-        <translation type="unfinished"></translation>
+        <translation>自适应（9 x 9）</translation>
     </message>
     <message>
         <source>Adaptive (11 x 11)</source>
-        <translation type="unfinished"></translation>
+        <translation>自适应（11 x 11）</translation>
     </message>
     <message>
         <source>Not started</source>
-        <translation type="unfinished"></translation>
+        <translation>未开始</translation>
     </message>
     <message>
         <source>Starting</source>
-        <translation type="unfinished"></translation>
+        <translation>开始</translation>
     </message>
     <message>
         <source>Running</source>
-        <translation type="unfinished"></translation>
+        <translation>运行</translation>
     </message>
     <message>
         <source>Restart required for some changes to take effect</source>
-        <translation type="unfinished"></translation>
+        <translation>某些更改需要重启才会生效</translation>
     </message>
     <message>
         <source>Tracker status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>追踪器状态：%1</translation>
     </message>
 </context>
 <context>
     <name>PaperTrackerHelpDialog</name>
     <message>
         <source>PaperTracker Help</source>
-        <translation type="unfinished"></translation>
+        <translation>PaperTracker 帮助</translation>
     </message>
 </context>
 <context>
@@ -105,107 +105,107 @@
     </message>
     <message>
         <source>Preferred marker angle (maximum)</source>
-        <translation type="unfinished"></translation>
+        <translation>优选标记角度(上限)</translation>
     </message>
     <message>
         <source>Preferred marker angle (minimum)</source>
-        <translation type="unfinished"></translation>
+        <translation>优选标记角度(下限)</translation>
     </message>
     <message>
         <source> mm</source>
-        <translation type="unfinished"></translation>
+        <translation> 毫米</translation>
     </message>
     <message>
         <source>Marker size</source>
-        <translation type="unfinished"></translation>
+        <translation>标记大小</translation>
     </message>
     <message>
         <source>Dictionary</source>
-        <translation type="unfinished"></translation>
+        <translation>标记类型</translation>
     </message>
     <message>
         <source> °</source>
-        <translation type="unfinished"></translation>
+        <translation> 度</translation>
     </message>
     <message>
         <source>Contrast method</source>
-        <translation type="unfinished"></translation>
+        <translation>对比度算法</translation>
     </message>
     <message>
         <source>Number of markers</source>
-        <translation type="unfinished"></translation>
+        <translation>标记总数</translation>
     </message>
     <message>
         <source>Marker IDs</source>
-        <translation type="unfinished"></translation>
+        <translation>标记ID</translation>
     </message>
     <message>
         <source>First marker ID</source>
-        <translation type="unfinished"></translation>
+        <translation>起始标记ID</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>帮助</translation>
     </message>
     <message>
         <source>Head / Hat</source>
-        <translation type="unfinished"></translation>
+        <translation>头部/帽子</translation>
     </message>
     <message>
         <source>Circumference</source>
-        <translation type="unfinished"></translation>
+        <translation>头围(周长)</translation>
     </message>
     <message>
         <source>Head joint to marker distance</source>
-        <translation type="unfinished"></translation>
+        <translation>脖子到标记距离</translation>
     </message>
     <message>
         <source> cm</source>
-        <translation type="unfinished"></translation>
+        <translation> 厘米</translation>
     </message>
     <message>
         <source>Camera</source>
-        <translation type="unfinished"></translation>
+        <translation>摄像头</translation>
     </message>
     <message>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>图像宽度</translation>
     </message>
     <message>
         <source>Camera name</source>
-        <translation type="unfinished"></translation>
+        <translation>摄像头名称</translation>
     </message>
     <message>
         <source>Height</source>
-        <translation type="unfinished"></translation>
+        <translation>图像高度</translation>
     </message>
     <message>
         <source> px</source>
-        <translation type="unfinished"></translation>
+        <translation> 像素</translation>
     </message>
     <message>
         <source>FPS</source>
-        <translation type="unfinished"></translation>
+        <translation>帧率</translation>
     </message>
     <message>
         <source>Use MJPEG</source>
-        <translation type="unfinished"></translation>
+        <translation>使用MJPEG</translation>
     </message>
     <message>
         <source>Settings (when available)</source>
-        <translation type="unfinished"></translation>
+        <translation>摄像头设置 (如可用)</translation>
     </message>
     <message>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> 赫兹</translation>
     </message>
     <message>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>打开</translation>
     </message>
     <message>
         <source>Zoom</source>
-        <translation type="unfinished"></translation>
+        <translation>缩放比例</translation>
     </message>
     <message>
         <source>%</source>
@@ -213,11 +213,11 @@
     </message>
     <message>
         <source>Diagonal FOV</source>
-        <translation type="unfinished"></translation>
+        <translation>对角线视场角</translation>
     </message>
     <message>
         <source>[status]</source>
-        <translation type="unfinished"></translation>
+        <translation>[状态]</translation>
     </message>
 </context>
 </TS>

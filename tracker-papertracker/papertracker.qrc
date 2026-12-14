@@ -7,5 +7,6 @@
         <file>images/markers-angled.png</file>
         <file>html/en/papertracker-help.html</file>
         <file>html/pl/papertracker-help.html</file>
+        <file>html/cn/papertracker-help.html</file>
     </qresource>
 </RCC>

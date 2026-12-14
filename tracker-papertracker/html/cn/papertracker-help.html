@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html>
+    <head><meta name="qrichtext" content="1" /><meta charset="utf-8" />
+        <style type="text/css">
+            body { font-family: 'Segoe UI', sans-serif; font-size: 10pt; }
+            p, li { white-space: pre-wrap; }
+            hr { height: 1px; border-width: 0; }
+            li.unchecked::marker { content: "\2610"; }
+            li.checked::marker { content: "\2612"; }
+            th { text-align:left; text-decoration: underline; padding-left:2em; }
+            td { padding-left:2em; }
+            sup { float:right; }
+            .back-link { text-decoration:none; color: rgb(200, 200, 200); }
+        </style>
+    </head>
+    <body>
+        <h1>PaperTracker</h1>
+        <p>PaperTracker 是一款纸质标记点追踪系统，它使用简化头部模型来进行姿态估算。它不依靠标记点直接定位，而是将标记点作为空间参考，以此计算头部模型的位置与朝向。可以同时使用多个标记点，提升追踪精度与运动范围。</p>
+        <p>PaperTracker 支持 <i>ArUco MIP 36h12</i>、<i>AprilTag 36h11</i> 和 <i>Original ArUco</i> 这三种标记类型。</p>
+
+        <h1>目录 <a href="#top" class="back-link">↑</a></h1>
+        <div><a href="#markersetup">标记点布置</a></div>
+        <div><a href="#settings">设置</a><div style="margin-left: 0.5em"><a href="#camera">摄像头</a></div><div style="margin-left: 0.5em"><a href="#aruco">ArUco</a></div><div style="margin-left: 0.5em"><a href="#head">头部/帽子</a></div></div>
+        <div><a href="#troubleshooting">故障排查</a></div>
+
+        <h1 id="markersetup">标记点布置 <a href="#top" class="back-link">↑</a></h1>
+        <p>最简单的方案：单个标记贴在额头正中：</p>
+        <p style="text-align: center; margin-top: 32px;"><img src="qrc:/images/markers-single.png" /></p>
+        <p style="text-align: center; margin-bottom: 32px;">图1：从上方看，单个标记点居中布置</p>
+        <p>你可以在两侧额外增加辅助标记：</p>
+        <p style="text-align: center; margin-top: 32px;"><img src="qrc:/images/markers-centered.png" /></p>
+        <p style="text-align: center; margin-bottom: 32px;">图2：居中标记点 + 两侧辅助标记点</p>
+        <p>标记也可以不居中、左右错开布置：</p>
+        <p style="text-align: center; margin-top: 32px;"><img src="qrc:/images/markers-offset.png" /></p>
+        <p style="text-align: center; margin-bottom: 32px;">图3：标记点布置在中心线两侧</p>
+        <p>另外，辅助标记可以向外倾斜摆放，以便更容易被摄像头拍到。中心标记（如果用了多个，指这组中心标记）应像前面的示例那样，顺着头部或者帽子的轮廓倾斜贴合：</p>
+        <p style="text-align: center; margin-top: 32px;"><img src="qrc:/images/markers-angled.png" /></p>
+        <p style="text-align: center; margin-bottom: 32px;">图4：居中标记点 + 向外倾斜的辅助标记点</p>
+        <p>摄像头可以同时拍到多个标记点时，追踪通常最稳定可靠。</p>
+
+        <h1 id="settings">设置 <a href="#top" class="back-link">↑</a></h1>
+        <h2 id="camera">摄像头 <a href="#top" class="back-link">↑</a></h2>
+        <p><b>摄像头名称</b>：在下拉菜单选择要使用的摄像头。</p>
+        <p><b>图像宽度 / 图像高度</b>：填写摄像头支持的分辨率。常见分辨率如下：</p>
+        <p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>宽 × 高</th>
+                        <th>画面比例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>320 × 240</td>
+                        <td>标准 (4:3)</td>
+                    </tr>
+                    <tr>
+                        <td>640 × 480</td>
+                        <td>标准 (4:3)</td>
+                    </tr>
+                    <tr>
+                        <td>800 × 600</td>
+                        <td>标准 (4:3)</td>
+                    </tr>
+                    <tr>
+                        <td>1024 × 768</td>
+                        <td>标准 (4:3)</td>
+                    </tr>
+                    <tr>
+                        <td>1280 × 720</td>
+                        <td>宽屏 (16:9)</td>
+                    </tr>
+                    <tr>
+                        <td>1920 × 1080</td>
+                        <td>宽屏 (16:9)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </p>
+        <p>推荐使用 640 × 480 或更高分辨率。</p>
+        <p><b>帧率(FPS)</b>：视频流的帧率。最常见的是 30 Hz；更高端的摄像头可能支持 60 Hz 或更高（视摄像头而定，可能需要开启「使用MJPEG」）。也可以使用更低的帧率，但推荐 30 Hz 以上。</p>
+        <p><b>对角线视场角</b>：摄像头厂商标注的对角视场角。有些厂商只提供水平视场角，这时需要换算成对角角度才能保证追踪准确。如果找不到参数，可以在固定距离 <i>d</i> 下测量画面对角线长度 <i>D</i>，使用公式：<i>arctan(D / 2d) * 2</i> 计算。</p>
+        <p><b>缩放比例</b>：对画面中心做数字放大，裁剪画面。可以过滤背景干扰物，同时降低运算负载。</p>
+        <p><b>使用MJPEG</b>：向摄像头请求 MJPEG 视频流。某些分辨率和帧率可能只有在该模式下才能使用，具体取决于摄像头。</p>
+        <p><b>摄像头设置（如可用）</b>：打开系统的摄像头设置窗口。</p>
+
+        <h2 id="aruco">ArUco <a href="#top" class="back-link">↑</a></h2>
+        <p>标记点可以在这个网站生成并打印：<a href="https://chev.me/arucogen/">chev.me/arucogen/</a>。用双面胶或薄薄一层固体胶，把打印好的标记贴在硬纸板、3D打印板等硬质基底上，再固定到帽子或者头带。启动追踪时头部正对前方、直视显示器。不要让标记点在初始姿态下正对摄像头，这种情况下姿态识别稳定性较差。</p>
+        <p><b>标记类型</b>：PaperTracker 支持 ArUco MIP 36h12、AprilTag 36h11、Original ArUco。前两者一般可靠性更高、误识别更少；Original ArUco 在同等打印尺寸下格子稍大，低分辨率下更容易识别。</p>
+        <p><b>标记大小</b>：合适尺寸取决于摄像头分辨率、摄像头最远距离以及佩戴舒适度。分辨率越低、距离越远，标记就需要越大。默认80毫米，适合近距离到中等距离。</p>
+        <p>想要效果好，标记外围必须留出纯白色边框。边框宽度至少等于标记一个格子（黑白方块）的宽度，推荐两个格子宽度。边框过小容易识别失败，低分辨率下尤其明显。</p>
+        <p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>标记类型</th>
+                        <th>最小边框宽度</th>
+                        <th>推荐边框宽度</th>
+                    </tr>
+                </thead>
+                <tr>
+                    <td>ArUco MIP 36h12</td>
+                    <td>标记尺寸 × 1⁄8</td>
+                    <td>标记尺寸 × 2⁄8</td>
+                </tr>
+                <tr>
+                    <td>AprilTag 36h11</td>
+                    <td>标记尺寸 × 1⁄8</td>
+                    <td>标记尺寸 × 2⁄8</td>
+                </tr>
+                <tr>
+                    <td>Original ArUco</td>
+                    <td>标记尺寸 × 1⁄7</td>
+                    <td>标记尺寸 × 2⁄7</td>
+                </tr>
+            </table>
+        </p>
+        <p><i>示例：80毫米的 MIP 36h12 标记，四周最小需要10毫米白边，整体基底尺寸100×100毫米；想要更好效果推荐20毫米白边，整体基底120×120毫米。</i></p>
+        <p><b>标记总数</b>：姿态估算使用的最大标记点数。为了性能和稳定性，建议填写你实际使用的标记数量。</p>
+        <p><b>标记ID</b>：追踪器识别标记ID的规则：</p>
+        <ul>
+            <li><b>任意</b>：接受所选字典里任意标记，总数不超过上面填写的数量，ID不能重复。为防止误识别，新标记需要连续稳定识别多帧后才会被采信。</li>
+            <li><b>连续</b>：只使用从起始ID开始连续编号的标记，超出范围的ID忽略。如果背景中的物体容易被误识别成标记，可以使用该模式。</li>
+        </ul>
+        <p><b>起始标记ID</b>（仅连续模式）：编号最小的标记ID。标记从该ID开始连续编号，和标记数量一起限定追踪器搜寻的ID范围。</p>
+        <p><b>优选标记角度（下限）</b>：多标记模式下，优先选择和摄像头夹角大于该值的标记。可以减少标记正对摄像头时产生的抖动。如果没有符合条件的标记，追踪器会自动选用当前最优标记。默认15度。</p>
+        <p><b>优选标记角度（上限）</b>：多标记模式下，优先选择和摄像头夹角小于该值的标记。有助于减少标记过度侧倾带来的抖动，低分辨率、窄边框场景效果明显。若无符合条件标记，则自动选用最优标记。默认80度。</p>
+        <p><b>对比度算法</b>：追踪器区分标记黑白区域、区分标记与背景的方式：</p>
+            <ul>
+                <li><b>自动（持续）</b>：自动选择最合适的算法并随环境动态调整。默认选项，大多数场景适用。切换算法有时会导致追踪出现异常，遇到这种情况可以改用下面几种固定算法。</li>
+                <li><b>自动（锁定）</b>：启动时自动选定一次算法，本次追踪全程保持不变。适合光线稳定的环境。</li>
+                <li><b>全局</b>：整张图片使用统一亮度基准。适合光线均匀、标记和背景对比度清晰的场景。</li>
+                <li><b>自适应（5×5、7×7、9×9、11×11）</b>：对比局部区域亮度，而不是整张图统一基准。更适合光线不均、有阴影、反光的环境。数字代表局部对比窗口大小。窗口越小，适应不均匀光线、远距离小标记越好，但抗噪差；窗口越大，抗噪、近距离大标记效果越好，但对光线不均、远距离小标记容忍度更低。</li>
+            </ul>
+        <h2 id="head">头部/帽子 <a href="#top" class="back-link">↑</a></h2>
+        <p>这些尺寸参数用于让软件把标记的运动换算成准确的头部运动。</p>
+        <p><b>头围</b>：在标记点所在高度，环绕头部或帽子一圈测量。</p>
+        <p><b>脖子到标记距离</b>：从头颈连接处（大致在下颌后方）垂直量到标记所在平面，用来确定头部俯仰、旋转的支点。</p>
+
+        <h1 id="troubleshooting">故障排查 <a href="#top" class="back-link">↑</a></h1>
+        <p>如果追踪不准、抖动严重，可以尝试下面方案：</p>
+        <p>
+            <ul>
+                <li>增大打印标记的尺寸。</li>
+                <li>加宽标记外围白边。</li>
+                <li>调高摄像头分辨率。</li>
+                <li>确认对角视场角参数设置正确。</li>
+                <li>在摄像头软件或者摄像头设置窗口里调整曝光、对比度等参数。较高的快门速度适合快速动作；较低的快门速度适合昏暗的光线。</li>
+                <li>佩戴者靠近摄像头。</li>
+                <li>调整标记，保证启动追踪时，标记不会正对摄像头或者过度倾斜。</li>
+                <li>调高【优选标记角度（下限）】。</li>
+                <li>调低【优选标记角度（上限）】。</li>
+                <li>更换对比度算法。</li>
+                <li>更换标记布置方案（参考 <a href="#markersetup">标记点布置</a>）。</li>
+                <li>调整过滤器参数，进一步消除抖动。</li>
+            </ul>
+        </p>
+        <p>&nbsp;</p>
+    </body>
+</html>
