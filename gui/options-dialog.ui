@@ -2334,6 +2334,12 @@
               <verstretch>0</verstretch>
              </sizepolicy>
             </property>
+            <property name="cursor">
+             <cursorShape>WhatsThisCursor</cursorShape>
+            </property>
+            <property name="toolTip">
+             <string>Correct the pose for a camera mounted off-center or at an angle.</string>
+            </property>
             <property name="styleSheet">
              <string notr="true"/>
             </property>
@@ -2372,6 +2378,12 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="cursor">
+                <cursorShape>WhatsThisCursor</cursorShape>
+               </property>
+               <property name="toolTip">
+                <string>Set to the camera&apos;s horizontal angle relative to the screen.</string>
+               </property>
                <property name="suffix">
                 <string>°</string>
                </property>
@@ -2404,6 +2416,12 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="cursor">
+                <cursorShape>WhatsThisCursor</cursorShape>
+               </property>
+               <property name="toolTip">
+                <string>Set to the camera&apos;s vertical angle relative to the screen.</string>
+               </property>
                <property name="suffix">
                 <string>°</string>
                </property>
@@ -2435,6 +2453,12 @@
                  <horstretch>0</horstretch>
                  <verstretch>0</verstretch>
                 </sizepolicy>
+               </property>
+               <property name="cursor">
+                <cursorShape>WhatsThisCursor</cursorShape>
+               </property>
+               <property name="toolTip">
+                <string>Set to the camera&apos;s tilt around its viewing direction.</string>
                </property>
                <property name="suffix">
                 <string>°</string>
@@ -2469,6 +2493,12 @@
              </item>
              <item>
               <widget class="QSpinBox" name="camera_offset_x">
+               <property name="cursor">
+                <cursorShape>WhatsThisCursor</cursorShape>
+               </property>
+               <property name="toolTip">
+                <string>Added to the X position after the rotation correction.</string>
+               </property>
                <property name="suffix">
                 <string> cm</string>
                </property>
@@ -2489,6 +2519,12 @@
              </item>
              <item>
               <widget class="QSpinBox" name="camera_offset_y">
+               <property name="cursor">
+                <cursorShape>WhatsThisCursor</cursorShape>
+               </property>
+               <property name="toolTip">
+                <string>Added to the Y position after the rotation correction.</string>
+               </property>
                <property name="suffix">
                 <string> cm</string>
                </property>
@@ -2509,6 +2545,12 @@
              </item>
              <item>
               <widget class="QSpinBox" name="camera_offset_z">
+               <property name="cursor">
+                <cursorShape>WhatsThisCursor</cursorShape>
+               </property>
+               <property name="toolTip">
+                <string>Added to the Z position after the rotation correction.</string>
+               </property>
                <property name="suffix">
                 <string> cm</string>
                </property>
