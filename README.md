@@ -46,6 +46,7 @@ For the new Alpha Spectrum filter parameter guide, see [filter-alpha-spectrum/RE
 - Tobii eye tracker
 - SmoothTrack Head Tracker (iOS/Android)<sup>[[1](https://smoothtrack.app/)]</sup>
 - XReal One<sup>[[1](https://next.xreal.com/one/)]</sup> and probably XReal One Pro<sup>[[2](https://www.xreal.com/one-pro)]</sup>glasses, see details [here](https://gist.github.com/X-Stuff/0c21145b07a4baa3012fae8bffbe0577)
+- Audeze Maxwell 2 ANC headset's built-in head tracker, over its USB dongle or cable (Windows)
 
 ## Output protocols
 
@@ -78,6 +79,7 @@ For the new Alpha Spectrum filter parameter guide, see [filter-alpha-spectrum/RE
 - Davide Mameli (Eyeware Beam tracker)
 - Khoa Nguyen (Tobii eye tracker)
 - Adrian Lopez (PaperTracker tracker)
+- Hitashl (Audeze Maxwell 2 ANC tracker)
 
 ## Thanks
 
