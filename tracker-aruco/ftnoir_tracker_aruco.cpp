@@ -7,6 +7,7 @@
 
 #include "ftnoir_tracker_aruco.h"
 #include "compat/sleep.hpp"
+#include "compat/thread-init.hpp"
 #include "compat/math-imports.hpp"
 #include "cv/init.hpp"
 
@@ -372,6 +373,8 @@ void aruco_tracker::cycle_detection_params()
 
 void aruco_tracker::run()
 {
+    portable::init_curthread("tracker/aruco");
+
     if (!open_camera())
         return;
 

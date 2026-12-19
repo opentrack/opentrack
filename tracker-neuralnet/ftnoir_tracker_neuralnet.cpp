@@ -12,6 +12,7 @@
 #include "compat/check-visible.hpp"
 #include "compat/math-imports.hpp"
 #include "compat/sleep.hpp"
+#include "compat/thread-init.hpp"
 #include "compat/timer.hpp"
 #include "cv/init.hpp"
 
@@ -586,6 +587,7 @@ bool NeuralNetTracker::load_and_initialize_model()
         // don't busy-wait between frames
         opts.AddConfigEntry("session.intra_op.allow_spinning", "0");
         opts.AddConfigEntry("session.inter_op.allow_spinning", "0");
+        opts.AddConfigEntry("session.set_denormal_as_zero", "1");
         allocator_info_ = Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault);
 
         localizer_.emplace(allocator_info_, Ort::Session{ env_, convert(localizer_model_path_enc).c_str(), opts });
@@ -643,6 +645,8 @@ bool NeuralNetTracker::open_camera()
 
 void NeuralNetTracker::run()
 {
+    portable::init_curthread("tracker/neuralnet");
+
     preview_.init(*video_widget_);
 
     GuardedThreadCountSwitch switch_num_threads_to(num_threads_);

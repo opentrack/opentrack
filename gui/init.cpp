@@ -10,6 +10,7 @@
 #include "options/options.hpp"
 using namespace options;
 #include "compat/library-path.hpp"
+#include "compat/thread-init.hpp"
 
 #include <memory>
 #include <cstdint>
@@ -30,59 +31,7 @@ using namespace options;
 
 #include <QDebug>
 
-#include <cfloat>
-#include <cfenv>
-
-#if defined __x86_64__ || defined _M_X64 || defined __SSE__ || defined _M_IX86_FP && _M_IX86_FP >= 1
-#   define OTR_FP_MXCSR
-#   include <pmmintrin.h>
-#endif
-
-#ifdef __MINGW32__
-extern "C" __declspec(dllimport) unsigned __cdecl _controlfp(unsigned, unsigned);
-#endif
-
 using std::intptr_t;
-
-static void set_fp_mask()
-{
-#if defined OTR_FP_MXCSR
-    // Setting DAZ faults on CPUs without it, such as the Pentium III and early Pentium 4 steppings.
-    _mm_setcsr(_mm_getcsr() | _MM_MASK_MASK | _MM_FLUSH_ZERO_ON | _MM_DENORMALS_ZERO_ON);
-// ARM's FZ bit flushes denormal inputs as well as results.
-#elif defined __aarch64__ || defined __arm64__
-    std::uint64_t fpcr;
-    __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
-    __asm__ volatile("msr fpcr, %0" : : "r"(fpcr | std::uint64_t{1} << 24));
-#elif defined __arm__ && defined __ARM_FP
-    std::uint32_t fpscr;
-    __asm__ volatile("vmrs %0, fpscr" : "=r"(fpscr));
-    __asm__ volatile("vmsr fpscr, %0" : : "r"(fpscr | std::uint32_t{1} << 24));
-#endif
-
-#ifdef __APPLE__
-#if defined __i386__ || defined __x86_64__
-    fesetenv(FE_DFL_DISABLE_SSE_DENORMS_ENV);
-#endif
-#endif
-
-#ifdef _WIN32
-#   ifdef __clang__
-#       pragma clang diagnostic push
-#       pragma clang diagnostic ignored "-Wreserved-id-macro"
-#   endif
-#   ifndef _DN_FLUSH
-#       define _DN_FLUSH 0x01000000
-#   endif
-#   ifndef _MCW_DN
-#       define _MCW_DN 0x03000000
-#   endif
-#   ifdef __clang__
-#       pragma clang diagnostic pop
-#   endif
-    _controlfp(_DN_FLUSH, _MCW_DN);
-#endif
-}
 
 #ifdef OTR_X11_THREADS
 #include <X11/Xlib.h>
@@ -306,7 +255,7 @@ int otr_main(int argc, char** argv, std::function<std::unique_ptr<QWidget>()> co
     (void)setvbuf(stderr, nullptr, _IOLBF, 256);
 #endif
 
-    set_fp_mask();
+    portable::set_fp_mask();
 
 #ifdef OTR_X11_THREADS
     enable_x11_threads();

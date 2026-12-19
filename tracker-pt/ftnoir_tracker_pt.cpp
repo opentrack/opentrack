@@ -13,7 +13,7 @@
 #include "video/video-widget.hpp"
 #include "compat/math-imports.hpp"
 #include "compat/check-visible.hpp"
-#include "compat/thread-name.hpp"
+#include "compat/thread-init.hpp"
 #include "compat/qt-dpi.hpp"
 
 #include <cassert>
@@ -65,7 +65,7 @@ bool Tracker_PT::check_camera()
 
 void Tracker_PT::run()
 {
-    portable::set_curthread_name("tracker/pt");
+    portable::init_curthread("tracker/pt");
 
     while(!isInterruptionRequested())
     {

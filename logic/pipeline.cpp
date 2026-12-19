@@ -16,7 +16,7 @@
 #include "compat/math.hpp"
 #include "compat/meta.hpp"
 #include "compat/macros.h"
-#include "compat/thread-name.hpp"
+#include "compat/thread-init.hpp"
 
 #include "pipeline.hpp"
 #include "input/shortcuts.h"
@@ -622,7 +622,7 @@ static void debug_timings(float backlog_time, int sleep_time)
 
 void pipeline::run()
 {
-    portable::set_curthread_name("tracking pipeline");
+    portable::init_curthread("tracking pipeline");
 
 #if defined _WIN32
     const MMRESULT mmres = timeBeginPeriod(1);

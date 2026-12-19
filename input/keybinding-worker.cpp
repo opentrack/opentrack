@@ -12,7 +12,7 @@
 #include <cassert>
 #include "keybinding-worker.hpp"
 #include "compat/macros.h"
-#include "compat/thread-name.hpp"
+#include "compat/thread-init.hpp"
 
 #include <cstdint>
 #include <QDebug>
@@ -146,7 +146,7 @@ void KeybindingWorker::terminate()
 
 void KeybindingWorker::run()
 {
-    portable::set_curthread_name("keybinding worker");
+    portable::init_curthread("keybinding worker");
 
     while (!isInterruptionRequested())
     {
