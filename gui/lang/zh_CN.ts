@@ -269,6 +269,10 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation> 厘米</translation>
     </message>
     <message>
+        <source>Auto-centering</source>
+        <translation>自动居中</translation>
+    </message>
+    <message>
         <source>CSV Data Logging</source>
         <translation>CSV数据记录</translation>
     </message>

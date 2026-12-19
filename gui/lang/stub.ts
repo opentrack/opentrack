@@ -245,6 +245,10 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Auto-centering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Relative translation</source>
         <translation type="unfinished"></translation>
     </message>

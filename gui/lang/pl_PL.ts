@@ -246,6 +246,10 @@ Naciśnij „Wyczyść kalibrację”, aby usunąć wszystkie dane kalibracji do
         <translation>Zmienia wyśrodkowaną pozycję wysyłaną do gier. Przydatne, gdy domyślna pozycja jest za nisko lub za wysoko.</translation>
     </message>
     <message>
+        <source>Auto-centering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Relative translation</source>
         <translation>Względna translacja</translation>
     </message>

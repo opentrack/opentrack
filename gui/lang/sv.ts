@@ -246,6 +246,10 @@ Klicka på ”Rensa kalibrering” för att ta bort alla kalibreringsdata för d
         <translation>Ändra den centrerade position som skickas till spel. Användbart om standardpositionen är för långt ned eller upp.</translation>
     </message>
     <message>
+        <source>Auto-centering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Relative translation</source>
         <translation>Relativ förflyttning</translation>
     </message>

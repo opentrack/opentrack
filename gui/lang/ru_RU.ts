@@ -307,6 +307,10 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>Изменение центрального положения камеры в игре. Полезно, если Вам необходимо чтобы взгляд персонажа в игре по умолчанию был смещен в нужную сторону. Например, можно пилот или водитель может сидеть правей, ниже или выше исходного положения камеры.</translation>
     </message>
     <message>
+        <source>Auto-centering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>CSV Data Logging</source>
         <translation>Логирование в формат CSV</translation>
     </message>
