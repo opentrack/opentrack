@@ -205,7 +205,7 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>开启托盘图标</translation>
     </message>
     <message>
-        <source>Minimize to tray on startup when enabled</source>
+        <source>Minimize to tray on startup</source>
         <translation>启动时最小化到托盘</translation>
     </message>
     <message>

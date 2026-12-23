@@ -230,8 +230,8 @@ Klicke „Kalibrierung löschen“, um jegliche Kalibrierungsdaten der zugehöri
         <translation>Benachrichtigungssymbol aktivieren</translation>
     </message>
     <message>
-        <source>Minimize to tray on startup when enabled</source>
-        <translation>Wenn aktiviert, beim Start in den Systemabschnitt minimieren</translation>
+        <source>Minimize to tray on startup</source>
+        <translation>Beim Start in den Systemabschnitt minimieren</translation>
     </message>
     <message>
         <source>Output</source>
