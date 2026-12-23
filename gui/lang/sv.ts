@@ -202,8 +202,8 @@ Klicka på ”Rensa kalibrering” för att ta bort alla kalibreringsdata för d
         <translation>Aktivera systemfältsikon</translation>
     </message>
     <message>
-        <source>Minimize to tray on startup when enabled</source>
-        <translation>Minimera till systemfältet vid start om det är aktiverat</translation>
+        <source>Minimize to tray on startup</source>
+        <translation>Minimera till systemfältet vid start</translation>
     </message>
     <message>
         <source>Roll</source>

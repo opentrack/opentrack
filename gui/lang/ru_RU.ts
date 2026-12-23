@@ -205,7 +205,7 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>Включить</translation>
     </message>
     <message>
-        <source>Minimize to tray on startup when enabled</source>
+        <source>Minimize to tray on startup</source>
         <translation>Сворачивать в трей при запуске</translation>
     </message>
     <message>

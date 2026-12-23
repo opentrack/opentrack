@@ -933,7 +933,7 @@
              </sizepolicy>
             </property>
             <property name="text">
-             <string>Minimize to tray on startup when enabled</string>
+             <string>Minimize to tray on startup</string>
             </property>
            </widget>
           </item>

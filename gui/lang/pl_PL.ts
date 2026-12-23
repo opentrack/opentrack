@@ -202,8 +202,8 @@ Naciśnij „Wyczyść kalibrację”, aby usunąć wszystkie dane kalibracji do
         <translation>Włącz ikonę w zasobniku</translation>
     </message>
     <message>
-        <source>Minimize to tray on startup when enabled</source>
-        <translation>Po włączeniu uruchamiaj zminimalizowany do zasobnika</translation>
+        <source>Minimize to tray on startup</source>
+        <translation>Uruchamiaj zminimalizowany do zasobnika</translation>
     </message>
     <message>
         <source>Roll</source>

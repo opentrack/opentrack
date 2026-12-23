@@ -229,8 +229,8 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Minimize to tray on startup when enabled</source>
-        <translation>Programma geminimaliseerd starten (indien minimaliseren is ingeschakeld)</translation>
+        <source>Minimize to tray on startup</source>
+        <translation>Programma geminimaliseerd starten</translation>
     </message>
     <message>
         <source>Enable tray</source>
