@@ -61,6 +61,8 @@ options_dialog::options_dialog(std::unique_ptr<ITrackerDialog>& tracker_dialog_,
 
     tie_setting(main.tray_enabled, ui.trayp);
     tie_setting(main.tray_start, ui.tray_start);
+    connect(ui.trayp, &QCheckBox::toggled, ui.tray_start, &QWidget::setEnabled);
+    ui.tray_start->setEnabled(ui.trayp->isChecked());
 
     tie_setting(main.center_at_startup, ui.center_at_startup);
     tie_setting(main.auto_center, ui.auto_center);
