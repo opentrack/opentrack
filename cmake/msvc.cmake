@@ -40,6 +40,9 @@ endfunction()
 
 set(opentrack-use-fast-math 0)
 #set(opentrack-use-fast-math 1)
+if(NOT DEFINED opentrack-debug-info)
+    set(opentrack-debug-info "-Zi -Zf -Zo")
+endif()
 
 if(CMAKE_PROJECT_NAME STREQUAL "opentrack")
     #include("${CMAKE_CURRENT_LIST_DIR}/opentrack-policy.cmake" NO_POLICY_SCOPE)
@@ -227,7 +230,7 @@ else()
     set(_fast_math "")
 endif()
 
-setq(_CFLAGS                    "-diagnostics:caret -Zc:inline -Zc:preprocessor -Zc:__cplusplus -wd4117 -Zi -Zf -Zo -bigobj -vd0")
+setq(_CFLAGS                    "-diagnostics:caret -Zc:inline -Zc:preprocessor -Zc:__cplusplus -wd4117 ${opentrack-debug-info} -bigobj -vd0")
 setq(_CFLAGS_RELEASE            "-O2 -Oit -Oy- -Ob3 -GS- -GF -GL -Gw -Gy${_fast_math}")
 setq(_CFLAGS_DEBUG              "-guard:cf -MTd -Gs0 -RTCs")
 setq(_CXXFLAGS                  "${_CFLAGS} -Zc:throwingNew -Zc:lambda")
