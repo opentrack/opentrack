@@ -8,10 +8,13 @@
 
 #include "ftnoir_tracker_udp.h"
 #include "api/plugin-api.hpp"
+#include "compat/macros.h"
 
 #include <algorithm>
 #include <cmath>
 #include <iterator>
+
+#include <QDebug>
 
 udp::udp() :
     last_recv_pose { 0,0,0, 0,0,0 },
@@ -46,6 +49,8 @@ void udp::run()
                     std::copy(std::begin(tmp), std::end(tmp), last_recv_pose2);
                     ok = true;
                 }
+                else if (sz >= 0)
+                    eval_once(qDebug() << "udp: ignoring" << sz << "byte datagram, expected" << sizeof(tmp));
             }
             while (sock.hasPendingDatagrams());
 
