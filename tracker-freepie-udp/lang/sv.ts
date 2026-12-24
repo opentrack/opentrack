@@ -83,4 +83,11 @@
         <translation>FreePIE UDP-mottagare</translation>
     </message>
 </context>
+<context>
+    <name>tracker_freepie</name>
+    <message>
+        <source>Can&apos;t bind socket -- %1</source>
+        <translation>Kan inte binda sockeln -- %1</translation>
+    </message>
+</context>
 </TS>

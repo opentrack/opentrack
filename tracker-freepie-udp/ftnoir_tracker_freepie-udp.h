@@ -30,6 +30,8 @@ struct settings : opts {
 
 class tracker_freepie : public ITracker, private QThread
 {
+    Q_DECLARE_TR_FUNCTIONS(tracker_freepie)
+
 public:
     tracker_freepie();
     ~tracker_freepie() override;

@@ -83,4 +83,11 @@
         <translation type="unfinished"></translation>
     </message>
 </context>
+<context>
+    <name>tracker_freepie</name>
+    <message>
+        <source>Can&apos;t bind socket -- %1</source>
+        <translation>无法绑定到套接字 -- %1</translation>
+    </message>
+</context>
 </TS>
