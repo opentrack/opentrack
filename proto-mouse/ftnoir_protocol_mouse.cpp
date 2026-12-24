@@ -90,7 +90,8 @@ QString mouse::game_name()
 int mouse::get_delta(int val, int prev, int full_turn)
 {
     int delta = val - prev;
-    if (full_turn > 0 && std::abs(delta) > full_turn / 2)
+    // Rounding makes twice the delta of a half turn exceed full_turn by at most 2.
+    if (full_turn > 0 && 2 * std::abs(delta) > full_turn + 2)
         delta -= delta > 0 ? full_turn : -full_turn;
     return delta;
 }
