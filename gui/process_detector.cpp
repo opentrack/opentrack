@@ -130,8 +130,7 @@ int process_detector::add_row(QString const& exe_name, QString const& profile)
 
 void process_detector::load_rows()
 {
-    for (int k = ui.tableWidget->size().height() - 1; k >= 0; k--)
-        ui.tableWidget->removeRow(k);
+    ui.tableWidget->setRowCount(0);
     auto names = s.split_process_names();
     auto keys = names.keys();
     std::sort(keys.begin(), keys.end());
