@@ -776,7 +776,7 @@ void PaperTracker::detect_markers_optimal(const cv::Mat &image, std::vector<aruc
 */
 cv::Matx33d PaperTracker::build_camera_matrix(int image_width, int image_height, double diagonal_fov)
 {
-    double diagonal_px = cv::sqrt(image_width*image_width + image_height*image_height);
+    double diagonal_px = std::sqrt(image_width*image_width + image_height*image_height);
 
     double focal_length = (diagonal_px / 2) / tan(diagonal_fov / 2);
 

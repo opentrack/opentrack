@@ -12,7 +12,7 @@
 #else
 #   include <opencv2/calib.hpp>
 #endif
-#include <math.h>
+#include <cmath>
 #include <optional>
 
 namespace papertracker {
@@ -108,7 +108,7 @@ namespace papertracker {
      */
     cv::Vec2d circle_edge_intersection(double radius, const cv::Vec2d &direction)
     {
-        double magnitude = cv::sqrt(cv::pow(direction[0], 2) + cv::pow(direction[1], 2));
+        double magnitude = std::sqrt(std::pow(direction[0], 2) + std::pow(direction[1], 2));
         if (magnitude == 0)
             return cv::Vec2d();
 
@@ -149,25 +149,25 @@ namespace papertracker {
         double z;
 
         if (trace > 0.0) {
-            s = 0.5 / cv::sqrt(trace + 1.0);
+            s = 0.5 / std::sqrt(trace + 1.0);
             w = 0.25 / s;
             x = (R(2, 1) - R(1, 2)) * s;
             y = (R(0, 2) - R(2, 0)) * s;
             z = (R(1, 0) - R(0, 1)) * s;
         } else if (R(0, 0) > R(1, 1) && R(0, 0) > R(2, 2)) {
-            s = 2.0 * cv::sqrt(1.0 + R(0, 0) - R(1, 1) - R(2, 2));
+            s = 2.0 * std::sqrt(1.0 + R(0, 0) - R(1, 1) - R(2, 2));
             w = (R(2, 1) - R(1, 2)) / s;
             x = 0.25 * s;
             y = (R(0, 1) + R(1, 0)) / s;
             z = (R(0, 2) + R(2, 0)) / s;
         } else if (R(1, 1) > R(2, 2)) {
-            s = 2.0 * cv::sqrt(1.0 + R(1, 1) - R(0, 0) - R(2, 2));
+            s = 2.0 * std::sqrt(1.0 + R(1, 1) - R(0, 0) - R(2, 2));
             w = (R(0, 2) - R(2, 0)) / s;
             x = (R(0, 1) + R(1, 0)) / s;
             y = 0.25 * s;
             z = (R(1, 2) + R(2, 1)) / s;
         } else {
-            s = 2.0 * cv::sqrt(1.0 + R(2, 2) - R(0, 0) - R(1, 1));
+            s = 2.0 * std::sqrt(1.0 + R(2, 2) - R(0, 0) - R(1, 1));
             w = (R(1, 0) - R(0, 1)) / s;
             x = (R(0, 2) + R(2, 0)) / s;
             y = (R(1, 2) + R(2, 1)) / s;
