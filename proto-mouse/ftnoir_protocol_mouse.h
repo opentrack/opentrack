@@ -20,7 +20,7 @@ class mouse : public TR, public IProtocol
 {
     Q_OBJECT
 
-    static int get_delta(int val, int prev);
+    static int get_delta(int val, int prev, int full_turn);
     static int get_value(double val, double sensitivity, bool is_rotation);
 
     int last_x = 0, last_y = 0;

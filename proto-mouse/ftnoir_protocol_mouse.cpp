@@ -41,7 +41,11 @@ void mouse::pose(const double* headpose, const double*)
                             *s.sensitivity_y,
                             axis_y >= 3);
 
-    int dx = get_delta(mouse_x, last_x), dy = mouse_y - last_y;
+    const int full_turn_x = axis_x >= 3 ? std::abs(get_value(360, *s.sensitivity_x, true)) : 0;
+    const int full_turn_y = axis_y >= 3 ? std::abs(get_value(360, *s.sensitivity_y, true)) : 0;
+
+    int dx = get_delta(mouse_x, last_x, full_turn_x),
+        dy = get_delta(mouse_y, last_y, full_turn_y);
 
     last_x = mouse_x; last_y = mouse_y;
 
@@ -83,13 +87,12 @@ QString mouse::game_name()
     return tr("Mouse tracker");
 }
 
-int mouse::get_delta(int val, int prev)
+int mouse::get_delta(int val, int prev, int full_turn)
 {
-    const int a = std::abs(val - prev), b = std::abs(val + prev);
-    if (b < a)
-        return val + prev;
-    else
-        return val - prev;
+    int delta = val - prev;
+    if (full_turn > 0 && std::abs(delta) > full_turn / 2)
+        delta -= delta > 0 ? full_turn : -full_turn;
+    return delta;
 }
 
 int mouse::get_value(double val, double sensitivity, bool is_rotation)
