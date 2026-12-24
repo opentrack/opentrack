@@ -519,7 +519,7 @@ void alpha_spectrum::filter(const double* input, double* output)
             pos_mtm_drive_sum += shoulder_gain;
         }
 
-        last_input[i] = raw_input_value;
+        last_input[i] = input[i];
     }
 
     const double rot_brownian_raw_avg = rot_brownian_raw_sum / 3.0;
