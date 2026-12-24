@@ -185,10 +185,6 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>Automatisch centreren bij starten van tracking</translation>
     </message>
     <message>
-        <source>Minimize to tray</source>
-        <translation>Minimaliseren naar taakbalk</translation>
-    </message>
-    <message>
         <source>Relative translation only</source>
         <translation type="unfinished"></translation>
     </message>
@@ -229,12 +225,16 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Minimize to tray</source>
+        <translation>Minimaliseren naar systeemvak</translation>
+    </message>
+    <message>
         <source>Minimize to tray on startup</source>
-        <translation>Programma geminimaliseerd starten</translation>
+        <translation>Minimaliseren naar systeemvak bij opstarten</translation>
     </message>
     <message>
         <source>Enable tray</source>
-        <translation>Taakbalk inschakelen</translation>
+        <translation>Systeemvakpictogram inschakelen</translation>
     </message>
     <message>
         <source>Roll</source>
