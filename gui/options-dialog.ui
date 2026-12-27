@@ -2382,7 +2382,7 @@
                 <cursorShape>WhatsThisCursor</cursorShape>
                </property>
                <property name="toolTip">
-                <string>Set to the camera&apos;s horizontal angle relative to the screen.</string>
+                <string>Set to the camera&apos;s yaw relative to the screen.</string>
                </property>
                <property name="suffix">
                 <string>°</string>
@@ -2420,7 +2420,7 @@
                 <cursorShape>WhatsThisCursor</cursorShape>
                </property>
                <property name="toolTip">
-                <string>Set to the camera&apos;s vertical angle relative to the screen.</string>
+                <string>Set to the camera&apos;s pitch relative to the screen.</string>
                </property>
                <property name="suffix">
                 <string>°</string>
@@ -2458,7 +2458,7 @@
                 <cursorShape>WhatsThisCursor</cursorShape>
                </property>
                <property name="toolTip">
-                <string>Set to the camera&apos;s tilt around its viewing direction.</string>
+                <string>Set to the camera&apos;s roll.</string>
                </property>
                <property name="suffix">
                 <string>°</string>
