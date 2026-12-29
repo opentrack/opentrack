@@ -28,6 +28,9 @@
 #ifdef _WIN32
 #   include <windows.h>
 #   include <mmsystem.h>
+#   ifndef PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION // SDK older than 10.0.22000
+#       define PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION 4
+#   endif
 #endif
 
 //#define DEBUG_TIMINGS
@@ -630,6 +633,14 @@ void pipeline::run()
 
 #if defined _WIN32
     const MMRESULT mmres = timeBeginPeriod(1);
+
+    // Windows 11 ignores timeBeginPeriod() while our window is minimized or
+    // hidden behind a game, and this loop drops to 64 Hz. Opt out of that.
+    PROCESS_POWER_THROTTLING_STATE throttling {};
+    throttling.Version = PROCESS_POWER_THROTTLING_CURRENT_VERSION;
+    throttling.ControlMask = PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION;
+    (void) SetProcessInformation(GetCurrentProcess(), ProcessPowerThrottling,
+                                 &throttling, sizeof(throttling));
 #endif
 
     setPriority(QThread::HighPriority);
