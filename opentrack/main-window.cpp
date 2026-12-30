@@ -900,7 +900,9 @@ void main_window::ensure_tray()
     {
         if (!isVisible())
         {
+            setWindowState(windowState() & ~Qt::WindowMinimized);
             show();
+            update_tray_show_action();
 
 #ifdef __APPLE__
             raise(); // for OSX
