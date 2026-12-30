@@ -5,11 +5,11 @@
     <name>eyeware_beam_dialog</name>
     <message>
         <source>Beam game camera (recommended)</source>
-        <translation type="unfinished"></translation>
+        <translation>Beam 游戏相机 (推荐)</translation>
     </message>
     <message>
         <source>Raw head pose</source>
-        <translation type="unfinished"></translation>
+        <translation>原始头部姿态</translation>
     </message>
 </context>
 <context>
@@ -34,27 +34,27 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Signal</source>
-        <translation type="unfinished"></translation>
+        <translation>信号</translation>
     </message>
     <message>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>信号来源</translation>
     </message>
     <message>
         <source>Head tracking weight</source>
-        <translation type="unfinished"></translation>
+        <translation>头部跟踪权重</translation>
     </message>
     <message>
         <source>1.0 uses the Beam app&apos;s own setting. Higher values amplify, lower values reduce.</source>
-        <translation type="unfinished"></translation>
+        <translation>数值为1.0时使用 Beam 应用自身的设置。数值越大幅度越大，数值越小幅度越小。</translation>
     </message>
     <message>
         <source>Eye tracking weight</source>
-        <translation type="unfinished"></translation>
+        <translation>眼动追踪权重</translation>
     </message>
     <message>
         <source>Beam already smooths and maps this signal using its camera profile. For the least lag, set opentrack&apos;s filter to &quot;None&quot; and keep the mapping curves linear. Centering in opentrack recenters Beam&apos;s camera.</source>
-        <translation type="unfinished"></translation>
+        <translation>Beam 已根据其相机配置文件对该信号进行平滑和映射处理。为了将延迟降至最低，请将 opentrack 的过滤器留空 (不使用过滤器) ，并保持映射曲线为线性。在 opentrack 中执行视角回中时，Beam 的相机会随之回中。</translation>
     </message>
 </context>
 </TS>
