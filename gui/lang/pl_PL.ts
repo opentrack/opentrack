@@ -186,14 +186,6 @@ Naciśnij „Wyczyść kalibrację”, aby usunąć wszystkie dane kalibracji do
         <translation>Wyśrodkuj przy starcie</translation>
     </message>
     <message>
-        <source>Constant auto-center</source>
-        <translation>Stałe automatyczne centrowanie</translation>
-    </message>
-    <message>
-        <source>Centering speed in degrees/pixels per second</source>
-        <translation>Szybkość centrowania w stopniach/pikselach na sekundę</translation>
-    </message>
-    <message>
         <source>Minimize to tray</source>
         <translation>Minimalizuj do zasobnika</translation>
     </message>
@@ -244,10 +236,6 @@ Naciśnij „Wyczyść kalibrację”, aby usunąć wszystkie dane kalibracji do
     <message>
         <source>Alter the centered position sent to games. Useful if the default position is too much downward or upward.</source>
         <translation>Zmienia wyśrodkowaną pozycję wysyłaną do gier. Przydatne, gdy domyślna pozycja jest za nisko lub za wysoko.</translation>
-    </message>
-    <message>
-        <source>Auto-centering</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relative translation</source>

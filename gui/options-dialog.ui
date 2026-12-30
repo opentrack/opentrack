@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>892</width>
-    <height>687</height>
+    <height>666</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -1830,54 +1830,6 @@
         </widget>
        </item>
        <item>
-        <widget class="QGroupBox" name="groupBox_5">
-         <property name="title">
-          <string>Auto-centering</string>
-         </property>
-         <layout class="QGridLayout" name="gridLayout_4">
-          <item row="0" column="0">
-           <layout class="QHBoxLayout" name="auto_center_layout">
-            <item>
-             <widget class="QCheckBox" name="auto_center">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="text">
-               <string>Constant auto-center</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QDoubleSpinBox" name="auto_center_speed">
-              <property name="toolTip">
-               <string>Centering speed in degrees/pixels per second</string>
-              </property>
-              <property name="decimals">
-               <number>3</number>
-              </property>
-              <property name="minimum">
-               <double>0.001000000000000</double>
-              </property>
-              <property name="maximum">
-               <double>10.000000000000000</double>
-              </property>
-              <property name="singleStep">
-               <double>0.010000000000000</double>
-              </property>
-              <property name="value">
-               <double>0.330000000000000</double>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
         <widget class="QGroupBox" name="groupBox_10">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
@@ -2691,8 +2643,6 @@
   <tabstop>pos_tx</tabstop>
   <tabstop>pos_ty</tabstop>
   <tabstop>pos_tz</tabstop>
-  <tabstop>auto_center</tabstop>
-  <tabstop>auto_center_speed</tabstop>
   <tabstop>tracklogging_enabled</tabstop>
   <tabstop>reltrans_mode</tabstop>
   <tabstop>tcomp_tx_disable</tabstop>

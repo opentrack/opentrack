@@ -185,14 +185,6 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Constant auto-center</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Centering speed in degrees/pixels per second</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Minimize to tray</source>
         <translation type="unfinished"></translation>
     </message>
@@ -242,10 +234,6 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Alter the centered position sent to games. Useful if the default position is too much downward or upward.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Auto-centering</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

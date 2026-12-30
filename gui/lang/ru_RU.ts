@@ -185,14 +185,6 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>Центрирование при запуске</translation>
     </message>
     <message>
-        <source>Constant auto-center</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Centering speed in degrees/pixels per second</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Minimize to tray</source>
         <translation>Настройка трея</translation>
     </message>
@@ -305,10 +297,6 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     <message>
         <source>Alter the centered position sent to games. Useful if the default position is too much downward or upward.</source>
         <translation>Изменение центрального положения камеры в игре. Полезно, если Вам необходимо чтобы взгляд персонажа в игре по умолчанию был смещен в нужную сторону. Например, можно пилот или водитель может сидеть правей, ниже или выше исходного положения камеры.</translation>
-    </message>
-    <message>
-        <source>Auto-centering</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>CSV Data Logging</source>

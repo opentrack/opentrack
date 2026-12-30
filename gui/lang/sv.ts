@@ -186,14 +186,6 @@ Klicka på ”Rensa kalibrering” för att ta bort alla kalibreringsdata för d
         <translation>Centrera vid start</translation>
     </message>
     <message>
-        <source>Constant auto-center</source>
-        <translation>Kontinuerlig automatisk centrering</translation>
-    </message>
-    <message>
-        <source>Centering speed in degrees/pixels per second</source>
-        <translation>Centreringshastighet i grader/pixlar per sekund</translation>
-    </message>
-    <message>
         <source>Minimize to tray</source>
         <translation>Minimera till systemfältet</translation>
     </message>
@@ -244,10 +236,6 @@ Klicka på ”Rensa kalibrering” för att ta bort alla kalibreringsdata för d
     <message>
         <source>Alter the centered position sent to games. Useful if the default position is too much downward or upward.</source>
         <translation>Ändra den centrerade position som skickas till spel. Användbart om standardpositionen är för långt ned eller upp.</translation>
-    </message>
-    <message>
-        <source>Auto-centering</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relative translation</source>

@@ -302,10 +302,6 @@ Klicke „Kalibrierung löschen“, um jegliche Kalibrierungsdaten der zugehöri
         <translation> cm</translation>
     </message>
     <message>
-        <source>Auto-centering</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>CSV Data Logging</source>
         <translation>CSV-Datenausgabe</translation>
     </message>
@@ -419,14 +415,6 @@ Klicke „Kalibrierung löschen“, um jegliche Kalibrierungsdaten der zugehöri
     </message>
     <message>
         <source>Freeze the pose like Toggle, except only while they key is still pressed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Constant auto-center</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Centering speed in degrees/pixels per second</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

@@ -189,14 +189,6 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>关闭翻译界面</translation>
     </message>
     <message>
-        <source>Constant auto-center</source>
-        <translation>持续自动居中</translation>
-    </message>
-    <message>
-        <source>Centering speed in degrees/pixels per second</source>
-        <translation>居中速度（度/像素每秒）</translation>
-    </message>
-    <message>
         <source>Minimize to tray</source>
         <translation>最小化到托盘</translation>
     </message>
@@ -267,10 +259,6 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     <message>
         <source> cm</source>
         <translation> 厘米</translation>
-    </message>
-    <message>
-        <source>Auto-centering</source>
-        <translation>自动居中</translation>
     </message>
     <message>
         <source>CSV Data Logging</source>

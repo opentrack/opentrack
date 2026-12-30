@@ -197,10 +197,6 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>°</translation>
     </message>
     <message>
-        <source>Auto-centering</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -319,14 +315,6 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     <message>
         <source>Source</source>
         <translation>Bron</translation>
-    </message>
-    <message>
-        <source>Constant auto-center</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Centering speed in degrees/pixels per second</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>CSV Data Logging</source>
