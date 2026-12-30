@@ -213,6 +213,34 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>Inschakelen</translation>
     </message>
     <message>
+        <source>Correct the pose for a camera mounted off-center or at an angle.</source>
+        <translation>Corrigeert de hoofdpositie wanneer de camera onder een hoek of niet in het midden is gemonteerd.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s yaw relative to the screen.</source>
+        <translation>Stel in op de yaw-hoek van de camera ten opzichte van het scherm.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s pitch relative to the screen.</source>
+        <translation>Stel in op de pitch-hoek van de camera ten opzichte van het scherm.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s roll.</source>
+        <translation>Stel in op de rolhoek van de camera.</translation>
+    </message>
+    <message>
+        <source>Added to the X position after the rotation correction.</source>
+        <translation>Wordt na de rotatiecorrectie bij de X-positie opgeteld.</translation>
+    </message>
+    <message>
+        <source>Added to the Y position after the rotation correction.</source>
+        <translation>Wordt na de rotatiecorrectie bij de Y-positie opgeteld.</translation>
+    </message>
+    <message>
+        <source>Added to the Z position after the rotation correction.</source>
+        <translation>Wordt na de rotatiecorrectie bij de Z-positie opgeteld.</translation>
+    </message>
+    <message>
         <source>Mapping curves</source>
         <translation type="unfinished"></translation>
     </message>

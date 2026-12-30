@@ -262,6 +262,34 @@ Naciśnij „Wyczyść kalibrację”, aby usunąć wszystkie dane kalibracji do
         <translation>Włącz</translation>
     </message>
     <message>
+        <source>Correct the pose for a camera mounted off-center or at an angle.</source>
+        <translation>Koryguje położenie głowy, gdy kamera jest zamontowana niecentralnie lub pod kątem.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s yaw relative to the screen.</source>
+        <translation>Ustaw na kąt yaw kamery względem ekranu.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s pitch relative to the screen.</source>
+        <translation>Ustaw na kąt pitch kamery względem ekranu.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s roll.</source>
+        <translation>Ustaw na kąt roll kamery.</translation>
+    </message>
+    <message>
+        <source>Added to the X position after the rotation correction.</source>
+        <translation>Dodawane do pozycji X po korekcie obrotu.</translation>
+    </message>
+    <message>
+        <source>Added to the Y position after the rotation correction.</source>
+        <translation>Dodawane do pozycji Y po korekcie obrotu.</translation>
+    </message>
+    <message>
+        <source>Added to the Z position after the rotation correction.</source>
+        <translation>Dodawane do pozycji Z po korekcie obrotu.</translation>
+    </message>
+    <message>
         <source>Mapping curves</source>
         <translation>Krzywe mapowania</translation>
     </message>

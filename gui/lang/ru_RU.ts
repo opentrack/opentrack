@@ -327,6 +327,34 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>Вперед/назад</translation>
     </message>
     <message>
+        <source>Correct the pose for a camera mounted off-center or at an angle.</source>
+        <translation>Корректирует положение головы, если камера установлена не по центру или под углом.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s yaw relative to the screen.</source>
+        <translation>Укажите угол Yaw камеры относительно экрана.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s pitch relative to the screen.</source>
+        <translation>Укажите угол Pitch камеры относительно экрана.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s roll.</source>
+        <translation>Укажите угол Roll камеры.</translation>
+    </message>
+    <message>
+        <source>Added to the X position after the rotation correction.</source>
+        <translation>Прибавляется к положению по оси X после коррекции поворота.</translation>
+    </message>
+    <message>
+        <source>Added to the Y position after the rotation correction.</source>
+        <translation>Прибавляется к положению по оси Y после коррекции поворота.</translation>
+    </message>
+    <message>
+        <source>Added to the Z position after the rotation correction.</source>
+        <translation>Прибавляется к положению по оси Z после коррекции поворота.</translation>
+    </message>
+    <message>
         <source>Mapping curves</source>
         <translation type="unfinished"></translation>
     </message>

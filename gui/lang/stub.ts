@@ -261,6 +261,34 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Correct the pose for a camera mounted off-center or at an angle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s yaw relative to the screen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s pitch relative to the screen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s roll.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Added to the X position after the rotation correction.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Added to the Y position after the rotation correction.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Added to the Z position after the rotation correction.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Mapping curves</source>
         <translation type="unfinished"></translation>
     </message>

@@ -370,6 +370,34 @@ Klicke „Kalibrierung löschen“, um jegliche Kalibrierungsdaten der zugehöri
         <translation>Vom Drehpunkt nach vorn verschieben</translation>
     </message>
     <message>
+        <source>Correct the pose for a camera mounted off-center or at an angle.</source>
+        <translation>Korrigiert die Pose, wenn die Kamera außermittig oder schräg montiert ist.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s yaw relative to the screen.</source>
+        <translation>Auf den Gierwinkel der Kamera relativ zum Bildschirm einstellen.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s pitch relative to the screen.</source>
+        <translation>Auf den Nickwinkel der Kamera relativ zum Bildschirm einstellen.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s roll.</source>
+        <translation>Auf den Rollwinkel der Kamera einstellen.</translation>
+    </message>
+    <message>
+        <source>Added to the X position after the rotation correction.</source>
+        <translation>Wird nach der Rotationskorrektur zur X-Position addiert.</translation>
+    </message>
+    <message>
+        <source>Added to the Y position after the rotation correction.</source>
+        <translation>Wird nach der Rotationskorrektur zur Y-Position addiert.</translation>
+    </message>
+    <message>
+        <source>Added to the Z position after the rotation correction.</source>
+        <translation>Wird nach der Rotationskorrektur zur Z-Position addiert.</translation>
+    </message>
+    <message>
         <source>Mapping curves</source>
         <translation type="unfinished"></translation>
     </message>

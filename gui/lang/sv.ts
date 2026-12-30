@@ -262,6 +262,34 @@ Klicka på ”Rensa kalibrering” för att ta bort alla kalibreringsdata för d
         <translation>Aktivera</translation>
     </message>
     <message>
+        <source>Correct the pose for a camera mounted off-center or at an angle.</source>
+        <translation>Korrigerar huvudläget när kameran inte är centrerad eller är monterad i vinkel.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s yaw relative to the screen.</source>
+        <translation>Ange kamerans girning i förhållande till skärmen.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s pitch relative to the screen.</source>
+        <translation>Ange kamerans tippning i förhållande till skärmen.</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s roll.</source>
+        <translation>Ange kamerans rollning.</translation>
+    </message>
+    <message>
+        <source>Added to the X position after the rotation correction.</source>
+        <translation>Adderas till X-positionen efter rotationskorrigeringen.</translation>
+    </message>
+    <message>
+        <source>Added to the Y position after the rotation correction.</source>
+        <translation>Adderas till Y-positionen efter rotationskorrigeringen.</translation>
+    </message>
+    <message>
+        <source>Added to the Z position after the rotation correction.</source>
+        <translation>Adderas till Z-positionen efter rotationskorrigeringen.</translation>
+    </message>
+    <message>
         <source>Mapping curves</source>
         <translation>Mappningskurvor</translation>
     </message>

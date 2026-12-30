@@ -329,6 +329,34 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>旋转中心偏移</translation>
     </message>
     <message>
+        <source>Correct the pose for a camera mounted off-center or at an angle.</source>
+        <translation>校正头部姿态，适用于摄像头未居中安装或倾斜安装的情况。</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s yaw relative to the screen.</source>
+        <translation>填写摄像头相对于屏幕的偏航角度。</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s pitch relative to the screen.</source>
+        <translation>填写摄像头相对于屏幕的俯仰角度。</translation>
+    </message>
+    <message>
+        <source>Set to the camera&apos;s roll.</source>
+        <translation>填写摄像头的滚转角度。</translation>
+    </message>
+    <message>
+        <source>Added to the X position after the rotation correction.</source>
+        <translation>旋转校正后，叠加到X轴位置的偏移量。</translation>
+    </message>
+    <message>
+        <source>Added to the Y position after the rotation correction.</source>
+        <translation>旋转校正后，叠加到Y轴位置的偏移量。</translation>
+    </message>
+    <message>
+        <source>Added to the Z position after the rotation correction.</source>
+        <translation>旋转校正后，叠加到Z轴位置的偏移量。</translation>
+    </message>
+    <message>
         <source>Mapping curves</source>
         <translation>映射曲线</translation>
     </message>
