@@ -99,6 +99,7 @@ endif()
 
 if(WIN32)
     add_definitions(-D_USE_MATH_DEFINES=1 -DSTRSAFE_NO_DEPRECATE)
+    add_definitions(-D_WIN32_WINNT=0x0A00) # Windows 10
 endif()
 
 if(MINGW)
