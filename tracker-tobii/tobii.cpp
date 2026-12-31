@@ -26,9 +26,26 @@ static void url_receiver(char const* url, void* user_data)
 
 static void head_pose_callback(tobii_head_pose_t const* head_pose, void* user_data)
 {
-    // Store the latest head pose data in the supplied storage
+    // Store the latest valid head pose data in the supplied storage,
+    // it keeps the last known values while the head isn't detected
     tobii_head_pose_t* head_pose_storage = (tobii_head_pose_t*)user_data;
-    *head_pose_storage = *head_pose;
+    head_pose_storage->timestamp_us = head_pose->timestamp_us;
+
+    if (head_pose->position_validity == TOBII_VALIDITY_VALID)
+    {
+        head_pose_storage->position_validity = TOBII_VALIDITY_VALID;
+        for (int i = 0; i < 3; i++)
+            head_pose_storage->position_xyz[i] = head_pose->position_xyz[i];
+    }
+
+    for (int i = 0; i < 3; i++)
+    {
+        if (head_pose->rotation_validity_xyz[i] == TOBII_VALIDITY_VALID)
+        {
+            head_pose_storage->rotation_validity_xyz[i] = TOBII_VALIDITY_VALID;
+            head_pose_storage->rotation_xyz[i] = head_pose->rotation_xyz[i];
+        }
+    }
 }
 
 tobii_tracker::tobii_tracker() = default;
@@ -89,11 +106,8 @@ module_status tobii_tracker::start_tracker(QFrame*)
 void tobii_tracker::data(double* data)
 {
     QMutexLocker lck(&mtx);
-    tobii_error_t tobii_error = tobii_device_process_callbacks(device);
-    if (tobii_error != TOBII_ERROR_NO_ERROR)
-    {
-        return;
-    }
+    // on failure the last known pose is reported below, the caller's is zeroed
+    (void)tobii_device_process_callbacks(device);
 
     // Tobii coordinate system is different from opentrack's
     // Tobii: +x is to the right, +y is up, +z is towards the user
