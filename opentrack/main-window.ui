@@ -908,16 +908,19 @@
           <item>
            <widget class="QComboBox" name="iconcomboProfile">
             <property name="sizePolicy">
-             <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+             <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
             </property>
             <property name="minimumSize">
              <size>
-              <width>245</width>
+              <width>0</width>
               <height>0</height>
              </size>
+            </property>
+            <property name="sizeAdjustPolicy">
+             <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
             </property>
             <property name="focusPolicy">
              <enum>Qt::StrongFocus</enum>
