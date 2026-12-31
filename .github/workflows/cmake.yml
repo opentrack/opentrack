@@ -40,6 +40,19 @@ jobs:
         submodules: true
         path: opentrack-depends
 
+    - name: Install Tobii Stream Engine (Windows)
+      shell: bash
+      run: |
+        mkdir opentrack-depends/tobii-streamengine
+        cd opentrack-depends/tobii-streamengine
+        curl -fsSL --retry 3 -o tobii.nupkg "https://api.nuget.org/v3-flatcontainer/tobii.streamengine.native/$version/tobii.streamengine.native.$version.nupkg"
+        echo "$sha256  tobii.nupkg" | sha256sum -c -
+        cmake -E tar xf tobii.nupkg
+      env:
+        version: '2.2.2.363'
+        sha256: '608ecf7dbfeb6f7630f8719f98ef7661b9f1d129b4be95bb2127274de8faa988'
+      if: matrix.os == 'windows-latest'
+
     - uses: seanmiddleditch/gha-setup-ninja@master
 
     - name: Install Linux Dependencies
