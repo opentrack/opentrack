@@ -26,6 +26,8 @@ jobs:
           cmake: cmake
         - os: windows-latest
           cmake: .\.github\workflows\build-windows.bat cmake
+    env:
+      HAS_DEPENDS_NONFREE_KEY: ${{ secrets.DEPENDS_NONFREE_KEY != '' }}
 
     steps:
     - name: clone opentrack/opentrack
@@ -39,6 +41,22 @@ jobs:
         repository: opentrack/opentrack-depends
         submodules: true
         path: opentrack-depends
+
+    - name: clone opentrack/depends-nonfree (Windows)
+      uses: actions/checkout@v7
+      with:
+        repository: opentrack/depends-nonfree
+        ssh-key: ${{ secrets.DEPENDS_NONFREE_KEY }}
+        persist-credentials: false
+        sparse-checkout: |
+          /Kinect-v2.0/Lib/x64/
+          /Kinect-v2.0/Redist/Face/x64/
+          /Kinect-v2.0/inc/
+          /RSSDK-R2/include/
+          /RSSDK-R2/opensource/
+        sparse-checkout-cone-mode: false
+        path: opentrack-depends/nonfree
+      if: matrix.os == 'windows-latest' && env.HAS_DEPENDS_NONFREE_KEY == 'true'
 
     - name: Install Tobii Stream Engine (Windows)
       shell: bash
