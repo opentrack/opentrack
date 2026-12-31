@@ -8,7 +8,6 @@
 #include "papertracker-dialog.h"
 #include "papertracker-help-dialog.h"
 #include "api/plugin-api.hpp"
-#include <opencv2/objdetect.hpp>
 #include <QPushButton>
 #include <QTextStream>
 
