@@ -1,6 +1,6 @@
 #include <aruco/abi.h>
 
-#if ARUCO_OPENTRACK_FORK_ABI != 2
+#if ARUCO_OPENTRACK_FORK_ABI != 3
 #   error "wrong ABI"
 #endif
 
