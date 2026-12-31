@@ -153,6 +153,9 @@ void accela::filter(const double* input, double *output)
     for (unsigned k = 0; k < 6; k++)
     {
         output[k] *= dt;
+        // gain * dt can exceed the distance left, don't step past the input
+        const double left = fabs(deltas[k]) * (k >= Yaw ? rot_thres : pos_thres);
+        output[k] = std::clamp(output[k], -left, left);
         output[k] += last_output[k];
         if (k >= Yaw && fabs(output[k]) > half_turn)
             output[k] -= copysign(full_turn, output[k]);
