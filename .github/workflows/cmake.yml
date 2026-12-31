@@ -104,6 +104,12 @@ jobs:
         #use-official: true
       if: matrix.os != 'ubuntu-latest'
 
+    - name: Configure aruco
+      run: ${{matrix.cmake}} -GNinja -S ${{github.workspace}}/opentrack-depends/aruco -B ${{github.workspace}}/opentrack-depends/aruco/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DOpenCV_STATIC=ON -DOpenCV_DIR="${{github.workspace}}/artifacts/opencv/4.x/windows-x64"
+
+    - name: Build aruco
+      run: ${{matrix.cmake}} --build ${{github.workspace}}/opentrack-depends/aruco/build --target aruco
+
     - name: Configure
       run: ${{matrix.cmake}} -GNinja -S ${{github.workspace}}/ -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DQt6_DIR="${{env.QT_ROOT_DIR}}/lib/cmake/Qt6" -DONNXRuntime_DIR=/usr/lib/cmake/onnxruntime
 

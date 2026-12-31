@@ -1,3 +1,4 @@
+set(SDK_ARUCO_LIBPATH "${CMAKE_CURRENT_LIST_DIR}/opentrack-depends/aruco/build/src/libaruco.a" CACHE FILEPATH "" FORCE)
 set(SDK_WINE ON CACHE BOOL "" FORCE)
 set(OPENTRACK_WINE_ARCH -m64 CACHE STRING "" FORCE)
 set(ENV{PATH} "/usr/lib/wine:$ENV{PATH}")

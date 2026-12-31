@@ -28,7 +28,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 add_compile_options(-MD)
 
 #setq(OpenCV_DIR "../opencv")
-#setq(SDK_ARUCO_LIBPATH "../aruco")
+setq(SDK_ARUCO_LIBPATH "aruco/build/src/aruco.lib")
 #setq(SDK_KINECT20 "../Kinect-v2.0")
 setq(SDK_LIBUSB "libusb-msvc-2026-md")
 #setq(SDK_REALSENSE "../RSSDK-R2")
