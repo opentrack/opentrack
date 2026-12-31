@@ -31,6 +31,13 @@ enum centering_state : int
     center_roll_compensated = 3,
 };
 
+enum tray_icon_mode : int
+{
+    tray_icon_default          = 0,
+    tray_icon_monochrome_light = 1,
+    tray_icon_monochrome_dark  = 2,
+};
+
 namespace main_settings_impl {
 
 using namespace options;
@@ -74,6 +81,7 @@ struct OTR_LOGIC_EXPORT main_settings final
 
     value<bool> tray_enabled { b, "use-system-tray", false };
     value<bool> tray_start { b, "start-in-tray", false };
+    value<tray_icon_mode> tray_icon { b, "tray-icon-style", tray_icon_default };
 
     value<bool> center_at_startup { b, "center-at-startup", true };
     value<centering_state> centering_mode { b, "centering-mode", center_roll_compensated };

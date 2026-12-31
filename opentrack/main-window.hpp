@@ -147,6 +147,7 @@ public:
     void open_profile_directory();
 
     void ensure_tray();
+    void update_tray_icon();
     void toggle_restore_from_tray(QSystemTrayIcon::ActivationReason e);
     bool tray_enabled();
     bool start_in_tray();

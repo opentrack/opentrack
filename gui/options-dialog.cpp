@@ -64,6 +64,15 @@ options_dialog::options_dialog(std::unique_ptr<ITrackerDialog>& tracker_dialog_,
     connect(&main.tray_enabled, value_::value_changed<bool>(), ui.tray_start, &QWidget::setEnabled);
     ui.tray_start->setEnabled(main.tray_enabled);
 
+    const tray_icon_mode tray_icon_modes[] = {
+        tray_icon_default,
+        tray_icon_monochrome_light,
+        tray_icon_monochrome_dark,
+    };
+    for (int k = 0; k < 3; k++)
+        ui.tray_icon->setItemData(k, tray_icon_modes[k]);
+    tie_setting(main.tray_icon, ui.tray_icon);
+
     tie_setting(main.center_at_startup, ui.center_at_startup);
 
     const centering_state centering_modes[] = {
