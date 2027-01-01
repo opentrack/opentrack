@@ -16,7 +16,7 @@
     <message>
         <source>TRACKING
 NOT STARTED</source>
-        <translation>ТРЕКІНГ
+        <translation>ВІДСТЕЖЕННЯ
 НЕ ЗАПУЩЕНО</translation>
     </message>
     <message>

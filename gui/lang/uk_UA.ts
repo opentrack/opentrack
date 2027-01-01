@@ -154,11 +154,11 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Start tracking</source>
-        <translation>Запустити трекінг</translation>
+        <translation>Запустити відстеження</translation>
     </message>
     <message>
         <source>Stop tracking</source>
-        <translation>Зупинити трекінг</translation>
+        <translation>Зупинити відстеження</translation>
     </message>
     <message>
         <source>Keep looking forward until next zero keypress.</source>
@@ -186,7 +186,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Restart tracking</source>
-        <translation>Перезапустити трекінг</translation>
+        <translation>Перезапустити відстеження</translation>
     </message>
     <message>
         <source>Freeze the pose like Toggle, except only while they key is still pressed.</source>
@@ -198,7 +198,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Toggle tracking</source>
-        <translation>Перемкнути трекінг</translation>
+        <translation>Перемкнути відстеження</translation>
     </message>
     <message>
         <source>Language (restart required)</source>

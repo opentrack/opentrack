@@ -92,8 +92,8 @@ Exiting now.</source>
     <message>
         <source>TRACKING
 NOT STARTED</source>
-        <translation>ТРЕКИНГ
-НЕ ЗАПУЩЕН</translation>
+        <translation>ОТСЛЕЖИВАНИЕ
+НЕ ЗАПУЩЕНО</translation>
     </message>
     <message>
         <source>Raw tracker data</source>
