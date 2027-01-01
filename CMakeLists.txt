@@ -69,7 +69,7 @@ include(opentrack-mrproper)
 set_property(GLOBAL PROPERTY opentrack-all-modules "")
 set_property(GLOBAL PROPERTY opentrack-all-source-dirs "")
 
-set(opentrack_all-translations "de_DE;nl_NL;pl_PL;ru_RU;stub;sv;zh_CN")
+set(opentrack_all-translations "de_DE;es_ES;fr_FR;it_IT;nl_NL;pl_PL;pt_PT;ru_RU;stub;sv;uk_UA;zh_CN")
 
 include(opentrack-hier)
 include(opentrack-platform)
