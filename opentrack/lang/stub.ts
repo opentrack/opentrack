@@ -15,6 +15,11 @@
 <context>
     <name>main_window</name>
     <message>
+        <source>TRACKING
+NOT STARTED</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Raw tracker data</source>
         <translation type="unfinished"></translation>
     </message>
@@ -160,6 +165,10 @@
 &quot;%1&quot;%2
 
 Exiting now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NO VIDEO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

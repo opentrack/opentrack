@@ -14,6 +14,12 @@
 <context>
     <name>main_window</name>
     <message>
+        <source>TRACKING
+NOT STARTED</source>
+        <translation>ТРЕКІНГ
+НЕ ЗАПУЩЕНО</translation>
+    </message>
+    <message>
         <source>Raw tracker data</source>
         <translation>Сирі дані трекера</translation>
     </message>
@@ -144,6 +150,10 @@
 
 Exiting now.</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <source>NO VIDEO</source>
+        <translation>НЕМАЄ ВІДЕО</translation>
     </message>
     <message>
         <source> :: </source>

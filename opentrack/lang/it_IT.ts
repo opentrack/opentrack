@@ -14,6 +14,12 @@
 <context>
     <name>main_window</name>
     <message>
+        <source>TRACKING
+NOT STARTED</source>
+        <translation>TRACCIAMENTO
+NON AVVIATO</translation>
+    </message>
+    <message>
         <source>Raw tracker data</source>
         <translation>Dati grezzi tracker</translation>
     </message>
@@ -144,6 +150,10 @@
 
 Exiting now.</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <source>NO VIDEO</source>
+        <translation>NESSUN VIDEO</translation>
     </message>
     <message>
         <source> :: </source>

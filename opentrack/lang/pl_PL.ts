@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="pl_PL">
 <context>
     <name>UI_new_config</name>
@@ -15,32 +14,38 @@
 <context>
     <name>main_window</name>
     <message>
+        <source>TRACKING
+NOT STARTED</source>
+        <translation>ŚLEDZENIE
+NIEURUCHOMIONE</translation>
+    </message>
+    <message>
         <source>Raw tracker data</source>
         <translation>Surowe dane trackera</translation>
     </message>
     <message>
         <source>Z</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Pitch</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Roll</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Yaw</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Game data</source>
@@ -76,7 +81,7 @@
     </message>
     <message>
         <source>🔨</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Output</source>
@@ -99,7 +104,7 @@
         <translation>Uruchamianie jako root jest złe, serio</translation>
     </message>
     <message>
-        <source>Do not run as root. I&apos;ll keep whining at every startup.</source>
+        <source>Do not run as root. I'll keep whining at every startup.</source>
         <translation>Nie uruchamiaj jako root. Będę marudzić przy każdym starcie.</translation>
     </message>
     <message>
@@ -116,11 +121,11 @@
     </message>
     <message>
         <source>opentrack</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source> (debug)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Show the Octopus</source>
@@ -157,7 +162,7 @@
     <message>
         <source>Check permissions for your .ini directory:
 
-&quot;%1&quot;%2
+"%1"%2
 
 Exiting now.</source>
         <translation>Sprawdź uprawnienia do katalogu z plikami .ini:
@@ -167,15 +172,19 @@ Exiting now.</source>
 Program zostanie zamknięty.</translation>
     </message>
     <message>
+        <source>NO VIDEO</source>
+        <translation>BRAK OBRAZU</translation>
+    </message>
+    <message>
         <source> :: </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Be annoyed, comprehensively.</source>
         <translation>Irytuj się, kompleksowo.</translation>
     </message>
     <message>
-        <source>Don&apos;t run as root to remove these annoying messages.</source>
+        <source>Don't run as root to remove these annoying messages.</source>
         <translation>Nie uruchamiaj jako root, a te irytujące komunikaty znikną.</translation>
     </message>
 </context>

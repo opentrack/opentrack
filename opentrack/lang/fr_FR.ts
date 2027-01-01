@@ -14,6 +14,12 @@
 <context>
     <name>main_window</name>
     <message>
+        <source>TRACKING
+NOT STARTED</source>
+        <translation>SUIVI
+NON DÉMARRÉ</translation>
+    </message>
+    <message>
         <source>Raw tracker data</source>
         <translation>Données brutes</translation>
     </message>
@@ -144,6 +150,10 @@
 
 Exiting now.</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <source>NO VIDEO</source>
+        <translation>PAS DE VIDÉO</translation>
     </message>
     <message>
         <source> :: </source>

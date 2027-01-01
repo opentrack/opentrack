@@ -82,8 +82,18 @@ Exiting now.</source>
 Закрытие программы.</translation>
     </message>
     <message>
+        <source>NO VIDEO</source>
+        <translation>НЕТ ВИДЕО</translation>
+    </message>
+    <message>
         <source> :: </source>
         <translation> :: </translation>
+    </message>
+    <message>
+        <source>TRACKING
+NOT STARTED</source>
+        <translation>ТРЕКИНГ
+НЕ ЗАПУЩЕН</translation>
     </message>
     <message>
         <source>Raw tracker data</source>
