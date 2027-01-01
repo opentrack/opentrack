@@ -288,11 +288,30 @@ int otr_main(int argc, char** argv, std::function<std::unique_ptr<QWidget>()> co
 
         using namespace options::globals;
 
-        const bool no_i18n = with_global_settings_object([](QSettings& s) {
-            return s.value("disable-translation", false).toBool();
+        const auto [no_i18n, ui_lang] = with_global_settings_object([](QSettings& s) {
+            return std::pair{
+                s.value("disable-translation", false).toBool(),
+                s.value("ui-language", QString()).toString()
+            };
         });
 
-        if (forced_locale || !no_i18n)
+        if (forced_locale)
+        {
+            (void) t.load(QLocale(), "", "", OPENTRACK_BASE_PATH + "/" OPENTRACK_I18N_PATH, ".qm");
+            (void) QCoreApplication::installTranslator(&t);
+        }
+        else if (ui_lang == QLatin1String("en"))
+        {
+            // English: keep built-in source strings
+        }
+        else if (!ui_lang.isEmpty())
+        {
+            const QLocale loc(ui_lang);
+            QLocale::setDefault(loc);
+            (void) t.load(loc, "", "", OPENTRACK_BASE_PATH + "/" OPENTRACK_I18N_PATH, ".qm");
+            (void) QCoreApplication::installTranslator(&t);
+        }
+        else if (!no_i18n)
         {
             (void) t.load(QLocale(), "", "", OPENTRACK_BASE_PATH + "/" OPENTRACK_I18N_PATH, ".qm");
             (void) QCoreApplication::installTranslator(&t);

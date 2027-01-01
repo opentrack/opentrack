@@ -57,5 +57,5 @@ private slots:
     void doReject();
 
     void bind_key(key_opts &kopts, QLabel* label);
-    void set_disable_translation_state(bool value);
+    void set_language_state(const QString& lang);
 };

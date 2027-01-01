@@ -42,11 +42,12 @@ QString options_dialog::kopts_to_string(const key_opts& kopts)
     return kopts.keycode;
 }
 
-void options_dialog::set_disable_translation_state(bool value)
+void options_dialog::set_language_state(const QString& lang)
 {
     with_global_settings_object([&](QSettings& s)
     {
-        s.setValue("disable-translation", value);
+        s.setValue("ui-language", lang);
+        s.setValue("disable-translation", lang == QLatin1String("en"));
         mark_global_ini_modified();
     });
 }
@@ -141,10 +142,31 @@ options_dialog::options_dialog(std::unique_ptr<ITrackerDialog>& tracker_dialog_,
 
     tie_setting(main.neck_enable, ui.neck_enable);
 
-    const bool is_translation_disabled = with_global_settings_object([] (QSettings& s) {
-        return s.value("disable-translation", false).toBool();
-    });
-    ui.disable_translation->setChecked(is_translation_disabled);
+    {
+        const struct { const char* code; const char* name; } langs[] = {
+            { "",      QT_TR_NOOP("System default") },
+            { "en",    "English" },
+            { "de_DE", "Deutsch" },
+            { "nl_NL", "Nederlands" },
+            { "pl_PL", "Polski" },
+            { "ru_RU", "Русский" },
+            { "sv",    "Svenska" },
+            { "zh_CN", "中文 (简体)" },
+        };
+        for (const auto& l : langs)
+            ui.cbox_language->addItem(l.code[0] ? QString::fromUtf8(l.name) : tr(l.name), QString::fromLatin1(l.code));
+
+        const QString saved_lang = with_global_settings_object([] (QSettings& s) {
+            const QString lang = s.value("ui-language", QString()).toString();
+            if (!lang.isEmpty())
+                return lang;
+            if (s.value("disable-translation", false).toBool())
+                return QStringLiteral("en");
+            return QString();
+        });
+        const int idx = ui.cbox_language->findData(saved_lang);
+        ui.cbox_language->setCurrentIndex(idx >= 0 ? idx : 0);
+    }
 
     struct tmp
     {
@@ -375,7 +397,7 @@ void options_dialog::save()
     qDebug() << "options_dialog: save";
     main.b->save();
     ui.game_detector->save();
-    set_disable_translation_state(ui.disable_translation->isChecked());
+    set_language_state(ui.cbox_language->currentData().toString());
 
     for (auto* dlg : module_list{ tracker_dialog, proto_dialog, filter_dialog })
         if (dlg)

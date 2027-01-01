@@ -454,6 +454,14 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <source>Extra rotation adjustment for reducing axis bleed on asymmetrically mounted cameras.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Language (restart required)</source>
+        <translation>Язык интерфейса (нужен перезапуск)</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>Системный по умолчанию</translation>
+    </message>
 </context>
 <context>
     <name>process_detector</name>

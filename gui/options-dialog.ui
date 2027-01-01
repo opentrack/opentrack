@@ -812,7 +812,7 @@
          </property>
          <layout class="QGridLayout" name="gridLayout_2">
           <item row="1" column="0">
-           <widget class="QCheckBox" name="disable_translation">
+           <widget class="QLabel" name="label_language">
             <property name="sizePolicy">
              <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -820,7 +820,7 @@
              </sizepolicy>
             </property>
             <property name="text">
-             <string>Disable user interface localization</string>
+             <string>Language (restart required)</string>
             </property>
            </widget>
           </item>
@@ -887,6 +887,19 @@
             </property>
             <property name="pixmap">
              <pixmap resource="opentrack-res.qrc">:/images/english.png</pixmap>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QComboBox" name="cbox_language">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
+              <horstretch>4</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
             </property>
            </widget>
           </item>
@@ -2597,7 +2610,7 @@
   <tabstop>bind_restart_tracking_2</tabstop>
   <tabstop>center_at_startup</tabstop>
   <tabstop>cbox_centering</tabstop>
-  <tabstop>disable_translation</tabstop>
+  <tabstop>cbox_language</tabstop>
   <tabstop>trayp</tabstop>
   <tabstop>tray_start</tabstop>
   <tabstop>src_yaw</tabstop>
