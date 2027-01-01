@@ -74,6 +74,8 @@ pxcStatus retrieve_preview_from_frame() {
                 return PXC_STATUS_DATA_UNAVAILABLE;
         }
 
+        // FIXME: this corrupts sample->depth on MinGW. When a member function returns a struct,
+        // MSVC passes `this` before the return buffer's address and MinGW passes it after.
         info = sample->depth->QueryInfo();
         if (info.width > kPreviewStreamWidth || info.height > kPreviewStreamHeight) {
                 return PXC_STATUS_PARAM_UNSUPPORTED;
