@@ -11,8 +11,8 @@
 // "maxwell2_dialog", so they are translated with opentrack's own language setting and
 // lang/*.ts files. QT_TRANSLATE_NOOP only marks them for lupdate.
 //
-// Texts are UTF-8 (the module is compiled with /utf-8). `%1`, `%2`, `%3` are filled in by
-// the dialog and must stay; <b>...</b> is bold.
+// Texts are UTF-8. `%1`, `%2`, `%3` are filled in by the dialog and must stay;
+// <b>...</b> is bold.
 
 #pragma once
 
@@ -40,6 +40,7 @@ struct maxwell2_texts
     const char* quick_about; // shown above `quick_button`
     const char* full_button;
     const char* quick_button;
+    const char* cancel_button; // replaces the running calibration's button text
     const char* follow_hint;
 
     // The instruction box while no calibration is running.
@@ -108,6 +109,7 @@ inline constexpr maxwell2_texts maxwell2_english = {
     .quick_about = QT_TRANSLATE_NOOP("maxwell2_dialog", "Measures up and down only. Good for a quick touch-up. Takes 20 seconds."),
     .full_button = QT_TRANSLATE_NOOP("maxwell2_dialog", "Full calibration"),
     .quick_button = QT_TRANSLATE_NOOP("maxwell2_dialog", "Quick calibration"),
+    .cancel_button = QT_TRANSLATE_NOOP("maxwell2_dialog", "Cancel"),
     .follow_hint = QT_TRANSLATE_NOOP("maxwell2_dialog", "Follow the instructions in the box below and the beeps, in the order shown."),
 
     .idle_stopped = QT_TRANSLATE_NOOP("maxwell2_dialog", "Press Start in opentrack to be able to calibrate."),

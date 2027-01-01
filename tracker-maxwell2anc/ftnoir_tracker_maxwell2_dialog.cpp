@@ -10,7 +10,7 @@
 #include <algorithm>
 #include <cmath>
 
-#include <QCoreApplication>
+#include <QApplication>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
@@ -106,18 +106,8 @@ maxwell2_dialog::maxwell2_dialog()
     }
     grid->addWidget(full_button, 1, 0, Qt::AlignHCenter);
     grid->addWidget(quick_button, 1, 1, Qt::AlignHCenter);
-    connect(full_button, &QPushButton::clicked, this,
-            [this]
-            {
-                if (tracker)
-                    tracker->start_calibration(true);
-            });
-    connect(quick_button, &QPushButton::clicked, this,
-            [this]
-            {
-                if (tracker)
-                    tracker->start_calibration(false);
-            });
+    connect(full_button, &QPushButton::clicked, this, [this] { calibration_clicked(true); });
+    connect(quick_button, &QPushButton::clicked, this, [this] { calibration_clicked(false); });
 
     hint_label = paragraph(calibration_box);
     grid->addWidget(hint_label, 2, 0, 1, 2);
@@ -160,6 +150,18 @@ void maxwell2_dialog::unregister_tracker()
     refresh();
 }
 
+// What the button said when it was clicked decides, not what the calibration is doing by now.
+void maxwell2_dialog::calibration_clicked(bool full)
+{
+    if (!tracker || !just_changed.hasExpired())
+        return;
+
+    if (can_cancel)
+        tracker->cancel_calibration();
+    else
+        tracker->start_calibration(full);
+}
+
 QString maxwell2_dialog::t(text which) const
 {
     return QCoreApplication::translate("maxwell2_dialog", maxwell2_english.*which);
@@ -179,8 +181,6 @@ void maxwell2_dialog::retranslate()
     calibration_box->setTitle(t(&l::calibration_title));
     full_label->setText(t(&l::full_about));
     quick_label->setText(t(&l::quick_about));
-    full_button->setText(t(&l::full_button));
-    quick_button->setText(t(&l::quick_button));
     hint_label->setText(QStringLiteral("<span style=\"color:%1\">%2</span>").arg(dim, t(&l::follow_hint)));
 
     refresh();
@@ -228,12 +228,24 @@ void maxwell2_dialog::refresh()
     const auto set_idle = [this](text which)
     { calibration_label->setText(QStringLiteral("<p align=\"center\" style=\"color:%1\">%2</p>").arg(dim, t(which))); };
 
+    // The running calibration's button cancels it; the other one waits.
+    const auto set_buttons = [this](bool can_start, const QPushButton* running)
+    {
+        full_button->setText(t(running == full_button ? &l::cancel_button : &l::full_button));
+        quick_button->setText(t(running == quick_button ? &l::cancel_button : &l::quick_button));
+        full_button->setEnabled(can_start || running == full_button);
+        quick_button->setEnabled(can_start || running == quick_button);
+        // The second half of a double click must not undo the first.
+        if (can_cancel != (running != nullptr))
+            just_changed.setRemainingTime(QApplication::doubleClickInterval());
+        can_cancel = running != nullptr;
+    };
+
     if (!tracker)
     {
         set_status(dim, t(&l::status_stopped));
         set_idle(&l::idle_stopped);
-        full_button->setEnabled(false);
-        quick_button->setEnabled(false);
+        set_buttons(false, nullptr);
         return;
     }
 
@@ -255,8 +267,7 @@ void maxwell2_dialog::refresh()
 
     const bool busy = st.calibration == maxwell2_calibration::front || st.calibration == maxwell2_calibration::nod
                       || st.calibration == maxwell2_calibration::turn || st.calibration == maxwell2_calibration::tilt;
-    full_button->setEnabled(st.state == maxwell2_state::tracking && !busy);
-    quick_button->setEnabled(st.state == maxwell2_state::tracking && !busy);
+    set_buttons(st.state == maxwell2_state::tracking && !busy, !busy ? nullptr : st.steps > 1 ? full_button : quick_button);
 
     const QString seconds = QString::number((int)std::ceil(st.seconds_left));
     const auto step = [&](text name) { return t(&l::step).arg(st.step).arg(st.steps).arg(t(name)); };

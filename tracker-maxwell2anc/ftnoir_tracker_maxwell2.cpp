@@ -20,12 +20,12 @@ namespace
 {
 
 // The stream runs at about 60 Hz even with the head still.
-constexpr auto listen_first = 300ms; // before the first enable: is the stream already on?
-constexpr auto quiet_limit = 1000ms; // no data for this long: ask for the stream again
+constexpr auto listen_first = 300ms; // after opening the device: is the stream already on?
+constexpr auto quiet_limit = 1000ms; // while tracking, no data for this long: ask for the stream again
 constexpr auto retry_fast = 1000ms;
 constexpr auto retry_slow = 3000ms;
 constexpr int fast_retries = 5;
-constexpr auto frame_lost = 2000ms; // after a gap this long the headset may have restarted
+constexpr auto frame_lost = 5000ms; // after a gap this long the headset may have restarted
 
 // Calibration. The dialog's texts quote these durations.
 constexpr auto front_time = 4s; // looking straight ahead, before and after each gesture
@@ -45,6 +45,11 @@ maxwell::vec3 axis_or(const maxwell::vec3& v, const maxwell::vec3& fallback)
 bool is_gesture(maxwell2_calibration phase)
 {
     return phase == maxwell2_calibration::nod || phase == maxwell2_calibration::turn || phase == maxwell2_calibration::tilt;
+}
+
+bool is_running(maxwell2_calibration phase)
+{
+    return phase == maxwell2_calibration::front || is_gesture(phase);
 }
 
 } // namespace
@@ -82,14 +87,19 @@ maxwell2_status maxwell2_tracker::status()
 {
     QMutexLocker l(&mtx);
     maxwell2_status ret = st;
-    if (ret.calibration == maxwell2_calibration::front || is_gesture(ret.calibration))
+    if (is_running(ret.calibration))
         ret.seconds_left = std::max(0., std::chrono::duration<double>(phase_end - steady::now()).count());
     return ret;
 }
 
 void maxwell2_tracker::start_calibration(bool full_)
 {
-    calibration_requested = full_ ? 2 : 1;
+    requested = full_ ? request::full : request::quick;
+}
+
+void maxwell2_tracker::cancel_calibration()
+{
+    requested = request::cancel;
 }
 
 // Runs on the tracker thread for every orientation sample.
@@ -99,11 +109,24 @@ void maxwell2_tracker::start_calibration(bool full_)
 // "look ahead" ends by making that pose the centre.
 void maxwell2_tracker::calibrate(const maxwell::quat& sample)
 {
-    if (const int request = calibration_requested.exchange(0))
+    switch (const request r = requested.exchange(request::none))
     {
-        full = request == 2;
+    case request::none:
+        break;
+    case request::quick:
+    case request::full:
+        full = r == request::full;
         step = 0;
         begin_front(maxwell2_calibration::nod);
+        break;
+    case request::cancel:
+        if (is_running(phase)) // it may have ended by itself in the meantime
+        {
+            phase = maxwell2_calibration::idle;
+            QMutexLocker l(&mtx);
+            st.calibration = phase;
+        }
+        break;
     }
 
     if (phase == maxwell2_calibration::front)
@@ -248,24 +271,31 @@ void maxwell2_tracker::run()
     std::vector<maxwell::candidate> candidates;
     unsigned next_candidate = 0;
 
-    // Whether this session switched the stream on. If it was already running when the
-    // device was opened, it is left the way it was found.
-    bool we_enabled = false;
+    // Whether we switched the stream on, and whether it was already running before that. If it
+    // was, it is left running, even if it had to be switched on again. Losing the device resets
+    // neither: the dongle leaves the bus while the headset restarts, and may come back with our
+    // stream already running.
+    bool we_enabled = false, found_running = false;
     int retries = 0;
-    steady::time_point last_data, last_enable, rate_start;
+    steady::time_point opened, last_data, last_enable, rate_start;
+    steady::time_point last_sample; // like last_data, but opening a device does not touch it
     unsigned rate_count = 0;
     double hz = 0;
 
     const auto abort_calibration = [&]
     {
-        if (phase == maxwell2_calibration::front || is_gesture(phase))
+        if (is_running(phase))
             fail_calibration(maxwell2_failure::no_data);
     };
 
     const auto release = [&](bool device_present)
     {
-        if (device_present && we_enabled)
+        if (device_present && we_enabled && !found_running)
+        {
             (void)dev.set_tracking(false);
+            if (last_sample == steady::time_point{}) // no answer here: the other interface may be in use already
+                we_enabled = false;
+        }
         dev.close();
         abort_calibration();
         set_status(maxwell2_state::searching, false, 0);
@@ -286,11 +316,10 @@ void maxwell2_tracker::run()
                     msleep(250);
                 continue;
             }
-            we_enabled = false;
             retries = 0;
             hz = 0;
             rate_count = 0;
-            last_data = last_enable = rate_start = steady::now();
+            opened = last_data = last_enable = rate_start = steady::now();
             set_status(maxwell2_state::waiting, dev.is_dongle(), 0);
         }
 
@@ -301,13 +330,18 @@ void maxwell2_tracker::run()
         if (r == maxwell::read_result::error)
         {
             release(false); // unplugged: nothing to write to
+            msleep(10);     // in case it opens again and fails the same way
             continue;
         }
 
         if (r == maxwell::read_result::quat)
         {
             const maxwell::quat sample = maxwell::from_wire(f);
-            const bool resumed = now - last_data > frame_lost;
+            const bool resumed = now - last_sample > frame_lost;
+
+            // Not just the last reports of a stream that is being switched off.
+            if (!we_enabled && now - opened > listen_first)
+                found_running = true;
 
             rate_count++;
             if (now - rate_start >= 1s)
@@ -331,23 +365,25 @@ void maxwell2_tracker::run()
 
             // The calibration's beeps block for a moment; count the silence from after them.
             calibrate(sample);
-            last_data = steady::now();
+            last_data = last_sample = steady::now();
             retries = 0;
             continue;
         }
 
+        // Only this thread writes the state, so it can be read without the lock.
         const auto quiet = now - last_data;
-        if (quiet < (we_enabled ? quiet_limit : listen_first))
+        if (quiet < (st.state == maxwell2_state::tracking ? quiet_limit : listen_first))
             continue;
 
         abort_calibration();
         set_status(maxwell2_state::waiting, dev.is_dongle(), 0);
 
-        if (we_enabled && now - last_enable < (retries < fast_retries ? retry_fast : retry_slow))
+        if (retries > 0 && now - last_enable < (retries < fast_retries ? retry_fast : retry_slow))
             continue;
 
         // Headset on the cable while it is paired to the dongle (or the reverse): try the other one.
-        if (retries >= 3 && candidates.size() > 1)
+        // It may have been plugged in only now, so look again.
+        if (retries >= 3 && maxwell::enumerate().size() > 1)
         {
             release(true);
             continue;

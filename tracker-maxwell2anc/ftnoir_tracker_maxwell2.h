@@ -18,6 +18,7 @@
 #include <atomic>
 #include <chrono>
 
+#include <QDeadlineTimer>
 #include <QGroupBox>
 #include <QLabel>
 #include <QMutex>
@@ -103,6 +104,8 @@ public:
     maxwell2_status status();
     // full: nod, turn and tilt. Otherwise only the nod.
     void start_calibration(bool full);
+    // Back to idle, keeping the calibration in use. Does nothing if none is running.
+    void cancel_calibration();
 
 protected:
     void run() override;
@@ -129,7 +132,14 @@ private:
     steady::time_point phase_end; // guarded by mtx
 
     // Calibration state, owned by the tracker thread.
-    std::atomic<int> calibration_requested{ 0 }; // 1 quick, 2 full
+    enum class request
+    {
+        none,
+        quick,
+        full,
+        cancel,
+    };
+    std::atomic<request> requested{ request::none }; // written by the dialog
     bool full = false;
     maxwell2_calibration phase = maxwell2_calibration::idle, next = maxwell2_calibration::idle;
     int step = 0;
@@ -150,8 +160,9 @@ private:
 
     QString t(text which) const;
     void retranslate(); // every fixed text
-    void refresh();     // status and calibration instructions, several times a second
+    void refresh();     // status, calibration buttons and instructions, several times a second
     void fit();
+    void calibration_clicked(bool full);
     QString instructions(const QString& caption, const QString& headline, const QString& detail, const QString& count, const QString& color) const;
 
     maxwell2_settings s;
@@ -174,6 +185,8 @@ private:
     QString dim, good, bad; // colours that read well on the window's background
     QTimer timer;
     unsigned saved_result = 0;
+    bool can_cancel = false;     // a calibration is running and its button says "Cancel"
+    QDeadlineTimer just_changed; // until it expires, clicks on those buttons are ignored
 };
 
 class maxwell2_metadata : public Metadata

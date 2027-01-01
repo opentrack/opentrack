@@ -68,6 +68,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Follow the instructions in the box below and the beeps, in the order shown.</source>
         <translation type="unfinished"></translation>
     </message>
