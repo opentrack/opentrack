@@ -130,18 +130,16 @@
         </property>
         <property name="font">
          <font>
-          <family>Candara</family>
-          <pointsize>37</pointsize>
-          <weight>50</weight>
+          <pointsize>22</pointsize>
           <bold>false</bold>
-          <kerning>true</kerning>
          </font>
         </property>
-        <property name="text">
-         <string/>
+        <property name="styleSheet">
+         <string notr="true">color: #777777;</string>
         </property>
-        <property name="pixmap">
-         <pixmap resource="../gui/opentrack-res.qrc">:/images/tracking-not-started.png</pixmap>
+        <property name="text">
+         <string>TRACKING
+NOT STARTED</string>
         </property>
         <property name="scaledContents">
          <bool>false</bool>
