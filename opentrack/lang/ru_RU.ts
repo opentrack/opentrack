@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="ru_RU">
 <context>
     <name>UI_new_config</name>
@@ -28,11 +27,11 @@
     </message>
     <message>
         <source>opentrack</source>
-        <translation></translation>
+        <translation>opentrack</translation>
     </message>
     <message>
         <source> (debug)</source>
-        <translation></translation>
+        <translation> (отладка)</translation>
     </message>
     <message>
         <source>Show the Octopus</source>
@@ -73,12 +72,12 @@
     <message>
         <source>Check permissions for your .ini directory:
 
-&quot;%1&quot;%2
+"%1"%2
 
 Exiting now.</source>
         <translation>Проверьте права доступа на Вашу .ini папку:
 
-&quot;%1&quot;%2
+"%1"%2
 
 Закрытие программы.</translation>
     </message>
@@ -96,7 +95,7 @@ Exiting now.</source>
     </message>
     <message>
         <source>Pitch</source>
-        <translation>Pitch</translation>
+        <translation>Тангаж (Pitch)</translation>
     </message>
     <message>
         <source>Y</source>
@@ -108,11 +107,11 @@ Exiting now.</source>
     </message>
     <message>
         <source>Roll</source>
-        <translation>Roll</translation>
+        <translation>Крен (Roll)</translation>
     </message>
     <message>
         <source>Yaw</source>
-        <translation>Yaw</translation>
+        <translation>Рыскание (Yaw)</translation>
     </message>
     <message>
         <source>Game data</source>
@@ -144,7 +143,7 @@ Exiting now.</source>
     </message>
     <message>
         <source>🔨</source>
-        <translation></translation>
+        <translation>🔨</translation>
     </message>
     <message>
         <source>Output</source>
@@ -152,31 +151,31 @@ Exiting now.</source>
     </message>
     <message>
         <source>Filter</source>
-        <translation>Фильтрация/сглаживание</translation>
+        <translation>Фильтр</translation>
     </message>
     <message>
         <source>Running as root is bad</source>
-        <translation type="unfinished"></translation>
+        <translation>Запуск от имени root нежелателен</translation>
     </message>
     <message>
         <source>Do not run as root. Set correct device node permissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не запускайте от имени root. Настройте права доступа к устройствам.</translation>
     </message>
     <message>
         <source>Running as root is bad, seriously</source>
-        <translation type="unfinished"></translation>
+        <translation>Серьёзно, не запускайте от root</translation>
     </message>
     <message>
-        <source>Do not run as root. I&apos;ll keep whining at every startup.</source>
-        <translation type="unfinished"></translation>
+        <source>Do not run as root. I'll keep whining at every startup.</source>
+        <translation>Не запускайте от имени root. Это предупреждение будет появляться при каждом запуске.</translation>
     </message>
     <message>
         <source>Be annoyed, comprehensively.</source>
-        <translation type="unfinished"></translation>
+        <translation>Настойчивое предупреждение.</translation>
     </message>
     <message>
-        <source>Don&apos;t run as root to remove these annoying messages.</source>
-        <translation type="unfinished"></translation>
+        <source>Don't run as root to remove these annoying messages.</source>
+        <translation>Не запускайте программу от root, чтобы убрать эти сообщения.</translation>
     </message>
 </context>
 <context>

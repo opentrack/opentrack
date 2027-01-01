@@ -19,27 +19,27 @@
     </message>
     <message>
         <source>Z</source>
-        <translation type="unfinished" />
+        <translation>Z</translation>
     </message>
     <message>
         <source>Pitch</source>
-        <translation type="unfinished" />
+        <translation>Tangage (Pitch)</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation type="unfinished" />
+        <translation>Y</translation>
     </message>
     <message>
         <source>X</source>
-        <translation type="unfinished" />
+        <translation>X</translation>
     </message>
     <message>
         <source>Roll</source>
-        <translation type="unfinished" />
+        <translation>Roulis (Roll)</translation>
     </message>
     <message>
         <source>Yaw</source>
-        <translation type="unfinished" />
+        <translation>Lacet (Yaw)</translation>
     </message>
     <message>
         <source>Game data</source>
@@ -75,7 +75,7 @@
     </message>
     <message>
         <source>🔨</source>
-        <translation type="unfinished" />
+        <translation>🔨</translation>
     </message>
     <message>
         <source>Output</source>
@@ -99,11 +99,11 @@
     </message>
     <message>
         <source>opentrack</source>
-        <translation type="unfinished" />
+        <translation>opentrack</translation>
     </message>
     <message>
         <source> (debug)</source>
-        <translation type="unfinished" />
+        <translation> (débogage)</translation>
     </message>
     <message>
         <source>Show the Octopus</source>
@@ -151,27 +151,27 @@ Exiting now.</source>
     </message>
     <message>
         <source>Running as root is bad</source>
-        <translation type="unfinished" />
+        <translation>Exécuter en tant que root est déconseillé</translation>
     </message>
     <message>
         <source>Do not run as root. Set correct device node permissions.</source>
-        <translation type="unfinished" />
+        <translation>N’exécutez pas en tant que root. Réglez les permissions des périphériques.</translation>
     </message>
     <message>
         <source>Running as root is bad, seriously</source>
-        <translation type="unfinished" />
+        <translation>Sérieusement, n’exécutez pas en tant que root</translation>
     </message>
     <message>
         <source>Do not run as root. I'll keep whining at every startup.</source>
-        <translation type="unfinished" />
+        <translation>N’exécutez pas en tant que root. Ce message apparaîtra à chaque démarrage.</translation>
     </message>
     <message>
         <source>Be annoyed, comprehensively.</source>
-        <translation type="unfinished" />
+        <translation>Avertissement insistant.</translation>
     </message>
     <message>
         <source>Don't run as root to remove these annoying messages.</source>
-        <translation type="unfinished" />
+        <translation>N’exécutez pas en tant que root pour supprimer ces messages.</translation>
     </message>
 </context>
 <context>

@@ -19,27 +19,27 @@
     </message>
     <message>
         <source>Z</source>
-        <translation type="unfinished" />
+        <translation>Z</translation>
     </message>
     <message>
         <source>Pitch</source>
-        <translation type="unfinished" />
+        <translation>Тангаж (Pitch)</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation type="unfinished" />
+        <translation>Y</translation>
     </message>
     <message>
         <source>X</source>
-        <translation type="unfinished" />
+        <translation>X</translation>
     </message>
     <message>
         <source>Roll</source>
-        <translation type="unfinished" />
+        <translation>Крен (Roll)</translation>
     </message>
     <message>
         <source>Yaw</source>
-        <translation type="unfinished" />
+        <translation>Рискання (Yaw)</translation>
     </message>
     <message>
         <source>Game data</source>
@@ -75,7 +75,7 @@
     </message>
     <message>
         <source>🔨</source>
-        <translation type="unfinished" />
+        <translation>🔨</translation>
     </message>
     <message>
         <source>Output</source>
@@ -99,11 +99,11 @@
     </message>
     <message>
         <source>opentrack</source>
-        <translation type="unfinished" />
+        <translation>opentrack</translation>
     </message>
     <message>
         <source> (debug)</source>
-        <translation type="unfinished" />
+        <translation> (налагодження)</translation>
     </message>
     <message>
         <source>Show the Octopus</source>
@@ -151,27 +151,27 @@ Exiting now.</source>
     </message>
     <message>
         <source>Running as root is bad</source>
-        <translation type="unfinished" />
+        <translation>Запуск від імені root небажаний</translation>
     </message>
     <message>
         <source>Do not run as root. Set correct device node permissions.</source>
-        <translation type="unfinished" />
+        <translation>Не запускайте від імені root. Налаштуйте права доступу до пристроїв.</translation>
     </message>
     <message>
         <source>Running as root is bad, seriously</source>
-        <translation type="unfinished" />
+        <translation>Серйозно, не запускайте від root</translation>
     </message>
     <message>
         <source>Do not run as root. I'll keep whining at every startup.</source>
-        <translation type="unfinished" />
+        <translation>Не запускайте від імені root. Це попередження з’являтиметься при кожному запуску.</translation>
     </message>
     <message>
         <source>Be annoyed, comprehensively.</source>
-        <translation type="unfinished" />
+        <translation>Наполегливе попередження.</translation>
     </message>
     <message>
         <source>Don't run as root to remove these annoying messages.</source>
-        <translation type="unfinished" />
+        <translation>Не запускайте програму від root, щоб прибрати ці повідомлення.</translation>
     </message>
 </context>
 <context>

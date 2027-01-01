@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="ru_RU">
 <context>
     <name>BrowseButton</name>
@@ -9,58 +8,59 @@
     </message>
     <message>
         <source>Executable (*.exe);;All Files (*)</source>
-        <translation></translation>
+        <translation>Исполняемые файлы (*.exe);;Все файлы (*)</translation>
     </message>
 </context>
 <context>
     <name>Form</name>
     <message>
-        <source>Press &quot;calibrate&quot; in given row to calibrate that axis. Follow instructions in the next window.
-Press &quot;clear calibration&quot; to remove any calibration data pertaining to that axis of position change or rotation.</source>
-        <translation type="unfinished"></translation>
+        <source>Press "calibrate" in given row to calibrate that axis. Follow instructions in the next window.
+Press "clear calibration" to remove any calibration data pertaining to that axis of position change or rotation.</source>
+        <translation>Нажмите «Калибровать» в нужной строке для калибровки оси и следуйте инструкциям.
+Нажмите «Сбросить калибровку», чтобы удалить данные калибровки для этой оси.</translation>
     </message>
     <message>
         <source>X</source>
-        <translation type="unfinished">X</translation>
+        <translation>X</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation type="unfinished">Y</translation>
+        <translation>Y</translation>
     </message>
     <message>
         <source>Z</source>
-        <translation type="unfinished">Z</translation>
+        <translation>Z</translation>
     </message>
     <message>
         <source>Yaw</source>
-        <translation type="unfinished">Yaw</translation>
+        <translation>Рыскание (Yaw)</translation>
     </message>
     <message>
         <source>Pitch</source>
-        <translation type="unfinished">Pitch</translation>
+        <translation>Тангаж (Pitch)</translation>
     </message>
     <message>
         <source>Roll</source>
-        <translation type="unfinished">Roll</translation>
+        <translation>Крен (Roll)</translation>
     </message>
     <message>
         <source>Calibrate</source>
-        <translation type="unfinished"></translation>
+        <translation>Калибровать</translation>
     </message>
     <message>
         <source>Clear calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>Сбросить калибровку</translation>
     </message>
     <message>
         <source>1</source>
-        <translation type="unfinished"></translation>
+        <translation>1</translation>
     </message>
 </context>
 <context>
     <name>keyboard_listener</name>
     <message>
         <source>Dialog</source>
-        <translation>Назначение клавиши</translation>
+        <translation>Диалог</translation>
     </message>
     <message>
         <source>Press a key or close this window to remove the keybinding.</source>
@@ -75,7 +75,7 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Yaw</source>
-        <translation>Yaw</translation>
+        <translation>Рыскание (Yaw)</translation>
     </message>
     <message>
         <source>Max input</source>
@@ -87,7 +87,7 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Pitch</source>
-        <translation>Pitch</translation>
+        <translation>Тангаж (Pitch)</translation>
     </message>
     <message>
         <source>Max output</source>
@@ -95,15 +95,15 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>180°</source>
-        <translation></translation>
+        <translation>180°</translation>
     </message>
     <message>
         <source>90°</source>
-        <translation></translation>
+        <translation>90°</translation>
     </message>
     <message>
         <source>Roll</source>
-        <translation>Roll</translation>
+        <translation>Крен (Roll)</translation>
     </message>
     <message>
         <source>X</source>
@@ -119,11 +119,11 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>%1°</source>
-        <translation></translation>
+        <translation>%1°</translation>
     </message>
     <message>
         <source>%1 cm</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 см</translation>
     </message>
 </context>
 <context>
@@ -206,15 +206,15 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Roll</source>
-        <translation>Roll</translation>
+        <translation>Крен (Roll)</translation>
     </message>
     <message>
         <source>Pitch</source>
-        <translation>Pitch</translation>
+        <translation>Тангаж (Pitch)</translation>
     </message>
     <message>
         <source>Yaw</source>
-        <translation>Yaw</translation>
+        <translation>Рыскание (Yaw)</translation>
     </message>
     <message>
         <source>Custom center pose</source>
@@ -236,7 +236,7 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <source>With relative mode on, translation is applied after rotation. For example, rotating +180 degrees yaw and moving backwards results in moving forward as a result of that rotation.</source>
         <translation>Другой режим интерпритации поворотов.
 
-При активированном режиме смещения по осям применяются после поворота. Важно! В этом режиме сначала выполняется поворот по оси YAW и только потом смещение по осям X, Y, Z, в противном случае у вас будут неверно интерпритироваться движения. Например: при повороте на 180 градусов по оси YAW и движении вперед, камера будет приближаться, а пилот &quot;отдаляться в спинку кресла&quot;.</translation>
+При активированном режиме смещения по осям применяются после поворота. Важно! В этом режиме сначала выполняется поворот по оси YAW и только потом смещение по осям X, Y, Z, в противном случае у вас будут неверно интерпритироваться движения. Например: при повороте на 180 градусов по оси YAW и движении вперед, камера будет приближаться, а пилот "отдаляться в спинку кресла".</translation>
     </message>
     <message>
         <source>Disable for X</source>
@@ -331,15 +331,15 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
         <translation>Корректирует положение головы, если камера установлена не по центру или под углом.</translation>
     </message>
     <message>
-        <source>Set to the camera&apos;s yaw relative to the screen.</source>
+        <source>Set to the camera's yaw relative to the screen.</source>
         <translation>Укажите угол Yaw камеры относительно экрана.</translation>
     </message>
     <message>
-        <source>Set to the camera&apos;s pitch relative to the screen.</source>
+        <source>Set to the camera's pitch relative to the screen.</source>
         <translation>Укажите угол Pitch камеры относительно экрана.</translation>
     </message>
     <message>
-        <source>Set to the camera&apos;s roll.</source>
+        <source>Set to the camera's roll.</source>
         <translation>Укажите угол Roll камеры.</translation>
     </message>
     <message>
@@ -356,11 +356,11 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Mapping curves</source>
-        <translation type="unfinished"></translation>
+        <translation>Кривые отклика</translation>
     </message>
     <message>
         <source>Toggle application of mapping curves. Useful for isolating the effect of camera offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>Включить/отключить применение кривых отклика. Полезно для настройки смещения камеры.</translation>
     </message>
     <message>
         <source>Game detection</source>
@@ -368,11 +368,11 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Start tracking automatically when a game starts with selected profile, and stop when the game exits.</source>
-        <translation>Данное меню позволяет автоматизировать запуск opentrack&apos;а. Как только программа определит Вашу игру - opentrack начнет отслеживать Ваши движения с выбранным профилем, а по закрытию игры - остановит его. На практике это нажатие кнопки &quot;Запустить&quot; и &quot;Остановить&quot; в автоматическом режиме.</translation>
+        <translation>Данное меню позволяет автоматизировать запуск opentrack'а. Как только программа определит Вашу игру - opentrack начнет отслеживать Ваши движения с выбранным профилем, а по закрытию игры - остановит его. На практике это нажатие кнопки "Запустить" и "Остановить" в автоматическом режиме.</translation>
     </message>
     <message>
         <source>Joy button %1</source>
-        <translation>Джойстик #%1</translation>
+        <translation>Кнопка джойстика %1</translation>
     </message>
     <message>
         <source>None</source>
@@ -388,7 +388,7 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Wireless VR 360</source>
-        <translation>Беспроводная VR 360</translation>
+        <translation>Беспроводной VR 360</translation>
     </message>
     <message>
         <source>Roll compensated</source>
@@ -396,7 +396,7 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Freeze the position returned by the tracker while this mode is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Замораживать текущую позицию трекера, пока этот режим активен.</translation>
     </message>
     <message>
         <source>Disable user interface localization</source>
@@ -404,23 +404,23 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Tracker</source>
-        <translation type="unfinished"></translation>
+        <translation>Трекер</translation>
     </message>
     <message>
         <source>Filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Фильтр</translation>
     </message>
     <message>
         <source>Mouse %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Мышь %1</translation>
     </message>
     <message>
         <source>Use current tracker pose as looking perfectly forward.</source>
-        <translation type="unfinished"></translation>
+        <translation>Принять текущее положение головы за взгляд строго вперёд.</translation>
     </message>
     <message>
         <source>Keep looking forward until next zero keypress.</source>
-        <translation type="unfinished"></translation>
+        <translation>Удерживать взгляд строго вперёд до следующего нажатия «Обнуление».</translation>
     </message>
     <message>
         <source>Axis assignment</source>
@@ -428,31 +428,31 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>Pre-invert</source>
-        <translation type="unfinished"></translation>
+        <translation>Инверсия до</translation>
     </message>
     <message>
         <source>Post-invert</source>
-        <translation type="unfinished"></translation>
+        <translation>Инверсия после</translation>
     </message>
     <message>
         <source>Gamepad button %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Кнопка геймпада %1</translation>
     </message>
     <message>
         <source>Keep looking forward while the key is pressed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Удерживать взгляд строго вперёд, пока клавиша нажата.</translation>
     </message>
     <message>
         <source>Freeze the pose like Toggle, except only while they key is still pressed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Замораживать позицию, пока клавиша удерживается нажатой.</translation>
     </message>
     <message>
         <source>Camera offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Смещение камеры</translation>
     </message>
     <message>
         <source>Extra rotation adjustment for reducing axis bleed on asymmetrically mounted cameras.</source>
-        <translation type="unfinished"></translation>
+        <translation>Дополнительная коррекция поворота для уменьшения перекрёстных искажений при несимметричной установке камеры.</translation>
     </message>
     <message>
         <source>Language (restart required)</source>
@@ -479,11 +479,11 @@ Press &quot;clear calibration&quot; to remove any calibration data pertaining to
     </message>
     <message>
         <source>+</source>
-        <translation></translation>
+        <translation>+</translation>
     </message>
     <message>
         <source>-</source>
-        <translation></translation>
+        <translation>-</translation>
     </message>
     <message>
         <source>Start profiles from game executable names in this list</source>

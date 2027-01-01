@@ -8,7 +8,7 @@
     </message>
     <message>
         <source>CSV File (*.csv)</source>
-        <translation type="unfinished" />
+        <translation>Fichier CSV (*.csv)</translation>
     </message>
     <message>
         <source>Logging error</source>
@@ -16,7 +16,7 @@
     </message>
     <message>
         <source>Unable to open file '%1'. Proceeding without logging.</source>
-        <translation type="unfinished" />
+        <translation>Impossible d’ouvrir le fichier « %1 ». Poursuite sans journalisation.</translation>
     </message>
 </context>
 <context>
@@ -30,21 +30,30 @@
 
 %2
 </source>
-        <translation type="unfinished" />
+        <translation>Erreur lors du chargement du protocole %1
+
+%2
+</translation>
     </message>
     <message>
         <source>Error occurred while loading filter %1
 
 %2
 </source>
-        <translation type="unfinished" />
+        <translation>Erreur lors du chargement du filtre %1
+
+%2
+</translation>
     </message>
     <message>
         <source>Error occurred while loading tracker %1
 
 %2
 </source>
-        <translation type="unfinished" />
+        <translation>Erreur lors du chargement du capteur %1
+
+%2
+</translation>
     </message>
     <message>
         <source>Startup failure</source>

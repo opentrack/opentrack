@@ -8,7 +8,7 @@
     </message>
     <message>
         <source>Executable (*.exe);;All Files (*)</source>
-        <translation type="unfinished" />
+        <translation>Executáveis (*.exe);;Todos os ficheiros (*)</translation>
     </message>
 </context>
 <context>
@@ -16,50 +16,51 @@
     <message>
         <source>Press "calibrate" in given row to calibrate that axis. Follow instructions in the next window.
 Press "clear calibration" to remove any calibration data pertaining to that axis of position change or rotation.</source>
-        <translation type="unfinished" />
+        <translation>Prima "Calibrar" na linha pretendida para calibrar esse eixo e siga as instruções.
+Prima "Limpar calibração" para remover os dados de calibração desse eixo.</translation>
     </message>
     <message>
         <source>X</source>
-        <translation type="unfinished" />
+        <translation>X</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation type="unfinished" />
+        <translation>Y</translation>
     </message>
     <message>
         <source>Z</source>
-        <translation type="unfinished" />
+        <translation>Z</translation>
     </message>
     <message>
         <source>Yaw</source>
-        <translation type="unfinished" />
+        <translation>Guinada (Yaw)</translation>
     </message>
     <message>
         <source>Pitch</source>
-        <translation type="unfinished" />
+        <translation>Arfagem (Pitch)</translation>
     </message>
     <message>
         <source>Roll</source>
-        <translation type="unfinished" />
+        <translation>Rolamento (Roll)</translation>
     </message>
     <message>
         <source>Calibrate</source>
-        <translation type="unfinished" />
+        <translation>Calibrar</translation>
     </message>
     <message>
         <source>Clear calibration</source>
-        <translation type="unfinished" />
+        <translation>Limpar calibração</translation>
     </message>
     <message>
         <source>1</source>
-        <translation type="unfinished" />
+        <translation>1</translation>
     </message>
 </context>
 <context>
     <name>keyboard_listener</name>
     <message>
         <source>Dialog</source>
-        <translation type="unfinished" />
+        <translation>Diálogo</translation>
     </message>
     <message>
         <source>Press a key or close this window to remove the keybinding.</source>
@@ -74,7 +75,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Yaw</source>
-        <translation type="unfinished" />
+        <translation>Guinada (Yaw)</translation>
     </message>
     <message>
         <source>Max input</source>
@@ -86,7 +87,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Pitch</source>
-        <translation type="unfinished" />
+        <translation>Arfagem (Pitch)</translation>
     </message>
     <message>
         <source>Max output</source>
@@ -94,35 +95,35 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>180°</source>
-        <translation type="unfinished" />
+        <translation>180°</translation>
     </message>
     <message>
         <source>90°</source>
-        <translation type="unfinished" />
+        <translation>90°</translation>
     </message>
     <message>
         <source>Roll</source>
-        <translation type="unfinished" />
+        <translation>Rolamento (Roll)</translation>
     </message>
     <message>
         <source>X</source>
-        <translation type="unfinished" />
+        <translation>X</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation type="unfinished" />
+        <translation>Y</translation>
     </message>
     <message>
         <source>Z</source>
-        <translation type="unfinished" />
+        <translation>Z</translation>
     </message>
     <message>
         <source>%1°</source>
-        <translation type="unfinished" />
+        <translation>%1°</translation>
     </message>
     <message>
         <source>%1 cm</source>
-        <translation type="unfinished" />
+        <translation>%1 cm</translation>
     </message>
 </context>
 <context>
@@ -141,7 +142,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Use current tracker pose as looking perfectly forward.</source>
-        <translation type="unfinished" />
+        <translation>Usa a posição atual como olhar exatamente em frente.</translation>
     </message>
     <message>
         <source>Center</source>
@@ -161,7 +162,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Keep looking forward until next zero keypress.</source>
-        <translation type="unfinished" />
+        <translation>Mantém o olhar em frente até à próxima pressão de zerar.</translation>
     </message>
     <message>
         <source>Zero</source>
@@ -169,7 +170,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Freeze the position returned by the tracker while this mode is active.</source>
-        <translation type="unfinished" />
+        <translation>Congela a posição devolvida pelo rastreador enquanto este modo estiver ativo.</translation>
     </message>
     <message>
         <source>Toggle</source>
@@ -177,7 +178,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Keep looking forward while the key is pressed.</source>
-        <translation type="unfinished" />
+        <translation>Mantém o olhar em frente enquanto a tecla estiver premida.</translation>
     </message>
     <message>
         <source>Zero while held</source>
@@ -189,7 +190,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Freeze the pose like Toggle, except only while they key is still pressed.</source>
-        <translation type="unfinished" />
+        <translation>Congela a posição enquanto a tecla permanecer premida.</translation>
     </message>
     <message>
         <source>Toggle while held</source>
@@ -217,7 +218,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Wireless VR 360</source>
-        <translation type="unfinished" />
+        <translation>VR 360 sem fios</translation>
     </message>
     <message>
         <source>Roll compensated</source>
@@ -265,27 +266,27 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Pitch</source>
-        <translation type="unfinished" />
+        <translation>Arfagem (Pitch)</translation>
     </message>
     <message>
         <source>X</source>
-        <translation type="unfinished" />
+        <translation>X</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation type="unfinished" />
+        <translation>Y</translation>
     </message>
     <message>
         <source>Z</source>
-        <translation type="unfinished" />
+        <translation>Z</translation>
     </message>
     <message>
         <source>Yaw</source>
-        <translation type="unfinished" />
+        <translation>Guinada (Yaw)</translation>
     </message>
     <message>
         <source>Roll</source>
-        <translation type="unfinished" />
+        <translation>Rolamento (Roll)</translation>
     </message>
     <message>
         <source>Relative translation only</source>
@@ -317,11 +318,11 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>°</source>
-        <translation type="unfinished" />
+        <translation>°</translation>
     </message>
     <message>
         <source> cm</source>
-        <translation type="unfinished" />
+        <translation> cm</translation>
     </message>
     <message>
         <source>CSV Data Logging</source>
@@ -405,7 +406,7 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Extra rotation adjustment for reducing axis bleed on asymmetrically mounted cameras.</source>
-        <translation type="unfinished" />
+        <translation>Ajuste extra de rotação para reduzir a mistura de eixos em câmaras montadas assimetricamente.</translation>
     </message>
     <message>
         <source>Correct the pose for a camera mounted off-center or at an angle.</source>
@@ -441,19 +442,19 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>Toggle application of mapping curves. Useful for isolating the effect of camera offset.</source>
-        <translation type="unfinished" />
+        <translation>Ativa ou desativa as curvas de mapeamento. Útil para isolar o efeito do desvio da câmara.</translation>
     </message>
     <message>
         <source>Mouse %1</source>
-        <translation type="unfinished" />
+        <translation>Rato %1</translation>
     </message>
     <message>
         <source>Gamepad button %1</source>
-        <translation type="unfinished" />
+        <translation>Botão do comando %1</translation>
     </message>
     <message>
         <source>Joy button %1</source>
-        <translation type="unfinished" />
+        <translation>Botão do joystick %1</translation>
     </message>
     <message>
         <source>None</source>
@@ -492,11 +493,11 @@ Press "clear calibration" to remove any calibration data pertaining to that axis
     </message>
     <message>
         <source>+</source>
-        <translation type="unfinished" />
+        <translation>+</translation>
     </message>
     <message>
         <source>-</source>
-        <translation type="unfinished" />
+        <translation>-</translation>
     </message>
 </context>
 </TS>
