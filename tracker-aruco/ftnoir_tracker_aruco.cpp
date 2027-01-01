@@ -297,15 +297,15 @@ void aruco_tracker::set_rmat()
 
     QMutexLocker lck(&mtx);
 
+    r = rmat;
+    t = cv::Vec3d(tvec[0], -tvec[1], tvec[2]);
+
     for (int i = 0; i < 3; i++)
-        pose[i] = tvec(i) * .1;
+        pose[i] = t(i) * .1;
 
     pose[Yaw] = euler[1];
     pose[Pitch] = -euler[0];
     pose[Roll] = euler[2];
-
-    r = rmat;
-    t = cv::Vec3d(tvec[0], -tvec[1], tvec[2]);
 }
 
 void aruco_tracker::set_roi_from_projection()
