@@ -262,6 +262,8 @@ void main_window::init_tray_menu()
 
     connect(&s.tray_enabled, value_::value_changed<bool>(),
             this, &main_window::ensure_tray);
+    connect(&s.tray_icon, value_::value_changed<int>(),
+            this, &main_window::update_tray_icon);
 }
 
 void main_window::init_buttons()
@@ -894,6 +896,27 @@ void main_window::set_profile(const QString& new_name_, bool migrate)
         ui.iconcomboProfile->setCurrentText(new_name);
 }
 
+void main_window::update_tray_icon()
+{
+    if (!tray)
+        return;
+
+    const char* icon_path = ":/images/opentrack.png";
+    switch (s.tray_icon)
+    {
+    case tray_icon_monochrome_light:
+        icon_path = ":/images/opentrack-tray-light.png";
+        break;
+    case tray_icon_monochrome_dark:
+        icon_path = ":/images/opentrack-tray-dark.png";
+        break;
+    case tray_icon_default:
+    default:
+        break;
+    }
+    tray->setIcon(QIcon(icon_path));
+}
+
 void main_window::ensure_tray()
 {
     if (!tray_enabled())
@@ -921,7 +944,7 @@ void main_window::ensure_tray()
         if (!tray)
         {
             tray = std::make_unique<QSystemTrayIcon>(this);
-            tray->setIcon(QIcon(":/images/opentrack.png"));
+            update_tray_icon();
             tray->setContextMenu(&tray_menu);
             tray->show();
 

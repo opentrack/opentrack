@@ -937,6 +937,36 @@
             </property>
            </widget>
           </item>
+          <item>
+           <layout class="QHBoxLayout" name="tray_icon_layout">
+            <item>
+             <widget class="QLabel" name="label_tray_icon">
+              <property name="text">
+               <string>Tray icon</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="tray_icon">
+              <item>
+               <property name="text">
+                <string>Default</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Monochrome (Light)</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Monochrome (Dark)</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
          </layout>
         </widget>
        </item>
@@ -2600,6 +2630,7 @@
   <tabstop>disable_translation</tabstop>
   <tabstop>trayp</tabstop>
   <tabstop>tray_start</tabstop>
+  <tabstop>tray_icon</tabstop>
   <tabstop>src_yaw</tabstop>
   <tabstop>invert_yaw_pre</tabstop>
   <tabstop>invert_yaw_post</tabstop>
