@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="zh_CN">
 <context>
     <name>UI_new_config</name>
@@ -14,6 +13,12 @@
 </context>
 <context>
     <name>main_window</name>
+    <message>
+        <source>TRACKING
+NOT STARTED</source>
+        <translation>跟踪
+未启动</translation>
+    </message>
     <message>
         <source>Raw tracker data</source>
         <translation>跟踪原始数据</translation>
@@ -76,7 +81,7 @@
     </message>
     <message>
         <source>🔨</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Output</source>
@@ -99,11 +104,11 @@
         <translation>次警告：以管理员权限运行极其危险</translation>
     </message>
     <message>
-        <source>Do not run as root. I&apos;ll keep whining at every startup.</source>
+        <source>Do not run as root. I'll keep whining at every startup.</source>
         <translation>请勿以管理员权限运行。我将在每次启动时持续提醒。</translation>
     </message>
     <message>
-        <source>Don&apos;t run as root to remove these annoying messages.</source>
+        <source>Don't run as root to remove these annoying messages.</source>
         <translation>请勿使用管理员权限运行，以消除这些烦人提示。</translation>
     </message>
     <message>
@@ -124,7 +129,7 @@
     </message>
     <message>
         <source>opentrack</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source> (debug)</source>
@@ -165,18 +170,22 @@
     <message>
         <source>Check permissions for your .ini directory:
 
-&quot;%1&quot;%2
+"%1"%2
 
 Exiting now.</source>
         <translation>检查一下你的 .ini 目录权限:
 
-&quot;%1&quot;%2
+"%1"%2
 
 现在退出。</translation>
     </message>
     <message>
+        <source>NO VIDEO</source>
+        <translation>无视频</translation>
+    </message>
+    <message>
         <source> :: </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>

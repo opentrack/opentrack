@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="de_DE">
 <context>
     <name>UI_new_config</name>
@@ -14,6 +13,12 @@
 </context>
 <context>
     <name>main_window</name>
+    <message>
+        <source>TRACKING
+NOT STARTED</source>
+        <translation>TRACKING
+NICHT GESTARTET</translation>
+    </message>
     <message>
         <source>Raw tracker data</source>
         <translation>Rohe Tracker-Daten</translation>
@@ -141,14 +146,18 @@
     <message>
         <source>Check permissions for your .ini directory:
 
-&quot;%1&quot;%2
+"%1"%2
 
 Exiting now.</source>
         <translation>Überprüfe die Berechtigungen des .ini-Ordners:
 
-&quot;%1&quot;%2
+"%1"%2
 
 Das Programm beendet sich nun.</translation>
+    </message>
+    <message>
+        <source>NO VIDEO</source>
+        <translation>KEIN VIDEO</translation>
     </message>
     <message>
         <source> :: </source>
@@ -167,7 +176,7 @@ Das Programm beendet sich nun.</translation>
         <translation>Das Starten als root ist schlecht, ernsthaft</translation>
     </message>
     <message>
-        <source>Do not run as root. I&apos;ll keep whining at every startup.</source>
+        <source>Do not run as root. I'll keep whining at every startup.</source>
         <translation>Führe dieses Programm nicht als root aus. Ich werde bei jedem Start rumheulen.</translation>
     </message>
     <message>
@@ -175,7 +184,7 @@ Das Programm beendet sich nun.</translation>
         <translation>Sei verärgert, vollumfänglich.</translation>
     </message>
     <message>
-        <source>Don&apos;t run as root to remove these annoying messages.</source>
+        <source>Don't run as root to remove these annoying messages.</source>
         <translation>Führe das Programm nicht mehr als root aus, um diese ärgerliche Nachricht loszuwerden.</translation>
     </message>
 </context>

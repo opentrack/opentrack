@@ -1,37 +1,36 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="ru_RU">
 <context>
     <name>UICLibevdevControls</name>
     <message>
         <source>Make sure rw for /dev/input/uinput!</source>
-        <translation type="unfinished"></translation>
+        <translation>Убедитесь, что есть права на чтение и запись для /dev/input/uinput!</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ОК</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>libevdev options</source>
-        <translation type="unfinished"></translation>
+        <translation>Настройки libevdev</translation>
     </message>
 </context>
 <context>
     <name>evdev</name>
     <message>
         <source>Virtual joystick for Linux</source>
-        <translation type="unfinished"></translation>
+        <translation>Виртуальный джойстик для Linux</translation>
     </message>
 </context>
 <context>
     <name>evdevDll</name>
     <message>
         <source>libevdev joystick receiver</source>
-        <translation type="unfinished"></translation>
+        <translation>Приёмник джойстика libevdev</translation>
     </message>
 </context>
 </TS>

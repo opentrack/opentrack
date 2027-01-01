@@ -454,10 +454,10 @@ void main_window::update_button_state(bool running, bool inertialp)
     ui.video_frame_label->setVisible(not_running || inertialp);
     if(not_running)
     {
-        ui.video_frame_label->setPixmap(QPixmap(":/images/tracking-not-started.png"));
+        ui.video_frame_label->setText(tr("TRACKING\nNOT STARTED"));
     }
     else {
-        ui.video_frame_label->setPixmap(QPixmap(":/images/no-feed.png"));
+        ui.video_frame_label->setText(tr("NO VIDEO"));
     }
 #endif
 }

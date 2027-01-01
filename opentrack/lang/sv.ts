@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="sv">
 <context>
     <name>UI_new_config</name>
@@ -14,6 +13,12 @@
 </context>
 <context>
     <name>main_window</name>
+    <message>
+        <source>TRACKING
+NOT STARTED</source>
+        <translation>SPÅRNING
+EJ STARTAD</translation>
+    </message>
     <message>
         <source>Raw tracker data</source>
         <translation>Rådata från spåraren</translation>
@@ -99,7 +104,7 @@
         <translation>Det är verkligen olämpligt att köra som root</translation>
     </message>
     <message>
-        <source>Do not run as root. I&apos;ll keep whining at every startup.</source>
+        <source>Do not run as root. I'll keep whining at every startup.</source>
         <translation>Kör inte som root. Jag kommer att fortsätta tjata vid varje start.</translation>
     </message>
     <message>
@@ -157,7 +162,7 @@
     <message>
         <source>Check permissions for your .ini directory:
 
-&quot;%1&quot;%2
+"%1"%2
 
 Exiting now.</source>
         <translation>Kontrollera behörigheterna för din .ini-mapp:
@@ -165,6 +170,10 @@ Exiting now.</source>
 ”%1”%2
 
 Avslutar nu.</translation>
+    </message>
+    <message>
+        <source>NO VIDEO</source>
+        <translation>INGEN VIDEO</translation>
     </message>
     <message>
         <source> :: </source>
@@ -175,7 +184,7 @@ Avslutar nu.</translation>
         <translation>Bli riktigt ordentligt irriterad.</translation>
     </message>
     <message>
-        <source>Don&apos;t run as root to remove these annoying messages.</source>
+        <source>Don't run as root to remove these annoying messages.</source>
         <translation>Sluta köra som root för att slippa de här irriterande meddelandena.</translation>
     </message>
 </context>
