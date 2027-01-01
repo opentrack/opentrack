@@ -267,11 +267,11 @@ PoseEstimator::PoseEstimator(Ort::MemoryInfo& allocator_info, Ort::Session&& ses
     assert(output_names_.size() == output_val_.size());
 }
 
-std::optional<PoseEstimator::Face> PoseEstimator::run(const cv::Mat& frame, const cv::Rect& box)
+std::optional<PoseEstimator::Face> PoseEstimator::run(const cv::Mat& frame, const cv::Rect2f& box)
 {
     cv::Mat cropped;
 
-    const int patch_size = std::max(box.width, box.height);
+    const int patch_size = static_cast<int>(std::max(box.width, box.height));
 
     if (patch_size < 2)
         return {};

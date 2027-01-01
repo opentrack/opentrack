@@ -3,6 +3,7 @@
 #include "compat/macros.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <numeric>
 
@@ -17,6 +18,7 @@ void assert_impl_(bool ok, [[maybe_unused]] const char* file, int line, const ch
     std::exit(-1);
 }
 
+// Always active. Even in release builds.
 #define assert_(condition) assert_impl_(condition, __FILE__, __LINE__, tr_function_name, #condition)
 
 
@@ -51,7 +53,6 @@ void test_normalize_brightness()
 }
 
 using neuralnet_tracker_ns::ImagePyramid;
-using neuralnet_tracker_ns::get_matching_level;
 
 static constexpr int BIG_PYRAMID_SIZE = 7680;
 static constexpr int SMALL_PYRAMID_SIZE = 320;
@@ -66,36 +67,33 @@ void test_image_pyramid()
     ImagePyramid pyramid;
     pyramid.init(make_image(BIG_PYRAMID_SIZE));
     {
-        
         assert_(pyramid.max_levels == 4);
         assert_(pyramid.depth() == 4);
         assert_(pyramid.image().cols == BIG_PYRAMID_SIZE);
         assert_(pyramid.image(1).cols == BIG_PYRAMID_SIZE/2);
         assert_(pyramid.image(2).cols == BIG_PYRAMID_SIZE/4);
         assert_(pyramid.image(3).cols == BIG_PYRAMID_SIZE/8);
-        assert_(pyramid.coarsest_image().cols == BIG_PYRAMID_SIZE/8);
-        assert_(pyramid.coarsest_image().type() == CV_8UC3);
-        assert_(*pyramid.coarsest_image().ptr() == 42);
-        assert_(pyramid.coarsest_greyscale().type() == CV_8UC1);
+        assert_(pyramid.image(pyramid.depth()-1).cols == BIG_PYRAMID_SIZE/8);
+        assert_(pyramid.image(pyramid.depth()-1).type() == CV_8UC3);
+        assert_(*pyramid.image(pyramid.depth()-1).ptr() == 42);
+        assert_(pyramid.greyscale().type() == CV_8UC1);
     }
     pyramid.init(make_image(SMALL_PYRAMID_SIZE));
     {
         assert_(pyramid.max_levels == 4);
         assert_(pyramid.depth() == 1);
         assert_(pyramid.image().cols == SMALL_PYRAMID_SIZE);
-        assert_(pyramid.coarsest_image().cols == SMALL_PYRAMID_SIZE);
-        assert_(pyramid.coarsest_image().type() == CV_8UC3);
-        assert_(*pyramid.coarsest_image().ptr() == 42);
-        assert_(pyramid.coarsest_greyscale().type() == CV_8UC1);
+        assert_(pyramid.image(pyramid.depth()-1).cols == SMALL_PYRAMID_SIZE);
+        assert_(pyramid.image(pyramid.depth()-1).type() == CV_8UC3);
+        assert_(*pyramid.image(pyramid.depth()-1).ptr() == 42);
+        assert_(pyramid.greyscale().type() == CV_8UC1);
     }
 }
 
 
-void test_get_matching_level()
+void test_crop()
 {
     ImagePyramid pyramid;
-    const int current_level_big = 1;
-    const int current_level_small = 0;
     const float desired_roi_width = 100.;
     const std::vector<float> test_roi_widths = {
         10000., 800., 410., 380., 310., 290., 210., 190., 110., 90., 55., 45., 10., 1., 0.
@@ -104,29 +102,34 @@ void test_get_matching_level()
     pyramid.init(make_image(BIG_PYRAMID_SIZE));
     for (float test_width : test_roi_widths)
     {
-        auto [factor, depth] = get_matching_level(pyramid, current_level_big, test_width, desired_roi_width);
-        assert_(depth >= 0);
-        assert_(depth < pyramid.depth());
-        //std::cerr << "width: " << test_width << " depth: " << depth << ", factor: " << factor << std::endl;
-        if (test_width >= desired_roi_width / 2)
+        const cv::Rect2f full_res_roi = { 100.f, 100.f, test_width, test_width };
+        auto crop = pyramid.crop(full_res_roi, int(desired_roi_width));
+        // The returned image must be a view into the pyramid, no copy.
+        // scale = full-res / level => level_index = log2(scale)
+        const auto level = static_cast<int>(std::round(std::log2(crop.scale)));
+        assert_(crop.image.data == pyramid.image(level).data);
+        assert_(crop.greyscale.data == pyramid.greyscale(level).data);
+        if (test_width >= desired_roi_width)
         {
-            // Only allow downscaling from the selected pyramid level to the desired width
-            assert_(factor * test_width >= desired_roi_width);
-            assert_((factor == 0.25f) || (factor == 0.5f) || (factor == 1.0f) || (factor == 2.0f));
+            // The roi's resolution on the selected level must not be smaller than the desired one.
+            assert_(crop.roi.width >= desired_roi_width);
         }
         else
         {
-            assert_(depth == 0);
-            assert_(factor == 2.f);
+            // Nothing to downscale, the network has to upscale the crop.
         }
+        // Mapping the roi back to full resolution must conserve its size (up to rounding
+        // of the roi to integer level coordinates, which is at most half a level pixel).
+        assert_(std::abs(crop.roi.width * crop.scale - test_width) <= crop.scale * 0.5f + 1e-3f);
     }
 
     pyramid.init(make_image(SMALL_PYRAMID_SIZE));
     for (float test_width : test_roi_widths)
     {
-        auto [factor, depth] = get_matching_level(pyramid, current_level_small, test_width, desired_roi_width);
-        assert_(depth == 0);
-        assert_(factor == 1.f);
+        const cv::Rect2f full_res_roi = { 0.f, 0.f, test_width, test_width };
+        auto crop = pyramid.crop(full_res_roi, int(desired_roi_width));
+        assert_(crop.scale == 1.f);
+        assert_(crop.image.data == pyramid.image(0).data);
     }
 }
 
@@ -136,7 +139,7 @@ void run()
     test_find_input_intensity_quantile();
     test_normalize_brightness();
     test_image_pyramid();
-    test_get_matching_level();
+    test_crop();
 }
 
 } // namespace neuralnet_tracker_tests
