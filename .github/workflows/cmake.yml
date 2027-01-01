@@ -84,8 +84,8 @@ jobs:
     - name: Install opencv (Windows)
       uses: cvpkg/opencv-action@main
       with:
-        opencv_tag: '4.x'
-        BUILD_LIST: 'core,imgcodecs,imgproc,video,videoio,calib3d,highgui'
+        opencv_tag: '5.x'
+        BUILD_LIST: 'core,imgcodecs,imgproc,video,videoio,calib,geometry,highgui'
         BUILD_SHARED_LIBS: 'OFF'
         BUILD_WITH_STATIC_CRT: 'OFF'
       if: matrix.os == 'windows-latest'
@@ -105,7 +105,7 @@ jobs:
       if: matrix.os != 'ubuntu-latest'
 
     - name: Configure aruco
-      run: ${{matrix.cmake}} -GNinja -S ${{github.workspace}}/opentrack-depends/aruco -B ${{github.workspace}}/opentrack-depends/aruco/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DOpenCV_STATIC=ON -DOpenCV_DIR="${{github.workspace}}/artifacts/opencv/4.x/windows-x64"
+      run: ${{matrix.cmake}} -GNinja -S ${{github.workspace}}/opentrack-depends/aruco -B ${{github.workspace}}/opentrack-depends/aruco/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DOpenCV_STATIC=ON -DOpenCV_DIR="${{github.workspace}}/artifacts/opencv/5.x/windows-x64"
 
     - name: Build aruco
       run: ${{matrix.cmake}} --build ${{github.workspace}}/opentrack-depends/aruco/build --target aruco
